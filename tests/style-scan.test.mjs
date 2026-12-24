@@ -1,9 +1,9 @@
-// 문체 검사(.shots/style-scan.mjs) 검사. 실행: npm test
+// 문체 검사(scripts/style-scan.mjs) 검사. 실행: npm test
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { scan } from '../.shots/style-scan.mjs';
+import { scan } from '../scripts/style-scan.mjs';
 
 const names = (text, only) => scan(text, only).map((h) => `${h.line}:${h.name}`);
 
@@ -31,7 +31,7 @@ test('지정한 항목만 검사하고, 없는 항목 이름은 오류입니다'
 });
 
 test('없는 문서 이름을 지정하면 사용할 수 있는 이름을 출력하고 종료 코드 1 로 끝납니다', () => {
-  const r = spawnSync(process.execPath, [fileURLToPath(new URL('../.shots/style-scan.mjs', import.meta.url)), '없는-문서'], { encoding: 'utf8', cwd: fileURLToPath(new URL('.', import.meta.url)) });
+  const r = spawnSync(process.execPath, [fileURLToPath(new URL('../scripts/style-scan.mjs', import.meta.url)), '없는-문서'], { encoding: 'utf8', cwd: fileURLToPath(new URL('.', import.meta.url)) });
   assert.equal(r.status, 1);
   assert.match(r.stderr, /asterix/);
 });

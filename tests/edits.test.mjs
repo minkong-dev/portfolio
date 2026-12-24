@@ -1,7 +1,7 @@
-// 문서 수정 목록 적용(.shots/apply-edits.mjs) 검사. 실행: npm test
+// 문서 수정 목록 적용(scripts/apply-edits.mjs) 검사. 실행: npm test
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseEdits, applyEdits } from '../.shots/apply-edits.mjs';
+import { parseEdits, applyEdits } from '../scripts/apply-edits.mjs';
 
 const LIST = ['<<<<', '첫 줄', '둘째 줄', '====', '바꾼 줄', '>>>>', '', '<<<<', 'A', '====', 'B', 'C', '>>>>', ''].join('\n');
 
