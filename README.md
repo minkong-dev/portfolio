@@ -15,8 +15,6 @@
 
 ## 프로젝트
 
-프로젝트 이름을 누르면 상세 문서로 이동합니다.
-
 ### MAIN
 
 | 프로젝트 | 기간 | 내용 |
@@ -65,12 +63,3 @@
 | [RADIO LABELING TOOL](src/content/projects/radio.md) | 2026.10 | 관제 교신 녹음을 들으면서 STT 초안을 수정하고, 청취불가 구간을 키 2번으로 표시하는 데스크탑 라벨링 툴 |
 | [SAM2 세그먼테이션 라벨링 툴](src/content/projects/sam2.md) | 5~7일 | 스톨 영역을 SAM2 로 마스킹해 YOLO Segmentation, SegMAN, JSON 3가지 포맷으로 저장하는 라벨링 툴 |
 | [분만 영상 어노테이션 툴](src/content/projects/video-label.md) | 5~7일 | 분만 구간과 상태값 7종을 프레임 단위로 마킹해 CSV 로 저장하는 어노테이션 툴 |
-
-## 사이트 실행
-
-```bash
-npm install
-npm run dev
-```
-
-사이트의 구조, 문서 추가 방법, 테스트는 [docs/site.md](docs/site.md) 에 있습니다.
