@@ -1,6 +1,6 @@
 ---
-title: 분만사 데이터 수집기
-summary: 농장마다 흩어져 있던 분만사 모니터링 데이터를 Socket.IO 로 수집해 중앙 DB 1개에 저장하는 수집기와, 모델과 작업자의 판정을 실제 분만과 대조하는 분석 툴
+title: DSPCollector
+summary: "파편화 데이터를 WebSocket을 통해 수집하여 중앙 DB를 구축하였습니다. \n구축한 중앙 DB를 통해 통계 및 작업자 실적 분석을 진행하였습니다." 
 category: tools
 period: 5~7일
 role: 주임연구원. 지시 없이 제안해 개발

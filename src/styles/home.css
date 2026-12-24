@@ -96,7 +96,7 @@
 .chapter-head + .minis { --minis-h: calc(calc(100svh / var(--z)) - var(--bar) - var(--chapter-top) - var(--chapter-head)); border-top: 0; }
 .mini { position: relative; }
 .mini h4 { margin-top: 12px; font-size: 19px; font-weight: 600; }
-.mini .sum { margin-top: 4px; font-size: 15px; line-height: 1.65; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.mini .sum { margin-top: 4px; font-size: 15px; line-height: 1.65; }
 
 /* ---------- 4. 연락처 ---------- */
 .contact { min-height: calc(100svh / var(--z)); display: grid; align-items: center; padding-block: clamp(56px, calc(10svh / var(--z)), 112px); background: var(--accent); color: var(--on-accent); }
@@ -151,7 +151,7 @@
     .minis[data-rows='2'] .figures { grid-row: 4; }
   }
   @media (min-width: 981px) and (max-height: 780px) {
-    .minis[data-rows='2'] .sum { -webkit-line-clamp: 2; line-clamp: 2; }
+    .minis[data-rows='2'] .sum { font-size: 13.5px; line-height: 1.5; }
   }
 }
 /* 높이가 더 낮으면 여백을 줄이고, 영상의 높이가 viewport 의 46% 를 넘지 않게 폭을 줄입니다. */
@@ -263,4 +263,15 @@
   .entry .sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
   .entry-text > .stack { padding-top: 6px; }
   .meta.stack dt { margin-bottom: 2px; }
+}
+/* 높이 861 ~ 960px 에서는 담당 범위의 줄 간격을 줄입니다. */
+@media (min-width: 981px) and (min-height: 861px) and (max-height: 960px) {
+  .scope { margin-top: 10px; }
+  .scope li { padding-block: 3px; }
+  .entry-text > .stack { padding-top: 14px; }
+}
+/* 높이 701 ~ 860px 에서는 설명을 3줄까지만 표시합니다. */
+@media (min-width: 981px) and (min-height: 701px) and (max-height: 860px) {
+  .entry .sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .entry-text > .stack { padding-top: 8px; }
 }

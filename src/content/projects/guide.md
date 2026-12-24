@@ -1,15 +1,26 @@
 ---
-title: 분만 감지 YOLO 라벨링 가이드
-summary: 돼지 분만 단계를 Bounding Box 로 라벨링하는 기준. 스톨에 폐색된 경우의 라벨링 여부와 수평바 형태 9종의 라벨링 기준을 정의
+title: Detection Labeling Guide
+summary: "자돈 분만 클래스를 라벨링하는 기준을 지정한 가이드를 작성하였습니다. \n특수 상황을 고려한 라벨링 기준을 정의하여 이상치에 대비하였으며, \n해당 가이드를 기준으로 동료와 실 데이터셋 라벨링을 진행했습니다."
 category: data
 period: 5~7일
 role: 인턴. 동료 1명과 공동 작성
-status: 1.1.1 (2025.10.14)
+status: 데이터셋 라벨링 기준 채택
 stack:
   AI: [YOLO]
 links: { repo: "https://github.com/minkong-dev/Labeling_Guide" }
 order: 6
-hero: { image: ./guide/cover.png, alt: "분만 단계 라벨링 예시" }
+hero: { image: ./guide/bar_type/H.png, alt: "바 라벨링 예시" }
+featured: true
+shots:
+  - { src: ./guide/cover.png, alt: "가이드 예시" }
+  - { src: ./guide/stage/farrowing.png, alt: "Farrowing 예시. 자돈의 머리와 앞다리가 나온 장면" }
+  - { src: ./guide/occ/farrowing_occlusion.png, alt: "Farrowing 의 폐색 예시. 수평바 너머로 자돈이 보이는 장면" }
+scope:
+  - 자돈 분만 상황별 클래스 경계 정의
+  - 스톨 폐색 케이스의 라벨링 경계 정의
+  - 수평바 형태에 따른 분류 라벨링 기준 작성
+  - 동료 간 협의와 기준 검토를 통한 획일화
+  - 실제 작업 기준으로 채택
 ---
 **분만 감지 YOLO 모델의 학습 데이터를 위한 Bounding Box 라벨링 가이드**를 작성했습니다.
 

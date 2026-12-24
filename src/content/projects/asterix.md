@@ -4,7 +4,7 @@ summary: 공항 활주로 관제 보조 소프트웨어
 category: main
 period: 2026.06 ~ 2026.12
 role: On-premise
-status: 현장 출하 후 시범 운영중
+status: 현장 출하 후 시범 운영 중
 stack:
   언어: [Python]
   서버: [FastAPI, NATS, PostgreSQL]

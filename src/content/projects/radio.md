@@ -1,10 +1,10 @@
 ---
 title: RADIO LABELING TOOL
-summary: 관제 교신 녹음을 들으면서 STT 초안을 수정하고, 청취불가 구간을 키 2번으로 표시하는 데스크탑 라벨링 툴
+summary: "Asterix 학습데이터셋 구축을 목적으로 고용한 외부 라벨링 인력을 위해, \n교신 음성 데이터를 라벨링하는 Tool을 구현하였습니다. \n미리 가이드 및 모델 추론을 통한 STT 초안을 제공하고, \n ATC 어법에 익숙하지 않은 작업자를 고려해 용어사전을 Built-in 하였습니다."
 category: tools
 period: "2026.10"
 role: 현 회사. 기획, 개발
-status: 사내 사용
+status: 배포 후 실사용
 stack:
   언어: [Node.js]
   UI: [Electron]
@@ -13,10 +13,12 @@ order: 4
 featured: true
 hero: { image: ./radio/corrected_done.png, alt: "라벨링 UI. 파형 위에 청취불가 구간이 노란색으로 표시되고 아래에 화자와 전사가 있습니다", caption: "노란 구간이 청취불가로 표시한 구간입니다. 음성과 문장은 시험용 가상 교신입니다." }
 scope:
-  - 라벨링 작업 흐름 기획 및 CSV 형식 설계
-  - 청취불가 구간 표시 등 키 입력 설계
-  - Electron 데스크탑 앱 구현
-  - 작업자 보고 문제 수정 (경로, 한글 입력 상태)
+  - 오디오 플레이어를 통한 반복 청취 구현
+  - 라벨링 작업 이어하기 등 사용성을 고려한 설계
+  - 필요 기능 정의 및 키 입력 설계
+  - Electron 데스크탑 앱 구현 및 패키징
+  - 사전에 데이터셋을 STT하여 초안 제공
+  - 라벨링 가이드 제공 및 데이터셋 검수
 results:
   - {"label": "기존 정답 전사를 직접 들으며 대조한 결과", "afterText": "112줄 중 49줄에서 단어가 달랐습니다", "cond": "정답 전사 38개 파일", "home": true}
 ---

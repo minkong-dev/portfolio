@@ -1,6 +1,6 @@
 ---
-title: 분만 모니터링 통합 관리 툴
-summary: 터미널에서 각각 실행하던 데이터 수집, 분만 판정 분석, 통계와 코드를 수정해 출력하던 근무표를 SQLite 파일 1개를 공유하는 PyQt5 데스크탑 GUI 로 통합
+title: MADES
+summary: "기존 DSPCollector의 단점인 CLI 방식은 \n개발자가 아닌 작업자가 사용하기에 어렵다는 것이었습니다.\n기능추가 및 개선을 거쳐 GUI Tool로 통합하였습니다."
 category: tools
 period: "2026"
 role: 주임연구원. 1인 개발. DB 스키마, GUI, 판정 로직, 통계, 근무표 계산

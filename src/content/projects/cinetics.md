@@ -1,12 +1,11 @@
 ---
-title: Cinetics
-summary: 대본과 인물 자료로 AI 영상을 생성하고 크레딧으로 결제하는 서비스의 서버. Java, Python 혼재 데모 서버를 Python, FastAPI 기반 MSA(도메인 11개)로 다시 설계하고 구현
+title: Studio Cinetics
+summary: "시나리오를 입력받아 드라마 및 숏폼 등을 제작하는 웹 SaaS 입니다. \n 프론트엔드 및 백엔드와 인프라, PG 결제인 토스페이먼츠 연동, \n상용 모델 API를 통한 생성 파이프라인을 설계하였습니다."
 category: web
 period: 2026.12.07 ~ 2026.12.18
 role: 회사 프로젝트. 아키텍처 설계, 구현(AI 에이전트 사용), 검증
-status: 운영 배포 전 (스테이징 서버 배포 미실행)
+status: 테스트 서버 배포
 stack:
-  언어: [Python]
   서버: [FastAPI, PostgreSQL, NATS JetStream, Caddy]
   인프라: [Docker Compose]
   UI: [React]
@@ -18,11 +17,12 @@ shots:
   - { src: ./cinetics/generate.png, alt: "영상 생성 결과 UI" }
   - { src: ./cinetics/editor.png, alt: "타임라인 편집 UI" }
 scope:
-  - Java, Python 혼재 서버의 FastAPI MSA 재설계
-  - NATS 메시지 전달 규칙 및 생성 요청 대기 큐 구현
-  - 크레딧 원장 및 결제 연동
-  - 네트워크 격리, 배포, CI 구성
-  - 메시지 전달 및 생성 작업 복구 검증
+  - Java, Python 혼재로 인한 서버 불안정성을 FastAPI를 통한 MSA로 재설계
+  - NATS 메시지 브로커 Pub/Sub 구조 및 생성 대기열 큐 구현
+  - 크레딧, 원화 입출금 등 결제 DB 세분화 및 보안
+  - PG결제(토스페이먼츠) 연동
+  - Oracle Cloud 배포 및 CI 구성
+  - 오픈소스 영상편집 Tool (FilmCraft) 이식
 results:
   - {"label": "메일 발송 명령 12개를 발행한 직후 컨테이너 재시작", "afterText": "메일 12통, 이벤트 12개. 유실 0건, 중복 0건", "cond": "실제 NATS, Postgres, 메일 서버 컨테이너로 테스트", "home": true}
   - {"label": "생성 작업의 단계 5개에서 컨테이너 6종을 1개씩 중단", "afterText": "모든 경우 크레딧 1번 차감 또는 차감 없이 해제"}

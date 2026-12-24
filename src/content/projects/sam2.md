@@ -1,6 +1,6 @@
 ---
-title: SAM2 세그먼테이션 라벨링 툴
-summary: 스톨 영역을 SAM2 로 마스킹해 YOLO Segmentation, SegMAN, JSON 3가지 포맷으로 저장하는 라벨링 툴. OpenCV 와 PyQt5 가 나눠 담당하던 UI 를 PyQt5 단일로 통합하고 Ubuntu 에서 동작하도록 수정
+title: SAM2 Masking Tool
+summary: "BBox는 형태 특성상 곡면 객체를 담을 경우 영역 손실이 발생합니다.\n따라서 스톨 영역만을 마스킹한 Segment 학습을 진행하기 위해,\nSAM2 를 이식한 Segmentation Tool을 구현했습니다."
 category: tools
 period: 5~7일
 role: 인턴. 1인 개발. Meta SAM2 오픈소스 통합 및 PyQt5 GUI 개발

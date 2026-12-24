@@ -1,10 +1,10 @@
 ---
-title: 동물 분류 멀티헤드 CNN
-summary: 입력 이미지에서 동물 10종을 분류하고, 돼지로 판단되면 품종 5종을 추가로 분류하는 멀티헤드 모델. 2026년 12월에 공개 이미지로 품종 분류를 재실험
+title: Multi Head Classifier Research
+summary: "Open Weight 이미지 분류 모델에 대해 연구 및 비교분석을 진행했습니다. \n객체 클래스를 정의하고, 대상 객체로 판단될 경우 \n세부 추론으로 유도하는 멀티헤드 모델을 연구했습니다."
 category: ml
 period: 5~7일
-role: 인턴. 1인 수행. 데이터 수집, 모델 학습, API 서버 구현, Docker 패키징. 2026년 12월의 재실험은 개인 실험
-status: 완료
+role: 인턴. 1인 수행. 데이터 수집, 모델 학습, API 서버 구현
+status: 분석 종료
 stack:
   서버: [FastAPI]
   인프라: [Docker]
@@ -14,10 +14,10 @@ order: 1
 featured: true
 hero: { image: ./classifier/chart/model_chart.png, alt: "백본 모델 6종의 정확도, 파라미터 수, 효율성을 비교한 종합 차트" }
 scope:
-  - 학습 데이터 수집 및 데이터셋 구축
+  - 대상 품종 특수데이터 수집 및 데이터셋 정제
   - 멀티헤드 모델 구조 설계 및 백본 비교 학습
-  - FastAPI 추론 서버 구현 및 Docker 패키징
-  - 공개 이미지로 품종 분류 재실험
+  - 내부망 FastAPI 추론 서버 구현 및 Docker 패키징
+  - 공개 데이터셋을 통한 모델 퍼포먼스 재현
 results:
   - {"label": "동물 10종 분류 정확도", "after": 85.9, "afterText": "85.9%", "cond": "EfficientNet-B0", "max": 100, "afterName": "정확도"}
   - {"label": "돼지 품종 5종 분류 정확도", "after": 58.7, "afterText": "58.7%", "cond": "EfficientNet-B0", "max": 100, "afterName": "정확도"}

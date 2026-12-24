@@ -1,8 +1,8 @@
 ---
-title: 분만 자돈 트래킹과 룰베이스 카운트
-summary: 분만사 영상에서 분만 자돈 수를 카운트하기 위해 DeepSORT 트래킹을 시도한 뒤, 프레임별 탐지 결과를 도메인 규칙으로 판정하는 룰베이스 후처리로 전환한 과정. 2026년 12월에 공개 데이터로 탐지와 트래킹을 재실험
+title: SORT Track & Rule Base
+summary: "자돈 분만 감지 모델의 가려짐으로 인한 \n감지 실패를 해소하기 위하여 연구를 진행했습니다. \n 프레임별 탐지 결과를 도메인 규칙으로 판정하는 \n Rule Base 엔진을 도입해보았습니다."
 category: ml
-period: "재실험 2026.12"
+period: "2025.09"
 role: 인턴. DeepSORT 트래킹 시도, 룰베이스 후처리 설계 및 파라미터 검증. 2026년 12월의 재실험은 개인 실험
 stack:
   AI: [YOLO, PyTorch, Ultralytics YOLO11, OWLv2, SAM 2.1]
@@ -14,10 +14,11 @@ shots:
   - { src: ./tracking/kf-lag.png, alt: "재실험에서 ByteTrack 과 BoT-SORT 가 같은 프레임에 출력한 박스" }
 hero: { image: ./tracking/farrowing-frame.png, alt: "분만사 카메라 영상의 한 프레임. 스톨 안에 모돈이 누워 있고 양옆에 먼저 분만된 자돈이 있으며, 모돈 뒤쪽의 수평바가 분만 부위를 가로질러 가립니다", caption: "모돈 양옆에 먼저 분만된 자돈이 있고, 모돈 뒤쪽의 수평바가 분만 부위를 가로질러 가립니다. 빨간 점은 분만 중(Farrowing)으로 라벨링한 박스의 꼭짓점입니다." }
 scope:
-  - 분만 클래스 3종 기준의 모델 평가
-  - DeepSORT 트래킹 조사 및 적용 시도
-  - 룰베이스 후처리 설계 및 파라미터 검증
-  - 공개 데이터로 탐지, 트래킹 재실험
+  - 모델 평가지표를 통한 정량적 모델 평가
+  - 자돈 분만에 대한 이해를 통해 Rule Base 제약 설계
+  - SORT Tracker를 통한 Rule Base 엔진 상호 보완 유도
+  - Binary Threshold 등의 파라미터 설계 및 검증
+  - 공개 데이터로 탐지, 트래킹 재현
 results:
   - {"label": "재실험 탐지 AP", "before": 89.9, "beforeText": "89.9", "after": 90.6, "afterText": "90.6", "beforeName": "라벨 0장", "afterName": "라벨 20장", "max": 100, "cond": "라벨 0장은 Grounding DINO tiny, 라벨 20장은 YOLO11s 의 seed 3개 평균", "home": true}
   - {"label": "재실험 탐지 AP", "before": 92.9, "beforeText": "92.9", "after": 95.1, "afterText": "95.1", "beforeName": "라벨 50장", "afterName": "라벨 3,636장", "max": 100, "cond": "YOLO11s, test 280장. 라벨 50장은 seed 3개 평균"}

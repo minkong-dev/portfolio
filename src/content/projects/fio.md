@@ -1,6 +1,6 @@
 ---
 title: FIO
-summary: Claude Code 의 하네스(규칙, 스킬, 훅, 에이전트)를 저장소 1개에 모아 두고, 어느 PC 와 어느 프로젝트에서든 링크로 같은 작업 방식을 적용하는 패키지
+summary: "프로젝트간 통일성과 원활한 관리를 위해 Agent Harness를 정제하였습니다. \n작업환경의 변동과 다른 사용자를 고려해, \n설치가 가능한 형태의 하네스를 제공하고자 하였습니다."
 category: ax
 period: 2026.08 ~ 2026.10
 role: 개인 프로젝트. 설계, 구현, 문서
@@ -13,11 +13,14 @@ order: 2
 featured: true
 hero: { figure: fio/fig-links.svg, alt: "FIO 저장소가 원본이고 ~/.claude 와 프로젝트 저장소는 링크로 연결됩니다", caption: "원본은 FIO 저장소 1곳이고 나머지에는 링크만 둡니다." }
 scope:
-  - 하네스 구성 및 컨텍스트 비용 측정
-  - OS 별 링크 방식 설치 스크립트 구현
-  - 프로젝트 적용 절차(init 7단계) 설계
-  - 삭제 명령 차단, 문체 경고, Git 훅 구현
-  - 코드 그래프 및 리팩토링 검수 도구 구현
+  - 하네스 설계 및 구성과 컨텍스트 비용 측정
+  - OS 별 링크 방식의 차이를 고려한 설치 스크립트 구성
+  - 프로젝트 적용 절차인 init 파이프라인 설계
+  - 파일 및 폴더 삭제 명령을 차단하고 문체 수정을 지시하는 Hook 구성
+  - Git pre-commit Hook 구성
+  - Obsidian을 통한 소스코드 연결 시각화
+  - 리팩토링 필요지점을 찾고 검수하는 Skill 작성
+  - AI Slop 문체를 제거하는 문체 교정 Skill 작성
 results:
   - {"label": "요청마다 추가되는 스킬, 에이전트 설명 토큰", "before": 40637, "beforeText": "40,637", "after": 2553, "afterText": "2,553", "cond": "2026-09-07 Banblit 에서 측정", "home": true, "beforeName": "플러그인 전체", "afterName": "쓰는 것만 설치"}
 ---
