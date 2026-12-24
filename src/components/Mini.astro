@@ -1,18 +1,15 @@
 ---
-// 메인 페이지의 작은 프로젝트 카드. 메인 페이지에 표시하기로 한 측정 결과가 있으면 첫 1건을 같이 보여 줍니다.
+// 메인 페이지의 작은 프로젝트 카드.
 import type { CollectionEntry } from 'astro:content';
 import Media from './Media.astro';
-import Figures from './Figures.astro';
 import { url } from '../lib.ts';
 
 interface Props { project: CollectionEntry<'projects'> }
 const { project } = Astro.props;
 const d = project.data;
-const result = d.results.find((r) => r.home);
 ---
 <article class="mini">
   {d.hero && <Media hero={d.hero} mode="list" sizes="(min-width: 1260px) 380px, (min-width: 620px) 46vw, 94vw" />}
   <h4><a href={url(`p/${project.id}/`)}>{d.title}</a></h4>
   <p class="sum">{d.summary}</p>
-  {result && <Figures results={[result]} />}
 </article>

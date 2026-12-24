@@ -5,7 +5,8 @@ category: data
 period: 5~7일
 role: 인턴. 동료 1명과 공동 작성
 status: 1.1.1 (2025.10.14)
-stack: [YOLO, labelImg]
+stack:
+  AI: [YOLO]
 links: { repo: "https://github.com/minkong-dev/Labeling_Guide" }
 order: 6
 hero: { image: ./guide/cover.png, alt: "분만 단계 라벨링 예시" }

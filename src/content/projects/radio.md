@@ -1,15 +1,22 @@
 ---
 title: RADIO LABELING TOOL
 summary: 관제 교신 녹음을 들으면서 STT 초안을 수정하고, 청취불가 구간을 키 2번으로 표시하는 데스크탑 라벨링 툴
-category: data
+category: tools
 period: "2026.10"
 role: 현 회사. 기획, 개발
 status: 사내 사용
-stack: [Electron, Web Audio API, Node.js]
+stack:
+  언어: [Node.js]
+  UI: [Electron]
 links: {}
 order: 4
 featured: true
 hero: { image: ./radio/corrected_done.png, alt: "라벨링 UI. 파형 위에 청취불가 구간이 노란색으로 표시되고 아래에 화자와 전사가 있습니다", caption: "노란 구간이 청취불가로 표시한 구간입니다. 음성과 문장은 시험용 가상 교신입니다." }
+scope:
+  - 라벨링 작업 흐름 기획 및 CSV 형식 설계
+  - 청취불가 구간 표시 등 키 입력 설계
+  - Electron 데스크탑 앱 구현
+  - 작업자 보고 문제 수정 (경로, 한글 입력 상태)
 results:
   - {"label": "기존 정답 전사를 직접 들으며 대조한 결과", "afterText": "112줄 중 49줄에서 단어가 달랐습니다", "cond": "정답 전사 38개 파일", "home": true}
 ---

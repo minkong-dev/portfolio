@@ -1,23 +1,35 @@
 ---
 title: Asterix
-summary: 폐쇄망 서버 1대에서 관제 무전 8채널을 실시간으로 전사, 번역하고 활주로 점유와 충돌 경보를 관제사 대시보드에 표시하는 시스템
-category: infra
+summary: 공항 활주로 관제 보조 소프트웨어 
+category: main
 period: 2026.06 ~ 2026.12
-role: 회사 프로젝트. 개발자 1명이 설계, 구현, 서버, 입력 하드웨어, 현장 설치를 담당
-status: 현장 설치 후 관제사 사용 중
-stack: [Python, FastAPI, NATS, PostgreSQL, Docker Compose, Triton, vLLM, Whisper(LoRA), Qwen3.5-9B, Electron, Ubuntu, RP2040]
+role: On-premise
+status: 현장 출하 후 시범 운영중
+stack:
+  언어: [Python]
+  서버: [FastAPI, NATS, PostgreSQL]
+  인프라: [Docker Compose, Ubuntu]
+  MLOps: [Triton, vLLM]
+  Weights: [Whisper(LoRA), Qwen3.5-9B]
+  UI: [Electron]
+  하드웨어: [RP2040]
 links: {}
 order: 1
 featured: true
 hero: { video: asterix/console.mp4, poster: asterix/console-poster.png, alt: "관제사 대시보드 녹화. 착륙 허가로 점유된 활주로에 이륙 허가가 나가자 허가 충돌 경보가 표시됩니다", caption: "가상 공항의 교신 문장을 넣고 실제 판정 코드와 대시보드 앱을 실행한 녹화입니다." }
+shots:
+  - { src: ./asterix/alerts.png, alt: "경보 이력 UI" }
+  - { src: ./asterix/flight-log.png, alt: "이착륙 기록 UI" }
+  - { src: ./asterix/ask.png, alt: "AI 질의 UI" }
+  - { src: ./asterix/modules.png, alt: "관리 UI 의 모듈 목록" }
+  - { src: ./asterix/settings.png, alt: "설정 UI 의 조정 수치" }
 scope:
-  - 입력 박스 회로 설계, 부품 선정, PCBA 발주, 조립, RP2040 펌웨어
-  - 서버 운영체제 설치와 폐쇄망 운영, 복구 절차
-  - 서비스 9개와 NATS 메시지 구조
-  - 현장 교신 라벨 1,396개로 Whisper LoRA 학습과 채점기 작성
-  - 활주로 점유 상태 기계와 경보 규칙 엔진
-  - 관제사 대시보드와 운영 CLI
-  - 현장 설치
+  - 서비스 아키텍처 설계 및 소프트웨어 구현
+  - 서버 OS 세팅 및 설치-유지보수 단순화
+  - JLCPCB의 EasyEDA Tool을 통한 PCB 설계
+  - PCBA 부품 산정, 견적 산출, 발주 진행
+  - 활주로 점유 State machine과 warn 엔진
+  - 현장 출하 및 직접 설치 
 results:
   - {"label": "관제 허가 인식", "before": 14, "beforeText": "14/35", "after": 35, "afterText": "35/35", "cond": "평가용 112개. 허가 종류, 콜사인, 활주로가 모두 일치한 관제 허가", "home": true, "max": 35}
   - {"label": "단어 오류율(WER)", "before": 55.8, "beforeText": "55.8%", "after": 15.9, "afterText": "15.9%", "cond": "학습에서 제외한 107개, 같은 채점기", "home": true, "max": 100, "beforeName": "공개 관제 모델", "afterName": "출하 모델"}

@@ -1,40 +1,45 @@
 ---
-// 메인 페이지의 큰 프로젝트 카드. 왼쪽에 대표 이미지, 오른쪽에 설명과 측정 결과를 둡니다.
+// 메인 페이지의 큰 프로젝트 카드. 왼쪽에 좌우로 넘겨 보는 이미지, 오른쪽에 설명과 스택을 둡니다.
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Media from './Media.astro';
-import Figures from './Figures.astro';
 import { url } from '../lib.ts';
+import { logoGroups } from '../logos.ts';
 
 // stop: 스크롤이 이 카드의 시작 위치에 맞춰 멈춥니다. 분야의 첫 카드는 분야 이름과 같은 구간에 놓이므로 false 입니다.
 interface Props { project: CollectionEntry<'projects'>; stop: boolean }
 const { project, stop } = Astro.props;
 const d = project.data;
-const results = d.results.filter((r) => r.home);
-// 측정 결과는 보조 이미지가 없으면 대표 이미지 아래에, 있으면 설명 아래에 둡니다. 두 칸의 높이를 비슷하게 맞추기 위해서입니다.
-const underMedia = d.shots.length === 0;
+const SIZES = '(min-width: 1260px) 760px, (min-width: 980px) 58vw, 94vw';
+const count = (d.hero ? 1 : 0) + d.shots.length;
 ---
 <article class="entry" data-stop={stop ? '' : undefined}>
   <div class="entry-media">
-    {d.hero && <Media hero={d.hero} mode="list" sizes="(min-width: 1260px) 680px, (min-width: 980px) 56vw, 94vw" />}
-    {d.shots.length > 0 && (
-      <div class="thumbs">
-        {d.shots.map((s) => (
-          <div class="frame"><Image src={s.src} alt={s.alt} widths={[480, 800]} sizes="(min-width: 980px) 330px, 46vw" /></div>
-        ))}
+    <div class="slides" data-slides>
+      {d.hero && <Media hero={d.hero} mode="list" sizes={SIZES} />}
+      {d.shots.map((s) => (
+        <div class="frame"><Image src={s.src} alt={s.alt} widths={[640, 960, 1280, 1920]} sizes={SIZES} /></div>
+      ))}
+    </div>
+    {count > 1 && (
+      <div class="slide-nav">
+        <button type="button" data-step="-1" aria-label="이전 이미지"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg></button>
+        <div class="dots">
+          {Array.from({ length: count }, (_, i) => <button type="button" data-dot aria-label={`이미지 ${i + 1} / ${count}`} aria-current={i === 0 ? 'true' : undefined}></button>)}
+        </div>
+        <button type="button" data-step="1" aria-label="다음 이미지"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg></button>
       </div>
     )}
-    {underMedia && results.length > 0 && <Figures results={results} row />}
   </div>
   <div class="entry-text">
-    <h4><a href={url(`p/${project.id}/`)}>{d.title}</a></h4>
+    {d.status && <p class="status">{d.status}</p>}
+    <div class="entry-title"><h4><a href={url(`p/${project.id}/`)}>{d.title}</a></h4><p class="period">{d.period}</p></div>
     <p class="sum">{d.summary}</p>
     {d.scope.length > 0 && <ul class="scope">{d.scope.map((s) => <li>{s}</li>)}</ul>}
-    {!underMedia && results.length > 0 && <Figures results={results} />}
-    <dl class="meta">
-      <div><dt>기간</dt><dd>{d.period}</dd></div>
-      {d.status && <div><dt>상태</dt><dd>{d.status}</dd></div>}
-      <div><dt>스택</dt><dd translate="no">{d.stack.join(', ')}</dd></div>
+    <dl class="meta stack" aria-label="스택">
+      {logoGroups(d.stack).map((g) => (
+        <div><dt>{g.group}</dt><dd translate="no">{g.items.map((l) => <span>{l.path && <svg viewBox="0 0 24 24" aria-hidden="true"><path d={l.path} fill={l.color} /></svg>}{l.name}</span>)}</dd></div>
+      ))}
     </dl>
   </div>
 </article>

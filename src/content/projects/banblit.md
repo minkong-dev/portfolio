@@ -5,7 +5,11 @@ category: web
 period: 2026.07 ~ 2026.11
 role: 개인 프로젝트. 기획, 개발, 배포, 운영
 status: 운영 중
-stack: [FastAPI, PostgreSQL, OR-Tools CP-SAT, React, Caddy, Docker Compose]
+stack:
+  서버: [FastAPI, PostgreSQL, Caddy]
+  인프라: [Docker Compose]
+  UI: [React]
+  도구: [OR-Tools CP-SAT]
 links: { repo: "https://github.com/minkong-dev/Banblit", live: "https://in-six-strings.banblit.com" }
 order: 1
 featured: true
@@ -13,6 +17,12 @@ hero: { image: ./banblit/assign-calendar.png, alt: "현재 배정안 달력. 집
 shots:
   - { src: ./banblit/assign-result.png, alt: "배정안 요약. 팀별 배정 시간과 불참자를 표시합니다" }
   - { src: ./banblit/book-calendar.png, alt: "예약 달력. 날짜마다 예약할 수 있는 시간이 표시됩니다" }
+scope:
+  - 서비스 기획 및 기능 설계
+  - CP-SAT 배정 계산 모델링 (변수, 조건, 목적식)
+  - 구간 겹침 금지 등 DB 제약 설계
+  - 인증, 권한, 요청 제한 구현
+  - Docker Compose 배포, reverse proxy, 백업 운영
 results:
   - {"label": "운영 데이터 규모 배정", "afterText": "팀 13개 모두 5회, 불참 0명", "cond": "합주실 1개, 14일, 반복 불가능 일정 110건. 계산 3.2 ~ 14.4초", "home": true}
   - {"label": "배정 계산 시간 (목적식 추가 전)", "afterText": "0.27 ~ 0.35초", "cond": "14일, 합주실 1개, 팀 10개, 336칸. 한 사람의 불가능 일정이 3일 내내 이어지는 입력은 8.69초"}

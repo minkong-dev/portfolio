@@ -2,7 +2,6 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Media from '../../components/Media.astro';
-import Delta from '../../components/Delta.astro';
 import { PROFILE } from '../../profile.ts';
 import { chapters, url } from '../../lib.ts';
 
@@ -35,7 +34,6 @@ const toc = headings.filter((h) => h.depth === 2);
         {d.hero.caption && <figcaption>{d.hero.caption}</figcaption>}
       </figure>
     )}
-    {d.results.length > 0 && <div class="results head-results">{d.results.map((r) => <Delta r={r} />)}</div>}
     <div class:list={['doc', { 'no-toc': toc.length <= 2 }]}>
       {toc.length > 2 && (
         <aside class="toc" aria-label="목차">

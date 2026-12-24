@@ -1,11 +1,13 @@
 ---
 title: SAM2 세그먼테이션 라벨링 툴
 summary: 스톨 영역을 SAM2 로 마스킹해 YOLO Segmentation, SegMAN, JSON 3가지 포맷으로 저장하는 라벨링 툴. OpenCV 와 PyQt5 가 나눠 담당하던 UI 를 PyQt5 단일로 통합하고 Ubuntu 에서 동작하도록 수정
-category: data
+category: tools
 period: 5~7일
 role: 인턴. 1인 개발. Meta SAM2 오픈소스 통합 및 PyQt5 GUI 개발
 status: 사내 사용 완료
-stack: [SAM2, PyTorch, OpenCV, PyQt5]
+stack:
+  AI: [SAM2, PyTorch, OpenCV]
+  UI: [PyQt5]
 links: { repo: "https://github.com/minkong-dev/SAM2_Masking_Tool" }
 order: 4
 hero: { image: ./sam2/tool-stall.png, alt: "라벨링 툴 UI. 왼쪽 사이드바에 모델, 폴더, 라벨링 설정, 진행 상황, 현재 상태가 있고, 오른쪽 라벨링 영역에 스톨의 바가 초록색 마스크로 표시됩니다", caption: "스톨의 바를 3번 클릭해 생성한 마스크입니다. 초록 점이 클릭 위치이고, 사진은 공개 저작물(public domain)입니다." }

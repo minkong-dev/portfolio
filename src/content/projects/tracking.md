@@ -4,7 +4,8 @@ summary: 분만사 영상에서 분만 자돈 수를 카운트하기 위해 Deep
 category: ml
 period: "재실험 2026.12"
 role: 인턴. DeepSORT 트래킹 시도, 룰베이스 후처리 설계 및 파라미터 검증. 2026년 12월의 재실험은 개인 실험
-stack: [YOLO, DeepSORT, PyTorch, Ultralytics YOLO11, Grounding DINO, OWLv2, SAM 2.1, ByteTrack, BoT-SORT, pycocotools, TrackEval]
+stack:
+  AI: [YOLO, PyTorch, Ultralytics YOLO11, OWLv2, SAM 2.1]
 links: {}
 order: 0
 featured: true
@@ -12,6 +13,11 @@ shots:
   - { src: ./guide/stage/farrowing.png, alt: "분만 중(Farrowing) 라벨 예시. 자돈의 머리와 앞다리가 나온 장면" }
   - { src: ./tracking/kf-lag.png, alt: "재실험에서 ByteTrack 과 BoT-SORT 가 같은 프레임에 출력한 박스" }
 hero: { image: ./tracking/farrowing-frame.png, alt: "분만사 카메라 영상의 한 프레임. 스톨 안에 모돈이 누워 있고 양옆에 먼저 분만된 자돈이 있으며, 모돈 뒤쪽의 수평바가 분만 부위를 가로질러 가립니다", caption: "모돈 양옆에 먼저 분만된 자돈이 있고, 모돈 뒤쪽의 수평바가 분만 부위를 가로질러 가립니다. 빨간 점은 분만 중(Farrowing)으로 라벨링한 박스의 꼭짓점입니다." }
+scope:
+  - 분만 클래스 3종 기준의 모델 평가
+  - DeepSORT 트래킹 조사 및 적용 시도
+  - 룰베이스 후처리 설계 및 파라미터 검증
+  - 공개 데이터로 탐지, 트래킹 재실험
 results:
   - {"label": "재실험 탐지 AP", "before": 89.9, "beforeText": "89.9", "after": 90.6, "afterText": "90.6", "beforeName": "라벨 0장", "afterName": "라벨 20장", "max": 100, "cond": "라벨 0장은 Grounding DINO tiny, 라벨 20장은 YOLO11s 의 seed 3개 평균", "home": true}
   - {"label": "재실험 탐지 AP", "before": 92.9, "beforeText": "92.9", "after": 95.1, "afterText": "95.1", "beforeName": "라벨 50장", "afterName": "라벨 3,636장", "max": 100, "cond": "YOLO11s, test 280장. 라벨 50장은 seed 3개 평균"}

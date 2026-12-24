@@ -1,15 +1,27 @@
 ---
 title: BEMUI
-summary: 사내 GPU 서버 2대를 같은 세팅 파일로 구성하고, 영상 생성, 코드 편집, AI 에이전트 대화를 브라우저 페이지 1개에서 사용하도록 만든 사내 작업 환경
+summary: "사내 연산자원을 클러스터링하여 GPU 서버를 설계 및 구현하였습니다. \n 상용 AI와 오픈소스를 서비스에 맞게 수정해 적용하였고, \n비개발직군을 고려하여 익숙한 웹페이지를 통해 기능하도록 구현하였습니다."
 category: infra
 period: 2026.11.02 ~ 2026.11.24
 role: 회사 프로젝트. 서버 설치, 인프라 구성, API 서버, 작업 UI 구현(AI 에이전트 사용)
 status: 사내 내부망 운영 중
-stack: [Ubuntu 24.04, Docker, NVIDIA Container Toolkit, ComfyUI, FastAPI, PostgreSQL, Caddy, React]
+stack:
+  서버: [FastAPI, PostgreSQL, Caddy]
+  인프라: [Ubuntu 24.04, Docker, NVIDIA Container Toolkit]
+  UI: [React]
 links: {}
 order: 3
 featured: true
 hero: { figure: bemui/fig-system.svg, alt: "메인 서버와 보조 서버의 구성. 두 서버가 같은 설치 스크립트와 compose 파일로 만들어지고 생성 기록 DB 는 메인 서버에만 있습니다" }
+shots:
+  - { src: ./bemui/ui-node.png, alt: "NODE STUDIO 모드. 노드 그래프와 에이전트 대화" }
+  - { src: ./bemui/ui-ai.png, alt: "AI STUDIO 모드. 에이전트 대화와 대기열, 결과 패널" }
+scope:
+  - GPU 서버 공통 OS 설치 및 서버 템플릿 세팅 파일 구성
+  - 서버 내 컨테이너 구성 및 Docker 이미지 구성
+  - API 서버 설계 및 구현 (입력 검증, 공용 작업 대기열)
+  - 영상 생성, 코드 편집, AI Agent 대화창 UI 구현
+  - 사내망 배포 및 실사용 피드백을 통한 운영 장애 해결
 results:
   - {"label": "메인 서버 시스템 디스크 사용률", "before": 95, "beforeText": "95%", "after": 14, "afterText": "14%", "cond": "containerd 저장 위치와 /home 을 데이터 디스크로 이전, 패키지 캐시 9GB 삭제", "home": true, "max": 100}
   - {"label": "영상 생성 시간", "before": 307, "beforeText": "307초", "after": 307, "afterText": "307초", "cond": "1344×768, 141프레임, 20단계. VRAM 최대 38.4GB 도 같음", "beforeName": "컨테이너 없음", "afterName": "컨테이너 구성"}
@@ -56,6 +68,36 @@ alt: 메인 서버와 보조 서버의 층 구성과 경로별 전달, 두 서�
 caption: 보조 서버의 api 는 내부망을 통해 메인 서버의 db 에 연결합니다.
 ```
 
+### 3층 구성
+| 층 | 구성 요소 | 만드는 방법 |
+|---|---|---|
+| 호스트 기본 | 데이터 디스크, GPU 드라이버, Docker, NVIDIA Container Toolkit | 설치 스크립트 4개를 순서대로 실행 |
+| 서비스 | caddy, studio, code, comfyui, api, db | 두 서버가 같은 compose 파일을 실행. 서버마다 다른 값은 서버별 값 파일 1개 |
+| 작업 | 프로젝트별 학습, 추론 컨테이너 | 미구성 |
+
+- **호스트에는 4개만 설치**: 서비스가 필요로 하는 라이브러리와 모델 실행 환경은 전부 Docker 이미지 안에 있어, 서버를 새로 만들 때 OS 위에서 맞춰야 하는 항목이 4개로 고정됩니다.
+- **서버 2대는 같은 구성**: 두 서버 모두 caddy, studio, code, comfyui, api 를 실행하고, 사용자는 어느 서버의 주소로 접속해도 같은 UI 를 사용합니다.
+- **다른 점은 db 1개**: db 는 메인 서버에만 실행하고, 보조 서버의 api 는 내부망으로 메인 서버의 db 에 연결합니다. 생성 기록과 작업 대기열이 DB 1개에 있으므로 어느 서버에서 접수한 작업이든 한가한 서버가 가져가 실행합니다.
+
+### 요청 경로
+```seq
+caption: VS Code, ComfyUI, API 서버로 가는 요청의 순서. 작업 UI 요청은 로그인을 처리하는 studio 가 직접 응답합니다.
+alt: 요청 1건의 전달 순서. caddy 가 studio 에 로그인 쿠키 확인을 요청하고, 확인된 요청만 code, comfyui, api 로 전달합니다
+lanes: [브라우저, caddy, studio, code / comfyui / api]
+laneWidth: 190
+steps:
+  - [브라우저, caddy, "HTTPS 요청 (/code/, /comfy/, /studio-api/)"]
+  - [caddy, studio, 로그인 쿠키 확인 요청]
+  - { from: studio, to: caddy, text: 확인 결과, dash: true }
+  - { note: 확인되지 않은 요청은 여기서 거부, at: caddy, to: studio }
+  - [caddy, code / comfyui / api, 확인된 요청만 전달]
+  - { from: code / comfyui / api, to: 브라우저, text: 응답, dash: true }
+```
+
+- **studio 와 code 는 포트를 열지 않음**: 두 컨테이너는 caddy 를 거친 요청만 수신합니다.
+- **로그인 판정은 studio 1곳**: `/code`, `/comfy`, `/studio-api` 요청은 caddy 가 전달하기 전에 studio 의 판정을 받습니다.
+
+### 컨테이너별 역할
 | 컨테이너 | 역할 | 서버 |
 |---|---|---|
 | caddy | 내부 CA 인증서로 HTTPS 제공. 로그인 쿠키 확인 후 경로별로 전달 | 2대 |

@@ -1,10 +1,14 @@
 ---
 title: 분만 모니터링 통합 관리 툴
 summary: 터미널에서 각각 실행하던 데이터 수집, 분만 판정 분석, 통계와 코드를 수정해 출력하던 근무표를 SQLite 파일 1개를 공유하는 PyQt5 데스크탑 GUI 로 통합
-category: data
+category: tools
 period: "2026"
 role: 주임연구원. 1인 개발. DB 스키마, GUI, 판정 로직, 통계, 근무표 계산
-stack: [Python, PyQt5, SQLite, python-socketio, pandas, Matplotlib]
+stack:
+  언어: [Python]
+  서버: [SQLite, python-socketio]
+  UI: [PyQt5]
+  도구: [pandas]
 order: 2.5
 hero: { image: ./mades/stats-weekly.png, alt: "통계 탭의 주간 통계. 농장별 분만복수, 총산자수, 분석건수, 샘플링률, 모델정탐률, 작업자정탐률이 테이블로 출력됩니다", caption: "통계 탭의 주간 통계. 이미지의 농장 이름과 수치는 가상의 값입니다." }
 ---

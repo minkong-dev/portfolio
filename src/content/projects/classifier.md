@@ -5,11 +5,19 @@ category: ml
 period: 5~7일
 role: 인턴. 1인 수행. 데이터 수집, 모델 학습, API 서버 구현, Docker 패키징. 2026년 12월의 재실험은 개인 실험
 status: 완료
-stack: [PyTorch, TorchVision, EfficientNet-B0, FastAPI, Docker]
+stack:
+  서버: [FastAPI]
+  인프라: [Docker]
+  AI: [PyTorch, TorchVision, EfficientNet-B0]
 links: { repo: "https://github.com/minkong-dev/Multi_Head_Claasifier" }
 order: 1
 featured: true
 hero: { image: ./classifier/chart/model_chart.png, alt: "백본 모델 6종의 정확도, 파라미터 수, 효율성을 비교한 종합 차트" }
+scope:
+  - 학습 데이터 수집 및 데이터셋 구축
+  - 멀티헤드 모델 구조 설계 및 백본 비교 학습
+  - FastAPI 추론 서버 구현 및 Docker 패키징
+  - 공개 이미지로 품종 분류 재실험
 results:
   - {"label": "동물 10종 분류 정확도", "after": 85.9, "afterText": "85.9%", "cond": "EfficientNet-B0", "max": 100, "afterName": "정확도"}
   - {"label": "돼지 품종 5종 분류 정확도", "after": 58.7, "afterText": "58.7%", "cond": "EfficientNet-B0", "max": 100, "afterName": "정확도"}

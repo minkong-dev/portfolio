@@ -1,5 +1,6 @@
 // 메인 페이지: 스크롤이 멈추면 구간의 시작 위치로 맞추고, 분야 띠에 현재 분야를 표시하고, viewport 에 들어온 영상을 재생합니다.
 import { guideTarget, toScreens } from './guide.ts';
+import { slideIndex, stepIndex } from './slides.ts';
 
 // ---------- 스크롤 유도 ----------
 // 마우스나 터치패드를 쓰는 넓은 viewport 에서만 동작합니다. 좁은 viewport 에서는 카드가 viewport 보다 길어서 맞출 구간이 없습니다.
@@ -102,4 +103,17 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     video.addEventListener('play', () => stoppedByVisitor.delete(video));
     player.observe(video);
   });
+}
+
+// ---------- 큰 카드의 이미지 넘기기 ----------
+// 이전, 다음 버튼과 점을 누르면 그 이미지로 이동하고, 손가락으로 넘기면 점이 따라 바뀝니다.
+for (const media of document.querySelectorAll<HTMLElement>('.entry-media')) {
+  const slides = media.querySelector<HTMLElement>('[data-slides]');
+  const dots = [...media.querySelectorAll<HTMLElement>('[data-dot]')];
+  if (!slides || dots.length < 2) continue;
+  const current = () => slideIndex(slides.scrollLeft, slides.clientWidth, dots.length);
+  const go = (index: number) => slides.scrollTo({ left: slides.clientWidth * index, behavior: 'smooth' });
+  dots.forEach((dot, index) => dot.addEventListener('click', () => go(index)));
+  media.querySelectorAll<HTMLElement>('[data-step]').forEach((button) => button.addEventListener('click', () => go(stepIndex(current(), Number(button.dataset.step), dots.length))));
+  slides.addEventListener('scroll', () => dots.forEach((dot, index) => (index === current() ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current'))), { passive: true });
 }

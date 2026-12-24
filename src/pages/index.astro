@@ -4,13 +4,12 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Entry from '../components/Entry.astro';
 import Mini from '../components/Mini.astro';
-import { PROFILE } from '../profile.ts';
-import { career, chapters, url } from '../lib.ts';
+import { CAREER, PROFILE } from '../profile.ts';
+import { chapters, url } from '../lib.ts';
 import '../styles/home.css';
 
 const all = await getCollection('projects');
 const fields = chapters(all);
-const jobs = career(all);
 // 사진 파일(src/assets/profile.*)이 있으면 첫 구역에 표시합니다. 없으면 개발 서버에서만 자리를 표시합니다.
 const photo = Object.values(import.meta.glob<{ default: ImageMetadata }>('../assets/profile.{jpg,jpeg,png,webp,avif}', { eager: true }))[0]?.default;
 const showPhoto = Boolean(photo) || import.meta.env.DEV;
@@ -48,7 +47,7 @@ const MINI_COLUMNS = 3;
       <div class="wrap">
         <h2 id="h-career">경력</h2>
         <ol class="jobs">
-          {jobs.map((job) => (
+          {CAREER.map((job) => (
             <li>
               <p class="when">{job.period}</p>
               <div class="who">
@@ -57,7 +56,6 @@ const MINI_COLUMNS = 3;
               </div>
               <div class="what">
                 <p>{job.note}</p>
-                <ul>{job.projects.map((p) => <li><a href={url(`p/${p.id}/`)}>{p.data.title}</a></li>)}</ul>
               </div>
             </li>
           ))}

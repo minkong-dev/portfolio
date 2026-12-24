@@ -4,11 +4,20 @@ summary: Claude Code 의 하네스(규칙, 스킬, 훅, 에이전트)를 저장�
 category: ax
 period: 2026.08 ~ 2026.10
 role: 개인 프로젝트. 설계, 구현, 문서
-stack: [Claude Code, Python 표준 라이브러리, POSIX sh, Git hooks, Obsidian]
+stack:
+  언어: [Python 표준 라이브러리, POSIX sh]
+  AI: [Claude Code]
+  도구: [Git hooks, Obsidian]
 links: {}
 order: 2
 featured: true
 hero: { figure: fio/fig-links.svg, alt: "FIO 저장소가 원본이고 ~/.claude 와 프로젝트 저장소는 링크로 연결됩니다", caption: "원본은 FIO 저장소 1곳이고 나머지에는 링크만 둡니다." }
+scope:
+  - 하네스 구성 및 컨텍스트 비용 측정
+  - OS 별 링크 방식 설치 스크립트 구현
+  - 프로젝트 적용 절차(init 7단계) 설계
+  - 삭제 명령 차단, 문체 경고, Git 훅 구현
+  - 코드 그래프 및 리팩토링 검수 도구 구현
 results:
   - {"label": "요청마다 추가되는 스킬, 에이전트 설명 토큰", "before": 40637, "beforeText": "40,637", "after": 2553, "afterText": "2,553", "cond": "2026-09-07 Banblit 에서 측정", "home": true, "beforeName": "플러그인 전체", "afterName": "쓰는 것만 설치"}
 ---

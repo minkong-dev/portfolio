@@ -1,11 +1,15 @@
 ---
 title: 학습 데이터 취득 툴
 summary: 분만 영상을 재생하면서 추론 서버의 YOLO 추론 결과를 확인하고, 클래스 키 입력으로 프레임 이미지와 YOLO 라벨을 저장하는 취득 툴. 즉시 저장 구조를 메모리 스택 기반 일괄 저장으로 변경해 롤백과 폴더 모드 추가
-category: data
+category: tools
 period: 5~7일
 role: 인턴. 1인 개발. 기존 취득 툴 개선
 status: 사내 사용 완료
-stack: [Python, PyQt5, OpenCV, Triton Inference Server, gRPC, YOLO]
+stack:
+  언어: [Python]
+  AI: [OpenCV, YOLO]
+  MLOps: [Triton Inference Server]
+  UI: [PyQt5]
 links: { repo: "https://github.com/minkong-dev/Asquisition_Tool" }
 order: 3
 hero: { image: ./acq/first-screen.png, alt: "취득 툴의 설정 UI. 추론 서버와 모델 선택, 단축키 가이드, 클래스별 처리 현황, 폴더 모드 진행 상황", caption: "설정 UI. 영상 재생과 키 입력은 별도의 OpenCV 창에서 처리합니다." }

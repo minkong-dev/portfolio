@@ -1,11 +1,14 @@
 ---
 title: 분만 영상 어노테이션 툴
 summary: 돼지 분만 영상에서 분만 구간과 상태값 7종을 프레임 단위로 마킹해 CSV 로 저장하는 어노테이션 툴. 2,300줄 이상의 단일 스크립트를 7개 서브패키지로 모듈화
-category: data
+category: tools
 period: 5~7일
 role: 인턴. 동료와 설계를 상의하고 툴은 각자 개발
 status: 사내 사용 완료
-stack: [Python, OpenCV, Tkinter]
+stack:
+  언어: [Python]
+  AI: [OpenCV]
+  UI: [Tkinter]
 links: { repo: "https://github.com/minkong-dev/Video_Labeling_Tool" }
 order: 5
 results:

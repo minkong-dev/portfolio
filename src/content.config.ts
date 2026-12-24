@@ -33,7 +33,7 @@ const projects = defineCollection({
       period: z.coerce.string(),
       role: z.string(),
       status: z.string().optional(),
-      stack: z.array(z.string()),
+      stack: z.record(z.string(), z.array(z.string())),
       links: z.object({ repo: z.string().url().optional(), live: z.string().url().optional() }).default({}),
       // true 면 메인 페이지에서 큰 카드로 표시하고 분야 안에서 먼저 놓습니다.
       featured: z.boolean().default(false),
