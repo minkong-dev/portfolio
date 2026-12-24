@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 468">
+  <defs>
+    <marker id="rs-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="fill-ink" d="M0,0 L8,4 L0,8 z"/></marker>
+  </defs>
+
+  <!-- 상태 3개 -->
+  <rect class="box" x="40" y="170" width="180" height="70" rx="35"/>
+  <text class="t-h" x="130" y="210" text-anchor="middle">비어 있음</text>
+  <rect class="box-on" x="430" y="170" width="180" height="70" rx="35"/>
+  <text class="t-h" x="520" y="202" text-anchor="middle">점유</text>
+  <text class="t-s" x="520" y="222" text-anchor="middle">점유자 1</text>
+  <rect class="box-crit" x="820" y="170" width="180" height="70" rx="35"/>
+  <text class="t-h" x="910" y="202" text-anchor="middle">점유</text>
+  <text class="t-s" x="910" y="222" text-anchor="middle">점유자 2 이상</text>
+
+  <!-- 비어 있음 → 점유 -->
+  <path class="wire" d="M196,172 C240,96 410,96 454,172" marker-end="url(#rs-head)"/>
+  <text class="t" x="325" y="78" text-anchor="middle">허가 없는 진입 보고</text>
+  <rect class="fill-crit" x="247" y="88" width="8" height="8"/>
+  <text class="t-crit" x="261" y="97">위험 UNAUTHORIZED ENTRY</text>
+
+  <path class="wire" d="M220,205 L428,205" marker-end="url(#rs-head)"/>
+  <text class="t" x="325" y="196" text-anchor="middle">관제사의 허가</text>
+  <rect class="fill-soft" x="277" y="215" width="8" height="8"/>
+  <text class="t-b" x="291" y="224">정보 OCCUPIED</text>
+
+  <!-- 점유 → 비어 있음 -->
+  <path class="wire" d="M454,238 C410,314 240,314 196,238" marker-end="url(#rs-head)"/>
+  <text class="t" x="325" y="318" text-anchor="middle">비움 보고 또는 300초 경과</text>
+  <rect class="fill-soft" x="287" y="328" width="8" height="8"/>
+  <text class="t-b" x="301" y="337">해제 CLEAR</text>
+
+  <!-- 점유 → 점유자 2 이상 -->
+  <path class="wire" d="M586,172 C630,96 800,96 844,172" marker-end="url(#rs-head)"/>
+  <text class="t" x="715" y="78" text-anchor="middle">지시받은 진입 보고</text>
+  <text class="t-s" x="715" y="97" text-anchor="middle">경보 없음</text>
+
+  <path class="wire" d="M610,205 L818,205" marker-end="url(#rs-head)"/>
+  <text class="t" x="715" y="196" text-anchor="middle">다른 콜사인에 허가</text>
+  <rect class="fill-crit" x="621" y="215" width="8" height="8"/>
+  <text class="t-crit" x="635" y="224">위험 CONFLICTING CLEARANCE</text>
+
+  <!-- 점유자 2 이상 → 점유 -->
+  <path class="wire" d="M844,238 C800,314 630,314 586,238" marker-end="url(#rs-head)"/>
+  <text class="t" x="715" y="318" text-anchor="middle">1명이 비움 보고 또는 300초 경과</text>
+  <text class="t-s" x="715" y="337" text-anchor="middle">남은 점유자를 대시보드에 표시</text>
+
+  <!-- 점유자가 바뀌지 않는 발화 -->
+  <line class="wire-soft" x1="40" y1="372" x2="1000" y2="372"/>
+  <text class="t-b" x="40" y="398">점유 중에 점유자가 바뀌지 않는 발화</text>
+  <text class="t" x="330" y="398">같은 콜사인에 다시 허가</text>
+  <text class="t-s" x="610" y="398">300초를 새로 셉니다</text>
+  <text class="t" x="330" y="424">다른 콜사인의 진입 요청</text>
+  <rect class="fill-ink" x="610" y="415" width="8" height="8"/>
+  <text class="t-b" x="624" y="424">주의 NO FURTHER ENTRY</text>
+  <text class="t" x="330" y="450">다른 콜사인의 허가 없는 진입 보고</text>
+  <rect class="fill-crit" x="610" y="441" width="8" height="8"/>
+  <text class="t-crit" x="624" y="450">위험 SIMULTANEOUS OCCUPANCY</text>
+  <text class="t-s" x="850" y="450">점유자로 넣지 않습니다</text>
+</svg>

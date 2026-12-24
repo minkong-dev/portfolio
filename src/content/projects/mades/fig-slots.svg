@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 226">
+  <!-- 가로 위치: 150 + (06:00 부터의 시간) × 30.833 -->
+  <text class="t-b" x="16" y="66">DEM</text>
+  <text class="t-b" x="16" y="122">모니터링</text>
+
+  <!-- DEM -->
+  <rect class="box" x="150" y="44" width="246.7" height="34" rx="4"/>
+  <text class="t-s ink" x="273.3" y="65" text-anchor="middle">오전 06:00 ~ 14:00</text>
+  <rect class="box" x="396.7" y="44" width="246.6" height="34" rx="4"/>
+  <text class="t-s ink" x="520" y="65" text-anchor="middle">오후 14:00 ~ 22:00</text>
+  <rect class="box-on" x="643.3" y="44" width="185" height="34" rx="4"/>
+  <text class="t-s ink" x="766.6" y="65" text-anchor="middle">야간 22:00 ~ 04:00</text>
+  <rect class="box-plane dash" x="828.3" y="44" width="61.7" height="34" rx="4"/>
+  <text class="t-s" x="859.2" y="65" text-anchor="middle">없음</text>
+
+  <!-- 모니터링 -->
+  <rect class="box-plane dash" x="150" y="100" width="370" height="34" rx="4"/>
+  <text class="t-s" x="335" y="121" text-anchor="middle">없음</text>
+  <rect class="box" x="520" y="100" width="154.2" height="34" rx="4"/>
+  <text class="t-s ink" x="597.1" y="121" text-anchor="middle">주간 18:00 ~ 23:00</text>
+  <rect class="box-on" x="674.2" y="100" width="154.1" height="34" rx="4"/>
+  <text class="t-s ink" x="766.6" y="121" text-anchor="middle">야간 23:00 ~ 04:00</text>
+  <rect class="box-plane dash" x="828.3" y="100" width="61.7" height="34" rx="4"/>
+  <text class="t-s" x="859.2" y="121" text-anchor="middle">없음</text>
+
+  <!-- 자정 -->
+  <path class="wire-mid dash" d="M705,30 L705,146"/>
+  <text class="t-s ink" x="705" y="22" text-anchor="middle">자정</text>
+  <path class="wire-on" d="M705,146 L705,156 L828.3,156 L828.3,146"/>
+  <text class="t-s ink" x="766.6" y="176" text-anchor="middle">날짜는 다음 날, 근무표는 전날의 야간 슬롯</text>
+
+  <!-- 시간축 -->
+  <path class="wire-mid" d="M150,194 L890,194"/>
+  <path class="wire-mid" d="M150,190 L150,198 M396.7,190 L396.7,198 M520,190 L520,198 M643.3,190 L643.3,198 M705,190 L705,198 M828.3,190 L828.3,198 M890,190 L890,198"/>
+  <text class="t-s" x="150" y="214" text-anchor="middle">06:00</text>
+  <text class="t-s" x="396.7" y="214" text-anchor="middle">14:00</text>
+  <text class="t-s" x="520" y="214" text-anchor="middle">18:00</text>
+  <text class="t-s" x="643.3" y="214" text-anchor="middle">22:00</text>
+  <text class="t-s" x="705" y="214" text-anchor="middle">00:00</text>
+  <text class="t-s" x="828.3" y="214" text-anchor="middle">04:00</text>
+  <text class="t-s" x="890" y="214" text-anchor="middle">06:00</text>
+</svg>

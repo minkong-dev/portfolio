@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 302">
+  <defs>
+    <marker id="su-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="fill-ink" d="M0,0 L8,4 L0,8 z"/></marker>
+    <marker id="su-on" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="fill-on" d="M0,0 L8,4 L0,8 z"/></marker>
+  </defs>
+
+  <!-- 변경 전 -->
+  <text class="t-h" x="16" y="22">변경 전</text>
+  <text class="t-s" x="76" y="22">설정 창과 라벨링 창이 서로 다른 프로세스이고, 상태를 파일로 주고받습니다</text>
+
+  <rect class="box" x="16" y="40" width="270" height="72" rx="4"/>
+  <text class="t-b" x="30" y="64">PyQt5 설정 창</text>
+  <text class="t-s ink" x="30" y="86">폴더 선택, 설정, 진행 상태 표시</text>
+  
+  <rect class="box" x="434" y="40" width="270" height="72" rx="4"/>
+  <text class="t-b" x="448" y="64">OpenCV 라벨링 창</text>
+  <text class="t-s ink" x="448" y="86">이미지 표시</text>
+  <text class="t-s ink" x="448" y="104">키보드, 마우스 입력</text>
+
+  <path class="wire" d="M286,64 L432,64" marker-end="url(#su-ink)"/>
+  <text class="t-s ink" x="360" y="55" text-anchor="middle">별도 프로세스로 실행</text>
+  <path class="wire" d="M434,90 L288,90" marker-end="url(#su-ink)"/>
+  <text class="t-s ink" x="360" y="106" text-anchor="middle">상태 파일</text>
+
+  <!-- 변경 후 -->
+  <text class="t-h" x="16" y="158">변경 후</text>
+  <text class="t-s" x="76" y="158">PyQt5 창 1개가 UI 를 담당하고, OpenCV 는 연산만 합니다</text>
+
+  <rect class="box-plane" x="16" y="174" width="688" height="112" rx="4"/>
+  <text class="t-s" x="30" y="194">프로세스 1개, 창 1개</text>
+
+  <rect class="box-on" x="30" y="204" width="280" height="68" rx="4"/>
+  <text class="t-b" x="44" y="228">PyQt5 창</text>
+  <text class="t-s ink" x="44" y="246">설정, 이미지 표시</text>
+  <text class="t-s ink" x="44" y="262">키보드, 마우스 입력</text>
+
+  <rect class="box" x="410" y="204" width="280" height="68" rx="4"/>
+  <text class="t-b" x="424" y="228">라벨링 로직</text>
+  <text class="t-s ink" x="424" y="246">SAM2 추론, 마스크 연산, 저장</text>
+  <text class="t-s ink" x="424" y="262">브러시 그리기 (OpenCV)</text>
+
+  <path class="wire-on" d="M310,226 L408,226" marker-end="url(#su-on)"/>
+  <text class="t-s ink" x="360" y="217" text-anchor="middle">함수 호출</text>
+  <path class="wire-on" d="M410,252 L312,252" marker-end="url(#su-on)"/>
+  <text class="t-s ink" x="360" y="268" text-anchor="middle">합성한 이미지</text>
+</svg>

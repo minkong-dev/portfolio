@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Entry from '../components/Entry.astro';
+import Mini from '../components/Mini.astro';
+import { PROFILE } from '../profile.ts';
+import { career, chapters, url } from '../lib.ts';
+import '../styles/home.css';
+
+const all = await getCollection('projects');
+const fields = chapters(all);
+const jobs = career(all);
+// 사진 파일(src/assets/profile.*)이 있으면 첫 구역에 표시합니다. 없으면 개발 서버에서만 자리를 표시합니다.
+const photo = Object.values(import.meta.glob<{ default: ImageMetadata }>('../assets/profile.{jpg,jpeg,png,webp,avif}', { eager: true }))[0]?.default;
+const showPhoto = Boolean(photo) || import.meta.env.DEV;
+// 스크롤이 멈추면 data-stop 이 있는 요소의 시작 위치로 맞춥니다(scripts/home.ts). 첫 분야는 프로젝트 구역의 시작과 같은 구간이므로 따로 두지 않습니다.
+// 분야마다 스크롤 진행 timeline 을 1개씩 둡니다. 분야 띠의 진행선이 이 timeline 을 따라 채워집니다.
+const timeline = (key: string) => `--field-${key}`;
+// 작은 카드를 한 줄에 놓는 개수. home.css 의 .minis 열 수와 같은 값입니다.
+const MINI_COLUMNS = 3;
+---
+<Base title={`${PROFILE.name} 포트폴리오`} description={PROFILE.intro}>
+  <main class="home">
+    <section class:list={['hero', { 'no-photo': !showPhoto }]} id="top" aria-labelledby="name" data-stop>
+      <div class="wrap">
+        <div class="hero-text">
+          <h1 id="name">{PROFILE.name}</h1>
+          <p class="intro">{PROFILE.intro}</p>
+        </div>
+        {showPhoto && (
+          <div class="hero-photo">
+            {photo ? (
+              <Image src={photo} alt={`${PROFILE.name} 사진`} widths={[480, 720, 960]} sizes="(min-width: 980px) 400px, 62vw" loading="eager" fetchpriority="high" />
+            ) : (
+              <p>사진 자리입니다. src/assets/profile.jpg 파일을 넣으면 표시됩니다.</p>
+            )}
+          </div>
+        )}
+        <a class="down" href="#career">
+          경력
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.5v10.5M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="career" id="career" aria-labelledby="h-career" data-stop>
+      <div class="wrap">
+        <h2 id="h-career">경력</h2>
+        <ol class="jobs">
+          {jobs.map((job) => (
+            <li>
+              <p class="when">{job.period}</p>
+              <div class="who">
+                <h3>{job.org}</h3>
+                <p>{job.role}</p>
+              </div>
+              <div class="what">
+                <p>{job.note}</p>
+                <ul>{job.projects.map((p) => <li><a href={url(`p/${p.id}/`)}>{p.data.title}</a></li>)}</ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="h-projects" style={`timeline-scope: ${fields.map((f) => timeline(f.key)).join(', ')}`} data-stop>
+      <div class="fields">
+        <div class="wrap">
+          <h2 id="h-projects">프로젝트</h2>
+          <nav aria-label="프로젝트 분야">
+            <ul>
+              {fields.map((f) => (
+                <li>
+                  <a href={`#${f.key}`} aria-label={`${f.name} 프로젝트 ${f.projects.length}건`}>{f.name}<small>{f.projects.length}</small></a>
+                  <i aria-hidden="true" style={`animation-timeline: ${timeline(f.key)}`}></i>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </div>
+      {fields.map((f, n) => {
+        const entries = f.projects.filter((p) => p.data.featured);
+        const minis = f.projects.filter((p) => !p.data.featured);
+        return (
+          <section class="chapter" id={f.key} aria-labelledby={`h-${f.key}`} style={`view-timeline-name: ${timeline(f.key)}`} data-stop={n > 0 ? '' : undefined}>
+            <div class="wrap">
+              <h3 class="chapter-head" id={`h-${f.key}`}>{f.name}</h3>
+              {entries.map((p, i) => <Entry project={p} stop={i > 0} />)}
+              {minis.length > 0 && <div class="minis" data-rows={Math.ceil(minis.length / MINI_COLUMNS)} data-stop={entries.length > 0 ? '' : undefined}>{minis.map((p) => <Mini project={p} />)}</div>}
+            </div>
+          </section>
+        );
+      })}
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="h-contact" data-stop>
+      <div class="wrap">
+        <h2 id="h-contact">연락처</h2>
+        <p class="mail"><a href={`mailto:${PROFILE.email}`} translate="no">{PROFILE.email}</a></p>
+        <p class="git"><a href={`https://github.com/${PROFILE.github}`} translate="no">github.com/{PROFILE.github}</a></p>
+      </div>
+    </section>
+  </main>
+  <script>
+    import '../scripts/home.ts';
+  </script>
+</Base>

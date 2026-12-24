@@ -1,0 +1,21 @@
+---
+// 메인 페이지 카드의 측정 결과. 이름과 값만 적습니다. 측정 조건과 막대 차트는 상세 페이지에 있습니다.
+interface Props {
+  results: { label: string; beforeName: string; beforeText?: string; afterName: string; afterText: string; targetText?: string }[];
+  // true 면 옆으로 나란히 놓습니다.
+  row?: boolean;
+}
+const { results, row = false } = Astro.props;
+---
+<dl class:list={['figures', { row }]}>
+  {results.map((r) => (
+    <div>
+      <dt>{r.label}</dt>
+      <dd>
+        {r.beforeText && <span>{r.beforeName} {r.beforeText}</span>}
+        <strong>{(r.beforeText || r.targetText) && `${r.afterName} `}{r.afterText}</strong>
+        {r.targetText && <span>{r.targetText}</span>}
+      </dd>
+    </div>
+  ))}
+</dl>

@@ -1,0 +1,32 @@
+---
+// 프로젝트의 대표 이미지 1개를 그립니다. 영상, 이미지, 직접 그린 그림(SVG) 중 있는 것을 씁니다.
+import { Image } from 'astro:assets';
+import { media } from '../lib.ts';
+import { renderFigure } from '../md/blocks.mjs';
+
+interface Props {
+  hero: { video?: string; poster?: string; image?: ImageMetadata; figure?: string; alt: string };
+  // list: 메인 페이지. 영상은 viewport 에 들어왔을 때 소리 없이 재생합니다(scripts/home.ts). detail: 상세 페이지. 이미지를 누르면 확대합니다.
+  mode: 'list' | 'detail';
+  sizes: string;
+  eager?: boolean;
+}
+const { hero, mode, sizes, eager = false } = Astro.props;
+const list = mode === 'list';
+const figure = !hero.video && !hero.image && hero.figure ? renderFigure({ src: hero.figure, alt: hero.alt }) : null;
+// 이미지의 가로세로 비율. 메인 페이지에서 이미지를 불러오기 전에 틀의 크기를 정하는 데 씁니다(styles/home.css).
+const ratio = hero.image ? (hero.image.width / hero.image.height).toFixed(4) : undefined;
+---
+{hero.video ? (
+  <div class="frame">
+    <video controls muted loop playsinline preload={list ? 'none' : 'metadata'} poster={hero.poster && media(hero.poster)} aria-label={hero.alt} data-autoplay={list ? '' : undefined}>
+      <source src={media(hero.video)} type="video/mp4" />
+    </video>
+  </div>
+) : hero.image ? (
+  <div class="frame" style={`--ratio: ${ratio}`}>
+    <Image src={hero.image} alt={hero.alt} widths={[640, 960, 1280, 1920, hero.image.width]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} data-zoom={list ? undefined : ''} />
+  </div>
+) : figure ? (
+  <div class="frame pad" set:html={figure} />
+) : null}

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 318">
+  <defs>
+    <marker id="rb-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="fill-crit" d="M0,0 L8,4 L0,8 z"/></marker>
+  </defs>
+
+  <text class="t-b" x="20" y="30">관제사</text>
+  <text class="t-s" x="20" y="48">먼저 전사된 문장</text>
+  <g>
+    <rect class="box-plane" x="150" y="14" width="74" height="40" rx="5"/><text class="t" x="187" y="39" text-anchor="middle">SKL412</text>
+    <rect class="box-on" x="232" y="14" width="78" height="40" rx="5"/><text class="t" x="271" y="39" text-anchor="middle">runway</text>
+    <rect class="box-on" x="318" y="14" width="52" height="40" rx="5"/><text class="t" x="344" y="39" text-anchor="middle">one</text>
+    <rect class="box-on" x="378" y="14" width="46" height="40" rx="5"/><text class="t" x="401" y="39" text-anchor="middle">six</text>
+    <rect class="box-on" x="432" y="14" width="62" height="40" rx="5"/><text class="t" x="463" y="39" text-anchor="middle">right</text>
+    <rect class="box-plane" x="502" y="14" width="76" height="40" rx="5"/><text class="t" x="540" y="39" text-anchor="middle">cleared</text>
+    <rect class="box-plane" x="586" y="14" width="44" height="40" rx="5"/><text class="t" x="608" y="39" text-anchor="middle">for</text>
+    <rect class="box-plane" x="638" y="14" width="80" height="40" rx="5"/><text class="t" x="678" y="39" text-anchor="middle">takeoff</text>
+  </g>
+  <path class="wire-on" d="M232,64 L494,64"/>
+  <text class="t-s" x="363" y="82" text-anchor="middle">토큰 4개 묶음이 출력에 1번 나옴</text>
+
+  <text class="t-b" x="20" y="150">조종사 복창</text>
+  <text class="t-s" x="20" y="168">같은 출력에 이어서 전사</text>
+  <g>
+    <rect class="box-plane" x="150" y="134" width="76" height="40" rx="5"/><text class="t" x="188" y="159" text-anchor="middle">cleared</text>
+    <rect class="box-plane" x="234" y="134" width="44" height="40" rx="5"/><text class="t" x="256" y="159" text-anchor="middle">for</text>
+    <rect class="box-plane" x="286" y="134" width="80" height="40" rx="5"/><text class="t" x="326" y="159" text-anchor="middle">takeoff</text>
+    <rect class="box-on" x="374" y="134" width="78" height="40" rx="5"/><text class="t" x="413" y="159" text-anchor="middle">runway</text>
+    <rect class="box-on" x="460" y="134" width="52" height="40" rx="5"/><text class="t" x="486" y="159" text-anchor="middle">one</text>
+    <rect class="box-on" x="520" y="134" width="46" height="40" rx="5"/><text class="t" x="543" y="159" text-anchor="middle">six</text>
+    <rect class="box-crit" x="574" y="134" width="62" height="40" rx="5"/><text class="t" x="605" y="159" text-anchor="middle">right</text>
+    <path class="wire-crit" d="M580,140 L630,168 M630,140 L580,168"/>
+  </g>
+  <text class="t-crit" x="652" y="150">같은 4개 묶음이 2번째가 되므로</text>
+  <text class="t-crit" x="652" y="168">옵션이 right 의 확률을 0 으로 만듦</text>
+
+  <path class="wire-crit" d="M605,180 L605,236" marker-end="url(#rb-head)"/>
+  <rect class="box" x="574" y="244" width="62" height="40" rx="5"/><text class="t-b" x="605" y="269" text-anchor="middle">left</text>
+  <text class="t" x="652" y="262">모델은 다음 후보를 출력</text>
+  <text class="t-s" x="652" y="280">오류 로그 없음. 옵션은 정해진 대로 동작</text>
+
+  <text class="t-s" x="20" y="262">관제사 문장의 활주로는 맞고,</text>
+  <text class="t-s" x="20" y="280">복창 문장의 활주로만 반대로 전사됩니다</text>
+</svg>

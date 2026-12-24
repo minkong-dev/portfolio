@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 452">
+  <defs>
+    <marker id="cs-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="fill-ink" d="M0,0 L8,4 L0,8 z"/></marker>
+    <marker id="cs-mid" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="fill-mid" d="M0,0 L8,4 L0,8 z"/></marker>
+  </defs>
+
+  <!-- 서버 경계 -->
+  <rect class="box-plane" x="14" y="78" width="952" height="360" rx="10"/>
+  <text class="t-b" x="392" y="97">서버 1대</text>
+  <text class="t-s" x="450" y="97">Docker Compose</text>
+
+  <!-- 서버 밖 -->
+  <rect class="box dash" x="30" y="14" width="120" height="36" rx="2"/>
+  <text class="t-b" x="90" y="37" text-anchor="middle">브라우저</text>
+  <rect class="box dash" x="250" y="14" width="120" height="36" rx="2"/>
+  <text class="t-b" x="310" y="37" text-anchor="middle">객체 저장소</text>
+  <path class="wire-mid" d="M152,32 L248,32" marker-start="url(#cs-mid)" marker-end="url(#cs-mid)"/>
+  <text class="t-s" x="200" y="66" text-anchor="middle">임시 주소로 파일을 직접 전송</text>
+  <rect class="box dash" x="600" y="14" width="120" height="36" rx="2"/>
+  <text class="t-b" x="660" y="37" text-anchor="middle">결제사</text>
+  <rect class="box dash" x="790" y="14" width="140" height="36" rx="2"/>
+  <text class="t-b" x="860" y="37" text-anchor="middle">AI 생성 공급사</text>
+  <path class="wire" d="M90,50 L90,104" marker-end="url(#cs-ink)"/>
+  <text class="t-s" x="98" y="97">443</text>
+  <path class="wire" d="M660,50 L660,104" marker-end="url(#cs-ink)"/>
+  <text class="t-s" x="668" y="70">웹훅</text>
+  <path class="wire" d="M860,50 L860,104" marker-end="url(#cs-ink)"/>
+  <text class="t-s" x="868" y="70">웹훅</text>
+
+  <!-- 입구 2단 -->
+  <rect class="box" x="30" y="106" width="920" height="32" rx="6"/>
+  <text class="t-b" x="46" y="127">caddy</text>
+  <text class="t-s" x="96" y="127">외부에 여는 포트는 80, 443 뿐. HTTPS 인증서, 프론트엔드 파일 제공</text>
+  <path class="wire" d="M490,138 L490,152" marker-end="url(#cs-ink)"/>
+  <rect class="box" x="30" y="154" width="920" height="32" rx="6"/>
+  <text class="t-b" x="46" y="175">gateway</text>
+  <text class="t-s" x="110" y="175">로그인 확인, CSRF 검증, 요청 크기 제한, 웹훅 수신</text>
+
+  <!-- orchestrator -->
+  <path class="wire-mid dash" d="M76,186 L76,216" marker-end="url(#cs-mid)"/>
+  <rect class="box" x="30" y="218" width="92" height="84" rx="6"/>
+  <path style="fill:var(--plane);stroke:none" d="M31,274 h90 v22 q0,5 -5,5 h-80 q-5,0 -5,-5 z"/>
+  <path class="wire-soft" d="M30,274 h92"/>
+  <text class="t-b" x="76" y="243" text-anchor="middle">orchestrator</text>
+  <text class="t-s" x="76" y="261" text-anchor="middle">작업 순서 관리</text>
+  <text class="t-s" x="76" y="292" text-anchor="middle">스키마</text>
+  <path class="wire" d="M76,302 L76,334"/>
+  <!-- account -->
+  <path class="wire-mid dash" d="M179.5,186 L179.5,216" marker-end="url(#cs-mid)"/>
+  <rect class="box" x="133.5" y="218" width="92" height="84" rx="6"/>
+  <path style="fill:var(--plane);stroke:none" d="M134.5,274 h90 v22 q0,5 -5,5 h-80 q-5,0 -5,-5 z"/>
+  <path class="wire-soft" d="M133.5,274 h92"/>
+  <text class="t-b" x="179.5" y="243" text-anchor="middle">account</text>
+  <text class="t-s" x="179.5" y="261" text-anchor="middle">가입, 로그인</text>
+  <text class="t-s" x="179.5" y="292" text-anchor="middle">스키마</text>
+  <path class="wire" d="M179.5,302 L179.5,334"/>
+  <path class="wire-mid" d="M210.5,233 l8,-8" marker-end="url(#cs-mid)"/>
+  <!-- billing -->
+  <path class="wire-mid dash" d="M283,186 L283,216" marker-end="url(#cs-mid)"/>
+  <rect class="box" x="237" y="218" width="92" height="84" rx="6"/>
+  <path style="fill:var(--plane);stroke:none" d="M238,274 h90 v22 q0,5 -5,5 h-80 q-5,0 -5,-5 z"/>
+  <path class="wire-soft" d="M237,274 h92"/>
+  <text class="t-b" x="283" y="243" text-anchor="middle">billing</text>
+  <text class="t-s" x="283" y="261" text-anchor="middle">크레딧, 결제</text>
+  <text class="t-s" x="283" y="292" text-anchor="middle">스키마</text>
+  <path class="wire" d="M283,302 L283,334"/>
+  <path class="wire-mid" d="M314,233 l8,-8" marker-end="url(#cs-mid)"/>
+  <!-- scenario -->
+  <path class="wire-mid dash" d="M386.5,186 L386.5,216" marker-end="url(#cs-mid)"/>
+  <rect class="box" x="340.5" y="218" width="92" height="84" rx="6"/>
+  <path style="fill:var(--plane);stroke:none" d="M341.5,274 h90 v22 q0,5 -5,5 h-80 q-5,0 -5,-5 z"/>
+  <path class="wire-soft" d="M340.5,274 h92"/>
+  <text class="t-b" x="386.5" y="243" text-anchor="middle">scenario</text>
+  <text class="t-s" x="386.5" y="261" text-anchor="middle">대본</text>
+  <text class="t-s" x="386.5" y="292" text-anchor="middle">스키마</text>
+  <path class="wire" d="M386.5,302 L386.5,334"/>
+  <!-- library -->
+  <path class="wire-mid dash" d="M490,186 L490,216" marker-end="url(#cs-mid)"/>
+  <rect class="box" x="444" y="218" width="92" height="84" rx="6"/>
+  <path style="fill:var(--plane);stroke:none" d="M445,274 h90 v22 q0,5 -5,5 h-80 q-5,0 -5,-5 z"/>
+  <path class="wire-soft" d="M444,274 h92"/>
+  <text class="t-b" x="490" y="243" text-anchor="middle">library</text>
+  <text class="t-s" x="490" y="261" text-anchor="middle">인물, 장소 자료</text>
+  <text class="t-s" x="490" y="292" text-anchor="middle">스키마</text>
+  <path class="wire" d="M490,302 L490,334"/>
+  <!-- directing -->
+  <path class="wire-mid dash" d="M593.5,186 L593.5,216" marker-end="url(#cs-mid)"/>
+  <rect class="box" x="547.5" y="218" width="92" height="84" rx="6"/>
+  <path style="fill:var(--plane);stroke:none" d="M548.5,274 h90 v22 q0,5 -5,5 h-80 q-5,0 -5,-5 z"/>
+  <path class="wire-soft" d="M547.5,274 h92"/>
+  <text class="t-b" x="593.5" y="243" text-anchor="middle">directing</text>
+  <text class="t-s" x="593.5" y="261" text-anchor="middle">컷, 연출</text>
+  <text class="t-s" x="593.5" y="292" text-anchor="middle">스키마</text>
+  <path class="wire" d="M593.5,302 L593.5,334"/>
+  <!-- generation -->
+  <path class="wire-mid dash" d="M697,186 L697,216" marker-end="url(#cs-mid)"/>
+  <rect class="box" x="651" y="218" width="92" height="84" rx="6"/>
+  <path style="fill:var(--plane);stroke:none" d="M652,274 h90 v22 q0,5 -5,5 h-80 q-5,0 -5,-5 z"/>
+  <path class="wire-soft" d="M651,274 h92"/>
+  <text class="t-b" x="697" y="243" text-anchor="middle">generation</text>
+  <text class="t-s" x="697" y="261" text-anchor="middle">AI 생성 요청</text>
+  <text class="t-s" x="697" y="292" text-anchor="middle">스키마</text>
+  <path class="wire" d="M697,302 L697,334"/>
+  <path class="wire-mid" d="M728,233 l8,-8" marker-end="url(#cs-mid)"/>
+  <!-- assembly -->
+  <path class="wire-mid dash" d="M800.5,186 L800.5,216" marker-end="url(#cs-mid)"/>
+  <rect class="box" x="754.5" y="218" width="92" height="84" rx="6"/>
+  <path style="fill:var(--plane);stroke:none" d="M755.5,274 h90 v22 q0,5 -5,5 h-80 q-5,0 -5,-5 z"/>
+  <path class="wire-soft" d="M754.5,274 h92"/>
+  <text class="t-b" x="800.5" y="243" text-anchor="middle">assembly</text>
+  <text class="t-s" x="800.5" y="261" text-anchor="middle">영상 합치기</text>
+  <text class="t-s" x="800.5" y="292" text-anchor="middle">스키마</text>
+  <path class="wire" d="M800.5,302 L800.5,334"/>
+  <path class="wire-mid" d="M831.5,233 l8,-8" marker-end="url(#cs-mid)"/>
+  <!-- persistence -->
+  <path class="wire-mid dash" d="M904,186 L904,216" marker-end="url(#cs-mid)"/>
+  <rect class="box" x="858" y="218" width="92" height="84" rx="6"/>
+  <path style="fill:var(--plane);stroke:none" d="M859,274 h90 v22 q0,5 -5,5 h-80 q-5,0 -5,-5 z"/>
+  <path class="wire-soft" d="M858,274 h92"/>
+  <text class="t-b" x="904" y="243" text-anchor="middle">persistence</text>
+  <text class="t-s" x="904" y="261" text-anchor="middle">파일 저장</text>
+  <text class="t-s" x="904" y="292" text-anchor="middle">스키마</text>
+  <path class="wire" d="M904,302 L904,334"/>
+  <path class="wire-mid" d="M935,233 l8,-8" marker-end="url(#cs-mid)"/>
+
+  <!-- NATS -->
+  <rect class="box-on" x="30" y="334" width="920" height="36" rx="6"/>
+  <text class="t-b" x="46" y="357">NATS JetStream</text>
+  <text class="t-s ink" x="158" y="357">명령 command.&lt;도메인&gt;.&lt;동작&gt; 과 결과 event.&lt;도메인&gt;.&lt;사실&gt; 을 디스크에 저장하고, 확인을 받지 못하면 다시 전달</text>
+
+  <!-- scheduler, 범례 -->
+  <path class="wire" d="M76,370 L76,390"/>
+  <rect class="box" x="30" y="390" width="92" height="32" rx="6"/>
+  <text class="t-b" x="76" y="411" text-anchor="middle">scheduler</text>
+  <path class="wire" d="M150,406 h26"/>
+  <text class="t-s ink" x="182" y="410">NATS 메시지</text>
+  <path class="wire-mid dash" d="M262,406 h26"/>
+  <text class="t-s ink" x="294" y="410">HTTP</text>
+  <path class="wire-mid" d="M340,411 l8,-8" marker-end="url(#cs-mid)"/>
+  <text class="t-s ink" x="356" y="410">외부로 나가는 네트워크가 있는 도메인</text>
+  <text class="t-s ink" x="586" y="410">스키마: postgres 1대 안에 도메인마다 스키마 1개, DB 계정 1개</text>
+</svg>

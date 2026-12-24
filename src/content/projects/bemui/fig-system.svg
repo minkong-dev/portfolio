@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 452">
+  <defs>
+    <marker id="bm-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="fill-ink" d="M0,0 L8,4 L0,8 z"/></marker>
+    <marker id="bm-mid" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="fill-mid" d="M0,0 L8,4 L0,8 z"/></marker>
+    <marker id="bm-on" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="fill-on" d="M0,0 L8,4 L0,8 z"/></marker>
+  </defs>
+
+  <rect class="box dash" x="400" y="14" width="180" height="36" rx="2"/>
+  <text class="t-b" x="490" y="37" text-anchor="middle">사무실 PC 의 브라우저</text>
+  <text class="t-s" x="228" y="24" text-anchor="middle">HTTPS</text>
+  <text class="t-s" x="752" y="24" text-anchor="middle">HTTPS</text>
+
+  <rect class="box" x="14" y="62" width="494" height="314" rx="10"/>
+  <text class="t-h" x="98" y="87">메인 서버</text>
+  <text class="t-s" x="172" y="87">RTX PRO 6000, VRAM 96GB</text>
+  <rect class="box-plane dash" x="98" y="98" width="398" height="28" rx="5"/>
+  <text class="t-s" x="110" y="116">작업 층: 프로젝트별 학습, 추론 컨테이너 (미구성)</text>
+  <rect class="box-plane" x="98" y="136" width="398" height="156" rx="5"/>
+  <text class="t-s ink" x="110" y="155">서비스 층: 컨테이너</text>
+  <rect class="box" x="110" y="164" width="280" height="30" rx="5"/>
+  <text class="t-b" x="122" y="184">caddy</text>
+  <text class="t-s" x="168" y="184">내부 CA 인증서, 로그인 쿠키 확인</text>
+  <path class="wire" d="M142,194 L142,218" marker-end="url(#bm-ink)"/>
+  <text class="t-s" x="148" y="210">/</text>
+  <rect class="box" x="110" y="220" width="64" height="36" rx="5"/>
+  <text class="t-b" x="142" y="243" text-anchor="middle">studio</text>
+  <path class="wire" d="M214,194 L214,218" marker-end="url(#bm-ink)"/>
+  <text class="t-s" x="220" y="210">/code/</text>
+  <rect class="box" x="182" y="220" width="64" height="36" rx="5"/>
+  <text class="t-b" x="214" y="243" text-anchor="middle">code</text>
+  <path class="wire" d="M286,194 L286,218" marker-end="url(#bm-ink)"/>
+  <text class="t-s" x="292" y="210">/comfy/</text>
+  <rect class="box" x="254" y="220" width="64" height="36" rx="5"/>
+  <text class="t-b" x="286" y="243" text-anchor="middle">comfyui</text>
+  <path class="wire" d="M358,194 L358,218" marker-end="url(#bm-ink)"/>
+  <text class="t-s" x="364" y="210">/studio-api/</text>
+  <rect class="box" x="326" y="220" width="64" height="36" rx="5"/>
+  <text class="t-b" x="358" y="243" text-anchor="middle">api</text>
+  <path class="wire-mid" d="M358,256 v12 H286 v-10" marker-end="url(#bm-mid)"/>
+  <text class="t-s" x="322" y="283" text-anchor="middle">생성 요청</text>
+  <path class="box-on" d="M420,228 q0,-8 32,-8 q32,0 32,8 v22 q0,8 -32,8 q-32,0 -32,-8 z"/>
+  <path class="wire-on" style="stroke-width:1.2" d="M420,228 q32,9 64,0"/>
+  <text class="t-b" x="452" y="250" text-anchor="middle">db</text>
+  <path class="wire-on" d="M390,238 L418,238" marker-end="url(#bm-on)"/>
+  <rect class="box-plane" x="98" y="302" width="398" height="62" rx="5"/>
+  <text class="t-s ink" x="110" y="321">호스트에 직접 설치: 4개</text>
+  <text class="t-s" x="110" y="339">/srv 디스크, NVIDIA 드라이버</text>
+  <text class="t-s" x="110" y="355">Docker, NVIDIA Container Toolkit</text>
+  <path class="wire" d="M400,32 L56,32 L56,179 L108,179" marker-end="url(#bm-ink)"/>
+  <rect class="box" x="556" y="62" width="410" height="314" rx="10"/>
+  <text class="t-h" x="568" y="87">보조 서버</text>
+  <text class="t-s" x="642" y="87">RTX 5090, VRAM 32GB</text>
+  <rect class="box-plane dash" x="568" y="98" width="314" height="28" rx="5"/>
+  <text class="t-s" x="580" y="116">작업 층: 프로젝트별 학습, 추론 컨테이너 (미구성)</text>
+  <rect class="box-plane" x="568" y="136" width="314" height="156" rx="5"/>
+  <text class="t-s ink" x="580" y="155">서비스 층: 컨테이너</text>
+  <rect class="box" x="580" y="164" width="288" height="30" rx="5"/>
+  <text class="t-b" x="592" y="184">caddy</text>
+  <text class="t-s" x="638" y="184">내부 CA 인증서, 로그인 쿠키 확인</text>
+  <path class="wire" d="M613,194 L613,218" marker-end="url(#bm-ink)"/>
+  <text class="t-s" x="619" y="210">/studio-api/</text>
+  <rect class="box" x="580" y="220" width="66" height="36" rx="5"/>
+  <text class="t-b" x="613" y="243" text-anchor="middle">api</text>
+  <path class="wire" d="M687,194 L687,218" marker-end="url(#bm-ink)"/>
+  <text class="t-s" x="693" y="210">/comfy/</text>
+  <rect class="box" x="654" y="220" width="66" height="36" rx="5"/>
+  <text class="t-b" x="687" y="243" text-anchor="middle">comfyui</text>
+  <path class="wire" d="M761,194 L761,218" marker-end="url(#bm-ink)"/>
+  <text class="t-s" x="767" y="210">/code/</text>
+  <rect class="box" x="728" y="220" width="66" height="36" rx="5"/>
+  <text class="t-b" x="761" y="243" text-anchor="middle">code</text>
+  <path class="wire" d="M835,194 L835,218" marker-end="url(#bm-ink)"/>
+  <text class="t-s" x="841" y="210">/</text>
+  <rect class="box" x="802" y="220" width="66" height="36" rx="5"/>
+  <text class="t-b" x="835" y="243" text-anchor="middle">studio</text>
+  <path class="wire-mid" d="M613,256 v12 H687 v-10" marker-end="url(#bm-mid)"/>
+  <text class="t-s" x="650" y="283" text-anchor="middle">생성 요청</text>
+  <rect class="box-plane" x="568" y="302" width="314" height="62" rx="5"/>
+  <text class="t-s ink" x="580" y="321">호스트에 직접 설치: 4개</text>
+  <text class="t-s" x="580" y="339">/srv 디스크, NVIDIA 드라이버</text>
+  <text class="t-s" x="580" y="355">Docker, NVIDIA Container Toolkit</text>
+  <path class="wire" d="M580,32 L924,32 L924,179 L870,179" marker-end="url(#bm-ink)"/>
+
+  <!-- 보조 서버의 api 도 메인 서버의 DB 에 기록 -->
+  <path class="wire-on" d="M580,238 L486,238" marker-end="url(#bm-on)"/>
+  <text class="t-s ink halo" x="532" y="229" text-anchor="middle">같은 DB 에 기록</text>
+
+  <!-- 두 서버 공통 파일 -->
+  <rect class="box" x="325" y="400" width="330" height="36" rx="5"/>
+  <text class="t" x="490" y="423" text-anchor="middle">설치 스크립트 4개와 compose 파일 (두 서버 공통)</text>
+  <path class="wire" d="M325,418 L261,418 L261,378" marker-end="url(#bm-ink)"/>
+  <text class="t-s" x="251" y="411" text-anchor="end">메인 서버 값 파일 1개</text>
+  <path class="wire" d="M655,418 L761,418 L761,378" marker-end="url(#bm-ink)"/>
+  <text class="t-s" x="771" y="411">보조 서버 값 파일 1개</text>
+</svg>

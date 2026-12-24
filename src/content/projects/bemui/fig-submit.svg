@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 296">
+  <defs>
+    <marker id="bq-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="fill-ink" d="M0,0 L8,4 L0,8 z"/></marker>
+    <marker id="bq-mid" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="fill-mid" d="M0,0 L8,4 L0,8 z"/></marker>
+    <marker id="bq-on" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="fill-on" d="M0,0 L8,4 L0,8 z"/></marker>
+  </defs>
+
+  <rect class="box" x="30" y="16" width="230" height="36" rx="6"/>
+  <text class="t-b" x="145" y="39" text-anchor="middle">요청 접수, 작업 번호 생성</text>
+  <path class="wire" d="M145,52 L145,82" marker-end="url(#bq-ink)"/>
+
+  <rect class="box" x="30" y="84" width="230" height="36" rx="6"/>
+  <text class="t-b" x="145" y="107" text-anchor="middle">DB 에 기록</text>
+  <path class="wire" d="M145,120 L145,150" marker-end="url(#bq-ink)"/>
+  <text class="t-s" x="155" y="140">성공</text>
+  <path class="wire-mid" d="M260,102 L448,102" marker-end="url(#bq-mid)"/>
+  <text class="t-s" x="354" y="94" text-anchor="middle">실패</text>
+  <text class="t" x="460" y="106">503 반환. ComfyUI 에 전달하지 않음</text>
+
+  <rect class="box" x="30" y="152" width="230" height="56" rx="6"/>
+  <text class="t-b" x="145" y="176" text-anchor="middle">ComfyUI 에 제출</text>
+  <text class="t-s" x="145" y="194" text-anchor="middle">API 서버가 만든 작업 번호 그대로</text>
+  <path class="wire-mid" d="M260,168 L448,168" marker-end="url(#bq-mid)"/>
+  <text class="t-s" x="354" y="160" text-anchor="middle">연결 실패, 거부</text>
+  <text class="t" x="460" y="172">기록을 오류로 수정하고 503 또는 502 반환</text>
+  <path class="wire-mid" d="M260,194 L448,194" marker-end="url(#bq-mid)"/>
+  <text class="t-s" x="354" y="210" text-anchor="middle">응답 대기 중 연결 끊김</text>
+  <text class="t" x="460" y="198">기록을 대기 상태로 두고 503 반환</text>
+  <text class="t-s" x="460" y="216">제출됐는지는 10초 주기 갱신이 ComfyUI 대기열과 이력으로 판정</text>
+
+  <path class="wire" d="M145,208 L145,242" marker-end="url(#bq-ink)"/>
+  <text class="t-s" x="155" y="230">성공</text>
+  <rect class="box-on" x="30" y="244" width="230" height="36" rx="6"/>
+  <text class="t-b" x="145" y="267" text-anchor="middle">202 와 작업 번호 반환</text>
+</svg>

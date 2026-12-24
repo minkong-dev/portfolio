@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 312">
+  <defs>
+    <marker id="cj-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="fill-ink" d="M0,0 L8,4 L0,8 z"/></marker>
+    <marker id="cj-mid" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="fill-mid" d="M0,0 L8,4 L0,8 z"/></marker>
+  </defs>
+
+  <!-- 단계로 들어갈 때 보내는 명령 -->
+  <text class="t-s ink" x="86" y="48" text-anchor="middle">command.billing.reserve</text>
+  <text class="t-s ink" x="273" y="48" text-anchor="middle">command.generation.start</text>
+  <text class="t-s" x="460" y="48" text-anchor="middle">공급사의 처리를 기다림</text>
+  <text class="t-s ink" x="647" y="48" text-anchor="middle">command.persistence.store</text>
+  <text class="t-s ink" x="834" y="48" text-anchor="middle">command.billing.capture</text>
+
+  <!-- 단계 -->
+  <rect class="box" x="30" y="60" width="112" height="44" rx="6"/>
+  <text class="t-b" x="86" y="87" text-anchor="middle">reserve</text>
+  <rect class="box" x="217" y="60" width="112" height="44" rx="6"/>
+  <text class="t-b" x="273" y="87" text-anchor="middle">queued</text>
+  <rect class="box-on" x="404" y="60" width="112" height="44" rx="6"/>
+  <text class="t-b" x="460" y="87" text-anchor="middle">generating</text>
+  <rect class="box" x="591" y="60" width="112" height="44" rx="6"/>
+  <text class="t-b" x="647" y="87" text-anchor="middle">store</text>
+  <rect class="box" x="778" y="60" width="112" height="44" rx="6"/>
+  <text class="t-b" x="834" y="87" text-anchor="middle">capture</text>
+  <rect class="box-on" x="484" y="150" width="112" height="44" rx="6"/>
+  <text class="t-b" x="540" y="177" text-anchor="middle">delayed</text>
+
+  <!-- 결과 이벤트로 이동 -->
+  <path class="wire" d="M142,82 L215,82" marker-end="url(#cj-ink)"/>
+  <text class="t-s" x="179" y="74" text-anchor="middle">reserved</text>
+  <path class="wire" d="M329,82 L402,82" marker-end="url(#cj-ink)"/>
+  <text class="t-s" x="366" y="74" text-anchor="middle">submitted</text>
+  <path class="wire" d="M516,82 L589,82" marker-end="url(#cj-ink)"/>
+  <text class="t-s" x="553" y="74" text-anchor="middle">completed</text>
+  <path class="wire" d="M703,82 L776,82" marker-end="url(#cj-ink)"/>
+  <text class="t-s" x="740" y="74" text-anchor="middle">stored</text>
+  <path class="wire" d="M470,104 L470,172 L482,172" marker-end="url(#cj-ink)"/>
+  <text class="t-s" x="476" y="136">delayed</text>
+  <path class="wire" d="M596,172 L612,172 L612,106" marker-end="url(#cj-ink)"/>
+  <text class="t-s" x="618" y="136">completed</text>
+
+  <!-- 정상 종료 -->
+  <path class="wire" d="M834,104 L834,148" marker-end="url(#cj-ink)"/>
+  <text class="t-s" x="826" y="131" text-anchor="end">captured</text>
+  <rect class="box" x="778" y="150" width="112" height="30" rx="15"/>
+  <text class="t-b" x="834" y="170" text-anchor="middle">succeeded</text>
+  <text class="t-s" x="834" y="199" text-anchor="middle">보류를 차감으로 확정</text>
+
+  <!-- 실패, 취소, 제한 시간 초과 -->
+  <path class="wire-mid" d="M86,104 L86,226 L688,226 L688,104"/>
+  <path class="wire-mid" d="M430,104 L430,226"/>
+  <path class="wire-mid" d="M540,194 L540,226"/>
+  <path class="wire-mid" d="M273,104 L273,252" marker-end="url(#cj-mid)"/>
+  <text class="t-s" x="180" y="218" text-anchor="middle">실패, 취소, 제한 시간 초과</text>
+  <rect class="box" x="217" y="254" width="112" height="44" rx="6"/>
+  <text class="t-b" x="273" y="281" text-anchor="middle">release</text>
+  <text class="t-s ink" x="205" y="280" text-anchor="end">command.billing.release</text>
+  <path class="wire-mid" d="M329,276 L402,276" marker-end="url(#cj-mid)"/>
+  <text class="t-s" x="366" y="268" text-anchor="middle">released</text>
+  <rect class="box" x="404" y="261" width="150" height="30" rx="15"/>
+  <text class="t-b" x="479" y="281" text-anchor="middle">failed, cancelled</text>
+  <text class="t-s" x="566" y="280">보류를 해제하고, 저장한 파일이 있으면 삭제</text>
+</svg>

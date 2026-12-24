@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500">
+  <defs>
+    <marker id="ms-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="fill-ink" d="M0,0 L8,4 L0,8 z"/></marker>
+  </defs>
+
+  <!-- 1행: 수집, 분석, 통계 -->
+  <rect class="box-plane" x="16" y="56" width="124" height="46" rx="6"/>
+  <text class="t-b" x="78" y="76" text-anchor="middle">농장 현장 서버</text>
+  <text class="t-s" x="78" y="93" text-anchor="middle">Socket.IO</text>
+
+  <rect class="box" x="180" y="56" width="104" height="46" rx="6"/>
+  <text class="t-b" x="232" y="84" text-anchor="middle">수집 탭</text>
+
+  <rect class="box-on" x="324" y="56" width="104" height="46" rx="6"/>
+  <text class="t-s ink" x="376" y="83" text-anchor="middle">insights</text>
+
+  <rect class="box" x="468" y="56" width="104" height="46" rx="6"/>
+  <text class="t-b" x="520" y="84" text-anchor="middle">분석 탭</text>
+
+  <rect class="box-on" x="612" y="56" width="104" height="46" rx="6"/>
+  <text class="t-s ink" x="664" y="83" text-anchor="middle">analysis</text>
+
+  <rect class="box" x="800" y="56" width="144" height="284" rx="6"/>
+  <text class="t-b" x="872" y="84" text-anchor="middle">통계 탭</text>
+  <text class="t-s" x="872" y="110" text-anchor="middle">주간 통계, 월간 통계</text>
+  <text class="t-s" x="872" y="128" text-anchor="middle">분기별 작업자 실적</text>
+  <text class="t-s" x="872" y="146" text-anchor="middle">엑셀 저장</text>
+
+  <path class="wire" d="M140,79 L178,79" marker-end="url(#ms-ink)"/>
+  <path class="wire" d="M284,79 L322,79" marker-end="url(#ms-ink)"/>
+  <path class="wire" d="M428,79 L466,79" marker-end="url(#ms-ink)"/>
+  <path class="wire" d="M572,79 L610,79" marker-end="url(#ms-ink)"/>
+  <path class="wire" d="M716,79 L798,79" marker-end="url(#ms-ink)"/>
+  <text class="t-s ink halo" x="757" y="70" text-anchor="middle">판정 결과</text>
+
+  <path class="wire" d="M376,56 L376,26 L872,26 L872,54" marker-end="url(#ms-ink)"/>
+  <text class="t-s ink halo" x="624" y="18" text-anchor="middle">분만복수, 총산자수</text>
+
+  <!-- 2행: 스톨 매핑, 선정 기록, 주요농장 -->
+  <rect class="box" x="16" y="148" width="124" height="46" rx="6"/>
+  <text class="t-b" x="78" y="176" text-anchor="middle">스톨 관리</text>
+
+  <rect class="box-on" x="180" y="148" width="104" height="46" rx="6"/>
+  <text class="t-s ink" x="232" y="175" text-anchor="middle">stalls</text>
+
+  <path class="wire" d="M140,171 L178,171" marker-end="url(#ms-ink)"/>
+  <path class="wire" d="M232,148 L232,104" marker-end="url(#ms-ink)"/>
+  <text class="t-s ink" x="242" y="130">수집 대상 농장, 스톨 매핑</text>
+
+  <rect class="box-on" x="456" y="148" width="128" height="46" rx="6"/>
+  <text class="t-s ink" x="520" y="175" text-anchor="middle">sampled_channels</text>
+  <path class="wire" d="M512,102 L512,146" marker-end="url(#ms-ink)"/>
+  <path class="wire" d="M528,148 L528,104" marker-end="url(#ms-ink)"/>
+  <text class="t-s ink" x="538" y="130">선정 기록</text>
+
+  <rect class="box-on" x="612" y="148" width="104" height="46" rx="6"/>
+  <text class="t-s ink" x="664" y="175" text-anchor="middle">focus_farm</text>
+  <path class="wire" d="M716,171 L798,171" marker-end="url(#ms-ink)"/>
+
+  <rect class="box" x="604" y="224" width="120" height="46" rx="6"/>
+  <text class="t-b" x="664" y="252" text-anchor="middle">주요농장 관리</text>
+  <path class="wire" d="M664,224 L664,196" marker-end="url(#ms-ink)"/>
+
+  <!-- 3행: 근무표 -->
+  <rect class="box" x="16" y="357" width="124" height="46" rx="6"/>
+  <text class="t-b" x="78" y="385" text-anchor="middle">파트타임 설정</text>
+
+  <rect class="box-on" x="180" y="300" width="152" height="34" rx="6"/>
+  <text class="t-s ink" x="256" y="321" text-anchor="middle">workers</text>
+  <rect class="box-on" x="180" y="342" width="152" height="34" rx="6"/>
+  <text class="t-s ink" x="256" y="363" text-anchor="middle">base_schedule</text>
+  <rect class="box-on" x="180" y="384" width="152" height="34" rx="6"/>
+  <text class="t-s ink" x="256" y="405" text-anchor="middle">night_rotation</text>
+  <rect class="box-on" x="180" y="426" width="152" height="34" rx="6"/>
+  <text class="t-s ink" x="256" y="447" text-anchor="middle">schedule_exceptions</text>
+
+  <path class="wire" d="M140,380 L160,380"/>
+  <path class="wire" d="M160,317 L160,443"/>
+  <path class="wire" d="M160,317 L178,317" marker-end="url(#ms-ink)"/>
+  <path class="wire" d="M160,359 L178,359" marker-end="url(#ms-ink)"/>
+  <path class="wire" d="M160,401 L178,401" marker-end="url(#ms-ink)"/>
+  <path class="wire" d="M160,443 L178,443" marker-end="url(#ms-ink)"/>
+
+  <path class="wire" d="M332,317 L798,317" marker-end="url(#ms-ink)"/>
+  <text class="t-s ink halo" x="566" y="308" text-anchor="middle">작업자의 소속</text>
+
+  <rect class="box" x="400" y="378" width="124" height="46" rx="6"/>
+  <text class="t-b" x="462" y="406" text-anchor="middle">근무표 출력</text>
+  <path class="wire" d="M332,359 L366,359 L366,443 L332,443"/>
+  <path class="wire" d="M332,401 L398,401" marker-end="url(#ms-ink)"/>
+
+  <rect class="box-plane" x="572" y="378" width="180" height="46" rx="6"/>
+  <text class="t-b" x="662" y="398" text-anchor="middle">월간 근무표</text>
+  <text class="t-s" x="662" y="415" text-anchor="middle">근무 시간 정산표</text>
+  <path class="wire" d="M524,401 L570,401" marker-end="url(#ms-ink)"/>
+
+  <!-- 범례 -->
+  <rect class="box-on" x="16" y="478" width="18" height="12" rx="2"/>
+  <text class="t-s ink" x="42" y="488.5">SQLite 파일 1개에 있는 테이블</text>
+  <rect class="box" x="236" y="478" width="18" height="12" rx="2"/>
+  <text class="t-s ink" x="262" y="488.5">툴의 탭과 고정 버튼</text>
+  <rect class="box-plane" x="410" y="478" width="18" height="12" rx="2"/>
+  <text class="t-s ink" x="436" y="488.5">외부 서버, 출력물</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 262">
+  <defs>
+    <marker id="sl-on" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="fill-on" d="M0,0 L8,4 L0,8 z"/></marker>
+  </defs>
+
+  <!-- 라벨링 영역 -->
+  <text class="t-h" x="16" y="24">라벨링 영역</text>
+  <rect class="box-plane" x="16" y="44" width="300" height="150"/>
+  <rect class="box-on" x="66" y="44" width="200" height="150"/>
+  <text class="t-s" x="41" y="123" text-anchor="middle">여백</text>
+  <text class="t-s" x="291" y="123" text-anchor="middle">여백</text>
+  <text class="t-s ink" x="166" y="180" text-anchor="middle">축소한 이미지</text>
+
+  <circle class="fill-on" cx="206" cy="104" r="4.5"/>
+  <text class="t-s ink" x="206" y="92" text-anchor="middle">마우스 좌표</text>
+
+  <path class="wire-mid" d="M16,204 L16,212 M16,208 L66,208 M66,204 L66,212 M66,208 L266,208 M266,204 L266,212"/>
+  <text class="t-s ink" x="41" y="226" text-anchor="middle">여백</text>
+  <text class="t-s ink" x="166" y="226" text-anchor="middle">표시 너비</text>
+
+  <!-- 변환 -->
+  <path class="wire-on" d="M328,119 L428,119" marker-end="url(#sl-on)"/>
+  <text class="t-s ink" x="378" y="108" text-anchor="middle">여백을 빼고</text>
+  <text class="t-s ink" x="378" y="136" text-anchor="middle">배율로 나눔</text>
+
+  <!-- 원본 -->
+  <text class="t-h" x="440" y="24">원본 이미지와 마스크</text>
+  <rect class="box-on" x="440" y="44" width="264" height="198"/>
+  <circle class="fill-on" cx="625" cy="123" r="4.5"/>
+  <text class="t-s ink" x="625" y="111" text-anchor="middle">마스크 좌표</text>
+
+  <path class="wire-mid" d="M440,250 L440,258 M440,254 L704,254 M704,250 L704,258"/>
+  <text class="t-s ink halo" x="572" y="258" text-anchor="middle">원본 너비</text>
+</svg>

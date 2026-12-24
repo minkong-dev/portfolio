@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 330">
+  <defs>
+    <marker id="cl-on" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="fill-on" d="M0,0 L8,4 L0,8 z"/></marker>
+    <marker id="cl-mid" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="fill-mid" d="M0,0 L8,4 L0,8 z"/></marker>
+  </defs>
+
+  <!-- 농장 현장 서버 -->
+  <rect class="box-plane" x="20" y="20" width="220" height="290" rx="8"/>
+  <text class="t-h" x="36" y="46">농장 68곳의 현장 서버</text>
+  <text class="t-s" x="36" y="66">데이터는 농장마다 따로 저장</text>
+  <rect class="box" x="36" y="84" width="188" height="56" rx="5"/>
+  <text class="t-b" x="50" y="107">농장 서버</text>
+  <text class="t-s" x="50" y="126">MongoDB, Socket.IO</text>
+  <rect class="box" x="36" y="152" width="188" height="56" rx="5"/>
+  <text class="t-b" x="50" y="175">농장 서버</text>
+  <text class="t-s" x="50" y="194">MongoDB, Socket.IO</text>
+  <rect class="box" x="36" y="220" width="188" height="56" rx="5"/>
+  <text class="t-b" x="50" y="243">농장 서버</text>
+  <text class="t-s" x="50" y="262">MongoDB, Socket.IO</text>
+  <text class="t-s" x="130" y="296" text-anchor="middle">(나머지 65곳도 같은 구조)</text>
+
+  <!-- 기존 경로: 웹 클라이언트 -->
+  <rect class="box" x="370" y="20" width="210" height="66" rx="8"/>
+  <text class="t-h" x="386" y="46">모니터링 웹 UI</text>
+  <text class="t-s" x="386" y="68">기존 서비스. 수정하지 않음</text>
+  <path class="wire-mid" d="M240,53 L368,53" marker-end="url(#cl-mid)"/>
+  <text class="t-s ink halo" x="304" y="44" text-anchor="middle">Socket.IO push</text>
+
+  <!-- 수집기 -->
+  <rect class="box-on" x="370" y="126" width="210" height="184" rx="8"/>
+  <text class="t-h" x="386" y="152">수집기</text>
+  <text class="t-s ink" x="386" y="178">1. 사람이 로그인 1회</text>
+  <text class="t-s" x="400" y="196">요청 URL 에서 JWT 추출</text>
+  <text class="t-s ink" x="386" y="222">2. 워커 8개가 농장을 나눠 연결</text>
+  <text class="t-s" x="400" y="240">농장 토큰으로 인증</text>
+  <text class="t-s ink" x="386" y="266">3. camera_array 이벤트 수신</text>
+  <text class="t-s" x="400" y="284">연결을 닫은 뒤 한 번에 저장</text>
+  <path class="wire-on" d="M240,218 L368,218" marker-end="url(#cl-on)"/>
+  <text class="t-s ink halo" x="304" y="209" text-anchor="middle">같은 Socket.IO 경로</text>
+
+  <!-- 중앙 DB -->
+  <rect class="box" x="690" y="126" width="210" height="72" rx="8"/>
+  <text class="t-h" x="706" y="152">SQLite 중앙 DB</text>
+  <text class="t-s" x="706" y="176">cam_uuid 기준 UPSERT, WAL</text>
+  <path class="wire-on" d="M580,162 L688,162" marker-end="url(#cl-on)"/>
+
+  <!-- 정산 도구 -->
+  <rect class="box" x="690" y="238" width="210" height="72" rx="8"/>
+  <text class="t-h" x="706" y="264">분석 툴, 주간 집계</text>
+  <text class="t-s" x="706" y="288">모델, 작업자 판정을 실제 분만과 대조</text>
+  <path class="wire" d="M795,198 L795,236" marker-end="url(#cl-mid)"/>
+</svg>

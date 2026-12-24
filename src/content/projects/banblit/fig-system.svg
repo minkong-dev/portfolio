@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 392">
+  <defs>
+    <marker id="bs-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="fill-ink" d="M0,0 L8,4 L0,8 z"/></marker>
+    <marker id="bs-mid" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="fill-mid" d="M0,0 L8,4 L0,8 z"/></marker>
+  </defs>
+
+  <!-- 서버 경계 -->
+  <rect class="box-plane" x="204" y="14" width="702" height="296" rx="10"/>
+  <text class="t-b" x="222" y="40">서버 1대</text>
+  <text class="t-s" x="282" y="40">Docker Compose, 컨테이너 5개</text>
+
+  <!-- 멤버 -->
+  <rect class="box dash" x="14" y="84" width="140" height="56" rx="2"/>
+  <text class="t-b" x="84" y="108" text-anchor="middle">멤버 브라우저</text>
+  <text class="t-s" x="84" y="126" text-anchor="middle">React 클라이언트</text>
+  <path class="wire" d="M154,112 L230,112" marker-end="url(#bs-ink)"/>
+  <text class="t-s" x="179" y="104" text-anchor="middle">443</text>
+
+  <!-- caddy -->
+  <rect class="box-on" x="232" y="84" width="156" height="56" rx="6"/>
+  <text class="t-b" x="310" y="108" text-anchor="middle">caddy</text>
+  <text class="t-s" x="310" y="126" text-anchor="middle">인증서 발급, 프론트엔드 파일</text>
+  <text class="t-s" x="310" y="160" text-anchor="middle">외부에 여는 포트는</text>
+  <text class="t-s" x="310" y="177" text-anchor="middle">이 컨테이너의 80, 443 뿐</text>
+  <path class="wire" d="M388,112 L446,112" marker-end="url(#bs-ink)"/>
+  <text class="t-s" x="417" y="104" text-anchor="middle">/api</text>
+
+  <!-- api -->
+  <rect class="box" x="448" y="84" width="156" height="56" rx="6"/>
+  <text class="t-b" x="526" y="108" text-anchor="middle">api</text>
+  <text class="t-s" x="526" y="126" text-anchor="middle">FastAPI, 배정 계산 job</text>
+  <path class="wire" d="M604,112 L650,112 L650,150 L712,150" marker-end="url(#bs-ink)"/>
+
+  <!-- auto-assign -->
+  <rect class="box" x="448" y="212" width="156" height="56" rx="6"/>
+  <text class="t-b" x="526" y="236" text-anchor="middle">auto-assign</text>
+  <text class="t-s" x="526" y="254" text-anchor="middle">CP-SAT 배정 계산</text>
+  <text class="t-s" x="526" y="288" text-anchor="middle">기간마다 지정한 시각에 실행</text>
+  <path class="wire" d="M604,240 L650,240 L650,174 L712,174" marker-end="url(#bs-ink)"/>
+
+  <!-- DB -->
+  <path class="box" d="M714,134 Q714,124 790,124 Q866,124 866,134 L866,188 Q866,198 790,198 Q714,198 714,188 Z"/>
+  <path class="wire-soft" d="M714,134 Q790,146 866,134"/>
+  <text class="t-b" x="790" y="170" text-anchor="middle">PostgreSQL 17</text>
+  <text class="t-s" x="790" y="187" text-anchor="middle">호스트에 포트를 열지 않음</text>
+
+  <!-- backup -->
+  <rect class="box" x="714" y="236" width="152" height="52" rx="6"/>
+  <text class="t-b" x="790" y="258" text-anchor="middle">backup</text>
+  <text class="t-s" x="790" y="276" text-anchor="middle">6시간마다 DB, 첨부파일</text>
+  <path class="wire-mid" d="M790,198 L790,234" marker-end="url(#bs-mid)"/>
+  <path class="wire-mid" d="M790,288 L790,336" marker-end="url(#bs-mid)"/>
+  <rect class="box dash" x="714" y="338" width="152" height="44" rx="2"/>
+  <text class="t" x="790" y="358" text-anchor="middle">호스트 폴더</text>
+  <text class="t-s" x="790" y="374" text-anchor="middle">14일 보관</text>
+</svg>

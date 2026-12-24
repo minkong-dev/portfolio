@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 412">
+  <!-- 변경 전 -->
+  <text class="t-h" x="16" y="22">변경 전</text>
+  <text class="t-s" x="76" y="22">AI 질의가 답 전체를 한 번에 생성하는 동안 STT 와 번역이 GPU 차례를 기다립니다</text>
+
+  <text class="t-s" x="230" y="52" text-anchor="middle">발화 종료</text>
+  <text class="t-s" x="810" y="52" text-anchor="middle">번역 도착</text>
+  <path class="wire" d="M230,72 L230,80 M230,76 L810,76 M810,72 L810,80"/>
+  <text class="t-b halo" x="520" y="80" text-anchor="middle">평균 9.3초</text>
+  <path class="wire-soft dash" d="M230,82 L230,114 M810,82 L810,146"/>
+
+  <text class="t" x="16" y="106">STT</text>
+  <text class="t" x="16" y="138">번역</text>
+  <text class="t" x="16" y="170">AI 질의</text>
+  <path class="wire-soft" d="M100,114 L904,114 M100,146 L904,146 M100,178 L904,178"/>
+  <rect class="fill-on" x="230" y="90" width="330" height="22" rx="3" opacity=".4"/>
+  <text class="t-s ink" x="395" y="105" text-anchor="middle">전사. GPU 차례 대기 포함</text>
+  <rect class="box-on" x="560" y="122" width="250" height="22" rx="3"/>
+  <text class="t-s ink" x="685" y="137" text-anchor="middle">번역</text>
+  <rect class="box-plane" x="150" y="154" width="730" height="22" rx="3"/>
+  <text class="t-s" x="515" y="169" text-anchor="middle">수백 ~ 수천 토큰을 한 번에 생성</text>
+
+  <!-- 변경 후 -->
+  <text class="t-h" x="16" y="234">변경 후</text>
+  <text class="t-s" x="76" y="234">STT 와 번역의 처리 건수가 0 일 때만 AI 질의가 64 토큰 조각 1개를 요청합니다</text>
+
+  <text class="t-s" x="226" y="264" text-anchor="end">발화 종료</text>
+  <text class="t-s" x="330" y="264">번역 도착</text>
+  <path class="wire" d="M230,284 L230,292 M230,288 L326,288 M326,284 L326,292"/>
+  <text class="t-b" x="278" y="280" text-anchor="middle">평균 1.14초</text>
+  <path class="wire-soft dash" d="M230,294 L230,326 M326,294 L326,358"/>
+
+  <text class="t" x="16" y="318">STT</text>
+  <text class="t" x="16" y="350">번역</text>
+  <text class="t" x="16" y="382">AI 질의</text>
+  <path class="wire-soft" d="M100,326 L904,326 M100,358 L904,358 M100,390 L904,390"/>
+  <rect class="fill-on" x="230" y="302" width="52" height="22" rx="3"/>
+  <rect class="box-on" x="282" y="334" width="44" height="22" rx="3"/>
+  <rect class="fill-on" x="610" y="302" width="52" height="22" rx="3"/>
+  <rect class="box-on" x="662" y="334" width="44" height="22" rx="3"/>
+  <g>
+    <rect class="box-plane" x="150" y="366" width="34" height="22" rx="3"/>
+    <rect class="box-plane" x="188" y="366" width="34" height="22" rx="3"/>
+    <rect class="box-plane" x="334" y="366" width="34" height="22" rx="3"/>
+    <rect class="box-plane" x="372" y="366" width="34" height="22" rx="3"/>
+    <rect class="box-plane" x="410" y="366" width="34" height="22" rx="3"/>
+    <rect class="box-plane" x="448" y="366" width="34" height="22" rx="3"/>
+    <rect class="box-plane" x="486" y="366" width="34" height="22" rx="3"/>
+    <rect class="box-plane" x="524" y="366" width="34" height="22" rx="3"/>
+    <rect class="box-plane" x="562" y="366" width="34" height="22" rx="3"/>
+    <rect class="box-plane" x="714" y="366" width="34" height="22" rx="3"/>
+    <rect class="box-plane" x="752" y="366" width="34" height="22" rx="3"/>
+    <rect class="box-plane" x="790" y="366" width="34" height="22" rx="3"/>
+  </g>
+  <text class="t-s" x="278" y="381" text-anchor="middle">대기</text>
+  <text class="t-s" x="658" y="381" text-anchor="middle">대기</text>
+  <text class="t-s" x="465" y="406" text-anchor="middle">64 토큰 조각. 앞 조각까지의 출력을 붙여 이어서 생성</text>
+</svg>

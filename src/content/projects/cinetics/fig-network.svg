@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 236">
+  <defs>
+    <marker id="cn-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="fill-ink" d="M0,0 L8,4 L0,8 z"/></marker>
+  </defs>
+
+  <!-- 공용 container -->
+  <rect class="box" x="370" y="16" width="120" height="38" rx="6"/>
+  <text class="t-b" x="430" y="40" text-anchor="middle">gateway</text>
+  <rect class="box" x="510" y="16" width="120" height="38" rx="6"/>
+  <text class="t-b" x="570" y="40" text-anchor="middle">postgres</text>
+  <rect class="box" x="670" y="16" width="120" height="38" rx="6"/>
+  <text class="t-b" x="730" y="40" text-anchor="middle">nats</text>
+
+  <!-- 도메인 컨테이너 -->
+  <rect class="box-on" x="60" y="86" width="150" height="124" rx="6"/>
+  <text class="t-b" x="135" y="144" text-anchor="middle">billing</text>
+  <text class="t-s ink" x="135" y="162" text-anchor="middle">도메인 컨테이너</text>
+
+  <!-- network 3개 -->
+  <path class="wire-on" d="M210,110 L570,110"/>
+  <text class="t-s ink" x="224" y="102">billing-internal</text>
+  <path class="wire" d="M430,54 L430,110"/>
+  <path class="wire" d="M570,54 L570,110"/>
+  <circle class="fill-on" cx="430" cy="110" r="4.5"/>
+  <circle class="fill-on" cx="570" cy="110" r="4.5"/>
+
+  <path class="wire-on" d="M210,148 L730,148"/>
+  <text class="t-s ink" x="224" y="140">billing-bus</text>
+  <path class="wire" d="M730,54 L730,148"/>
+  <circle class="fill-on" cx="730" cy="148" r="4.5"/>
+
+  <path class="wire" d="M210,186 L792,186" marker-end="url(#cn-ink)"/>
+  <text class="t-s ink" x="224" y="178">billing-egress</text>
+  <rect class="box dash" x="794" y="167" width="112" height="38" rx="2"/>
+  <text class="t-b" x="850" y="191" text-anchor="middle">결제사 API</text>
+
+  <text class="t-s" x="586" y="114">외부 경로 없음</text>
+  <text class="t-s" x="746" y="152">외부 경로 없음</text>
+</svg>

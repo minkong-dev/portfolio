@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 348">
+  <defs>
+    <marker id="fl-on" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="fill-on" d="M0,0 L8,4 L0,8 z"/></marker>
+  </defs>
+
+  <!-- 원본 -->
+  <rect class="box-on" x="20" y="20" width="300" height="308" rx="8"/>
+  <text class="t-h" x="36" y="46">FIO 저장소</text>
+  <text class="t-s ink" x="116" y="46">원본은 여기 1곳</text>
+  <rect class="box" x="36" y="62" width="268" height="92" rx="5"/>
+  <text class="t-b" x="50" y="84">global/</text>
+  <text class="t-s" x="50" y="104">CLAUDE.md (공통 규칙)</text>
+  <text class="t-s" x="50" y="122">skills/</text>
+  <text class="t-s" x="50" y="140">bin/obsidian</text>
+  <rect class="box" x="36" y="166" width="268" height="146" rx="5"/>
+  <text class="t-b" x="50" y="188">project/</text>
+  <text class="t-s" x="50" y="208">agents/</text>
+  <text class="t-s" x="50" y="226">hooks/</text>
+  <text class="t-s" x="50" y="244">skills/</text>
+  <text class="t-s" x="50" y="262">githooks/, scripts/codegraph.py</text>
+  <text class="t-s" x="50" y="280">templates/, settings.json</text>
+
+  <!-- 전역 -->
+  <rect class="box" x="560" y="20" width="340" height="122" rx="8"/>
+  <text class="t-h" x="576" y="46">~/.claude</text>
+  <rect class="box-plane dash" x="576" y="58" width="190" height="70" rx="5"/>
+  <text class="t-s ink" x="588" y="76">링크</text>
+  <text class="t-s" x="588" y="96">CLAUDE.md, skills/</text>
+  <text class="t-s" x="588" y="114">bin/obsidian</text>
+  <rect class="box" x="776" y="58" width="108" height="70" rx="5"/>
+  <text class="t-s ink" x="788" y="76">실제 파일</text>
+  <text class="t-s" x="788" y="96">fio.path</text>
+  <path class="wire-on dash" d="M576,108 L308,108" marker-end="url(#fl-on)"/>
+  <text class="t-s ink halo" x="440" y="100" text-anchor="middle">install.sh 가 생성</text>
+
+  <!-- 프로젝트 -->
+  <rect class="box" x="560" y="160" width="340" height="168" rx="8"/>
+  <text class="t-h" x="576" y="186">프로젝트 저장소</text>
+  <rect class="box-plane dash" x="576" y="198" width="190" height="116" rx="5"/>
+  <text class="t-s ink" x="588" y="216">링크 (.gitignore 에 추가)</text>
+  <text class="t-s" x="588" y="236">.claude/agents, hooks</text>
+  <text class="t-s" x="588" y="254">.claude/skills/&lt;공용 스킬&gt;</text>
+  <text class="t-s" x="588" y="272">scripts/codegraph.py</text>
+  <text class="t-s" x="588" y="290">.githooks/</text>
+  <rect class="box" x="776" y="198" width="108" height="116" rx="5"/>
+  <text class="t-s ink" x="788" y="216">실제 파일</text>
+  <text class="t-s" x="788" y="236">CLAUDE.md</text>
+  <text class="t-s" x="788" y="254">settings.json</text>
+  <text class="t-s" x="788" y="272">*-local 스킬 2개</text>
+  <text class="t-s" x="788" y="290">.claude/README</text>
+  <path class="wire-on dash" d="M576,240 L308,240" marker-end="url(#fl-on)"/>
+  <text class="t-s ink halo" x="440" y="232" text-anchor="middle">/fio init 이 골라서 생성</text>
+</svg>

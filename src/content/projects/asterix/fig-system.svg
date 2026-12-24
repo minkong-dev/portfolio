@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 612">
+  <defs>
+    <marker id="sy-on" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="fill-on" d="M0,0 L8,4 L0,8 z"/></marker>
+    <marker id="sy-mid" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="fill-mid" d="M0,0 L8,4 L0,8 z"/></marker>
+    <marker id="sy-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="fill-ink" d="M0,0 L8,4 L0,8 z"/></marker>
+  </defs>
+
+  <!-- 서버 PC 경계 -->
+  <rect class="box-plane" x="224" y="14" width="744" height="522" rx="10"/>
+  <text class="t-b" x="240" y="40">서버 PC 1대</text>
+  <text class="t-s" x="318" y="40">폐쇄망, Docker Compose</text>
+
+  <!-- 입력 하드웨어 -->
+  <rect class="box dash" x="12" y="30" width="188" height="36" rx="2"/>
+  <text class="t" x="106" y="53" text-anchor="middle">무전기 수신선 7개, LTE 1회선</text>
+  <path class="wire" d="M106,66 L106,74" marker-end="url(#sy-ink)"/>
+  <rect class="box" x="12" y="76" width="188" height="52" rx="2"/>
+  <text class="t-b" x="106" y="98" text-anchor="middle">입력 박스</text>
+  <text class="t-s" x="106" y="116" text-anchor="middle">오디오 트랜스포머, 8채널 오디오 IF</text>
+  <path class="wire" d="M200,102 L238,102" marker-end="url(#sy-ink)"/>
+  <text class="t-s" x="219" y="95" text-anchor="middle">USB</text>
+
+  <rect class="box dash" x="12" y="152" width="188" height="36" rx="2"/>
+  <text class="t" x="106" y="175" text-anchor="middle">무전기 송신선 7개</text>
+  <path class="wire" d="M106,188 L106,196" marker-end="url(#sy-ink)"/>
+  <rect class="box" x="12" y="198" width="188" height="52" rx="2"/>
+  <text class="t-b" x="106" y="220" text-anchor="middle">PTT 검출 보드</text>
+  <text class="t-s" x="106" y="238" text-anchor="middle">PC814 포토커플러, RP2040</text>
+  <path class="wire" d="M200,224 L238,224" marker-end="url(#sy-ink)"/>
+  <text class="t-s" x="219" y="217" text-anchor="middle">USB</text>
+
+  <!-- 선 종류 -->
+  <path class="wire-on" d="M14,318 L50,318" marker-end="url(#sy-on)"/>
+  <text class="t-s" x="60" y="322">NATS 메시지</text>
+  <path class="wire-mid" d="M14,342 L50,342" marker-end="url(#sy-mid)"/>
+  <text class="t-s" x="60" y="346">HTTP, WebSocket</text>
+  <path class="wire-mid dash" d="M14,366 L50,366" marker-end="url(#sy-mid)"/>
+  <text class="t-s" x="60" y="370">Triton 추론 요청</text>
+
+  <!-- Triton 추론 요청 (NATS 막대보다 먼저 그려 막대 뒤로 지나가게 합니다) -->
+  <path class="wire-mid dash" d="M680,404 L473,404" marker-end="url(#sy-mid)"/>
+  <path class="wire-mid dash" d="M680,470 L473,470" marker-end="url(#sy-mid)"/>
+  <path class="wire-mid dash" d="M296,344 L296,366" marker-end="url(#sy-mid)"/>
+
+  <!-- NATS -->
+  <text class="t-b" x="516" y="46" text-anchor="middle">NATS</text>
+  <rect class="box-on" x="502" y="56" width="28" height="458" rx="14"/>
+
+  <!-- 입력 쪽 서비스 -->
+  <rect class="box" x="240" y="74" width="112" height="56" rx="6"/>
+  <text class="t-b" x="296" y="98" text-anchor="middle">audio_in</text>
+  <text class="t-s" x="296" y="116" text-anchor="middle">오디오 8채널 읽기</text>
+  <path class="wire-on" d="M352,102 L500,102" marker-end="url(#sy-on)"/>
+  <text class="t-s" x="426" y="95" text-anchor="middle">audio.frames</text>
+
+  <rect class="box" x="240" y="196" width="112" height="56" rx="6"/>
+  <text class="t-b" x="296" y="220" text-anchor="middle">ptt</text>
+  <text class="t-s" x="296" y="238" text-anchor="middle">송신 상태 읽기</text>
+  <path class="wire-on" d="M352,224 L500,224" marker-end="url(#sy-on)"/>
+  <text class="t-s" x="426" y="217" text-anchor="middle">ptt.changed</text>
+
+  <rect class="box" x="240" y="288" width="112" height="56" rx="6"/>
+  <text class="t-b" x="296" y="312" text-anchor="middle">stt</text>
+  <text class="t-s" x="296" y="330" text-anchor="middle">발화 분할과 전사</text>
+  <path class="wire-on" d="M354,316 L500,316" marker-start="url(#sy-on)" marker-end="url(#sy-on)"/>
+  <text class="t-s" x="426" y="309" text-anchor="middle">transcript.completed</text>
+
+  <!-- GPU -->
+  <rect class="box" x="240" y="368" width="230" height="120" rx="8"/>
+  <text class="t-b" x="254" y="391">GPU 1장</text>
+  <text class="t-s" x="308" y="391">Triton Inference Server</text>
+  <rect class="box-plane" x="250" y="402" width="104" height="72" rx="6"/>
+  <text class="t-b" x="302" y="434" text-anchor="middle">Whisper</text>
+  <text class="t-s" x="302" y="452" text-anchor="middle">large-v3 + LoRA</text>
+  <rect class="box-plane" x="360" y="402" width="100" height="72" rx="6"/>
+  <text class="t-b" x="410" y="434" text-anchor="middle">vLLM</text>
+  <text class="t-s" x="410" y="452" text-anchor="middle">Qwen3.5-9B</text>
+
+  <!-- 판정, 저장, 대시보드 전송 서비스 -->
+  <rect class="box" x="680" y="72" width="112" height="56" rx="6"/>
+  <text class="t-b" x="736" y="96" text-anchor="middle">safety</text>
+  <text class="t-s" x="736" y="114" text-anchor="middle">규칙으로 경보 판정</text>
+  <path class="wire-on" d="M532,100 L678,100" marker-start="url(#sy-on)" marker-end="url(#sy-on)"/>
+  <text class="t-s" x="605" y="93" text-anchor="middle">alert.raised</text>
+  <text class="t-s" x="605" y="116" text-anchor="middle" style="font-size:10.5px">runway.occupancy_changed</text>
+
+  <rect class="box" x="680" y="168" width="112" height="56" rx="6"/>
+  <text class="t-b" x="736" y="192" text-anchor="middle">persistence</text>
+  <text class="t-s" x="736" y="210" text-anchor="middle">저장과 조회</text>
+  <path class="wire-on" d="M530,196 L678,196" marker-end="url(#sy-on)"/>
+
+  <rect class="box" x="680" y="264" width="112" height="56" rx="6"/>
+  <text class="t-b" x="736" y="288" text-anchor="middle">edge_api</text>
+  <text class="t-s" x="736" y="306" text-anchor="middle">대시보드로 전송</text>
+  <path class="wire-on" d="M530,292 L678,292" marker-end="url(#sy-on)"/>
+
+  <rect class="box" x="680" y="360" width="112" height="56" rx="6"/>
+  <text class="t-b" x="736" y="382" text-anchor="middle">translation</text>
+  <text class="t-s" x="736" y="398" text-anchor="middle">한국어 번역</text>
+  <path class="wire-on" d="M532,376 L678,376" marker-start="url(#sy-on)" marker-end="url(#sy-on)"/>
+  <text class="t-s" x="605" y="369" text-anchor="middle">transcript.translated</text>
+
+  <rect class="box" x="680" y="456" width="112" height="56" rx="6"/>
+  <text class="t-b" x="736" y="480" text-anchor="middle">assistant</text>
+  <text class="t-s" x="736" y="498" text-anchor="middle">AI 질의 응답</text>
+  <path class="wire-on" d="M530,498 L678,498" marker-end="url(#sy-on)"/>
+  <text class="t-s" x="605" y="491" text-anchor="middle">work.load</text>
+
+  <!-- 저장소, gateway -->
+  <path class="box" d="M840,176 Q840,168 896,168 Q952,168 952,176 L952,216 Q952,224 896,224 Q840,224 840,216 Z"/>
+  <path class="wire-soft" d="M840,176 Q896,186 952,176"/>
+  <text class="t-b" x="896" y="206" text-anchor="middle">PostgreSQL</text>
+  <path class="wire-mid" d="M792,188 L838,188" marker-end="url(#sy-mid)"/>
+
+  <rect class="box" x="840" y="264" width="112" height="56" rx="6"/>
+  <text class="t-b" x="896" y="288" text-anchor="middle">gateway</text>
+  <text class="t-s" x="896" y="306" text-anchor="middle">대시보드 요청 수신</text>
+  <path class="wire-mid" d="M794,292 L838,292" marker-start="url(#sy-mid)" marker-end="url(#sy-mid)"/>
+  <path class="wire-mid" d="M840,276 L816,276 L816,210 L794,210" marker-end="url(#sy-mid)"/>
+  <path class="wire-mid" d="M840,308 L816,308 L816,484 L794,484" marker-end="url(#sy-mid)"/>
+
+  <rect class="box" x="840" y="360" width="112" height="56" rx="6"/>
+  <text class="t-b" x="896" y="384" text-anchor="middle">관제사 대시보드 앱</text>
+  <text class="t-s" x="896" y="402" text-anchor="middle">Electron</text>
+  <path class="wire-mid" d="M896,322 L896,358" marker-start="url(#sy-mid)" marker-end="url(#sy-mid)"/>
+
+  <!-- 관제실 -->
+  <path class="wire" d="M896,416 L896,554" marker-end="url(#sy-ink)"/>
+  <rect class="box dash" x="800" y="556" width="168" height="48" rx="2"/>
+  <text class="t" x="884" y="577" text-anchor="middle">관제실 모니터, 키보드, 마우스</text>
+  <text class="t-s" x="884" y="594" text-anchor="middle">KVM 리피터로 연장</text>
+</svg>

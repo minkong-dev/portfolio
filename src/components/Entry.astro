@@ -1,0 +1,40 @@
+---
+// 메인 페이지의 큰 프로젝트 카드. 왼쪽에 대표 이미지, 오른쪽에 설명과 측정 결과를 둡니다.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Media from './Media.astro';
+import Figures from './Figures.astro';
+import { url } from '../lib.ts';
+
+// stop: 스크롤이 이 카드의 시작 위치에 맞춰 멈춥니다. 분야의 첫 카드는 분야 이름과 같은 구간에 놓이므로 false 입니다.
+interface Props { project: CollectionEntry<'projects'>; stop: boolean }
+const { project, stop } = Astro.props;
+const d = project.data;
+const results = d.results.filter((r) => r.home);
+// 측정 결과는 보조 이미지가 없으면 대표 이미지 아래에, 있으면 설명 아래에 둡니다. 두 칸의 높이를 비슷하게 맞추기 위해서입니다.
+const underMedia = d.shots.length === 0;
+---
+<article class="entry" data-stop={stop ? '' : undefined}>
+  <div class="entry-media">
+    {d.hero && <Media hero={d.hero} mode="list" sizes="(min-width: 1260px) 680px, (min-width: 980px) 56vw, 94vw" />}
+    {d.shots.length > 0 && (
+      <div class="thumbs">
+        {d.shots.map((s) => (
+          <div class="frame"><Image src={s.src} alt={s.alt} widths={[480, 800]} sizes="(min-width: 980px) 330px, 46vw" /></div>
+        ))}
+      </div>
+    )}
+    {underMedia && results.length > 0 && <Figures results={results} row />}
+  </div>
+  <div class="entry-text">
+    <h4><a href={url(`p/${project.id}/`)}>{d.title}</a></h4>
+    <p class="sum">{d.summary}</p>
+    {d.scope.length > 0 && <ul class="scope">{d.scope.map((s) => <li>{s}</li>)}</ul>}
+    {!underMedia && results.length > 0 && <Figures results={results} />}
+    <dl class="meta">
+      <div><dt>기간</dt><dd>{d.period}</dd></div>
+      {d.status && <div><dt>상태</dt><dd>{d.status}</dd></div>}
+      <div><dt>스택</dt><dd translate="no">{d.stack.join(', ')}</dd></div>
+    </dl>
+  </div>
+</article>

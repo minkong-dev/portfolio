@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 440">
+  <defs>
+    <marker id="pc-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="fill-ink" d="M0,0 L8,4 L0,8 z"/></marker>
+    <marker id="pc-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="fill-crit" d="M0,0 L8,4 L0,8 z"/></marker>
+    <marker id="pc-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="fill-on" d="M0,0 L8,4 L0,8 z"/></marker>
+  </defs>
+
+  <!-- ================= 현장에 가져간 회로 ================= -->
+  <text class="t-h" x="20" y="26">현장에 가져간 회로</text>
+  <rect class="box-plane dash" x="20" y="44" width="170" height="330" rx="6"/>
+  <text class="t-b" x="32" y="66">무전기</text>
+  <rect class="box-plane dash" x="230" y="44" width="230" height="330" rx="6"/>
+  <text class="t-b" x="242" y="66">입력 박스</text>
+
+  <!-- 무전기 내부: 전원, 내부 저항, 송신선, 버튼, 접지 -->
+  <circle class="fill-ink" cx="105" cy="92" r="4"/>
+  <text class="t-s" x="116" y="90">전원</text>
+  <text class="t-s" x="116" y="104">4V ~ 22V, -43V</text>
+  <path class="wire" d="M105,96 L105,116 l-7,4 l14,8 l-14,8 l14,8 l-14,8 l14,8 l-7,4 L105,190"/>
+  <text class="t-s" x="50" y="146" text-anchor="middle">내부 저항</text>
+  <circle class="fill-ink" cx="105" cy="190" r="4"/>
+  <path class="wire" d="M105,190 L105,236 M105,262 L105,330"/>
+  <path class="wire" d="M105,236 L122,258"/>
+  <text class="t-s" x="50" y="252" text-anchor="middle">PTT 버튼</text>
+  <path class="wire" d="M91,330 h28 M96,336 h18 M101,342 h8"/>
+
+  <!-- 송신선: 무전기에서 박스로 -->
+  <path class="wire-crit" d="M105,190 L270,190 l4,-7 l8,14 l8,-14 l8,14 l8,-14 l8,14 l4,-7 L370,190 L370,214" marker-end="url(#pc-red)"/>
+  <text class="t-s" x="210" y="180" text-anchor="middle">송신선</text>
+  <text class="t-s" x="294" y="172" text-anchor="middle">수 kΩ</text>
+  <!-- 포토커플러 LED (PC814 은 LED 2개가 서로 반대 방향) -->
+  <rect class="box" x="330" y="218" width="120" height="74" rx="5"/>
+  <path class="wire" d="M360,238 l10,18 l10,-18 z M358,256 h24"/>
+  <path class="wire" d="M392,256 l10,-18 l10,18 z M390,238 h24"/>
+  <text class="t-s" x="390" y="282" text-anchor="middle">PC814 LED</text>
+  <path class="wire-crit" d="M370,292 L370,330 L119,330" marker-end="url(#pc-red)"/>
+  <path class="wire" d="M450,255 L470,255" marker-end="url(#pc-head)"/>
+  <text class="t-s" x="384" y="312">RP2040 으로 전달</text>
+
+  <text class="t-crit" x="20" y="402">LED 를 켜는 mA 단위 전류가 송신선에서 접지로 흐릅니다.</text>
+  <text class="t-crit" x="20" y="422">버튼을 누르지 않아도 송신선 전압이 내려가 무전기가 송신합니다.</text>
+
+  <!-- ================= 재설계안 ================= -->
+  <text class="t-h" x="520" y="26">재설계안</text>
+  <rect class="box-plane dash" x="520" y="44" width="130" height="330" rx="6"/>
+  <text class="t-b" x="532" y="66">무전기</text>
+  <rect class="box-plane dash" x="690" y="44" width="270" height="330" rx="6"/>
+  <text class="t-b" x="702" y="66">입력 박스</text>
+
+  <circle class="fill-ink" cx="585" cy="92" r="4"/>
+  <text class="t-s" x="596" y="96">전원</text>
+  <path class="wire" d="M585,96 L585,116 l-7,4 l14,8 l-14,8 l14,8 l-14,8 l14,8 l-7,4 L585,190"/>
+  <circle class="fill-ink" cx="585" cy="190" r="4"/>
+  <path class="wire" d="M585,190 L585,236 M585,262 L585,330"/>
+  <path class="wire" d="M585,236 L602,258"/>
+  <path class="wire" d="M571,330 h28 M576,336 h18 M581,342 h8"/>
+
+  <!-- 송신선 → 1MΩ → 접지 : 전압만 읽음 -->
+  <path class="wire-on" d="M585,190 L730,190"/>
+  <text class="t-s" x="668" y="180" text-anchor="middle">송신선</text>
+  <circle class="fill-on" cx="730" cy="190" r="4"/>
+  <path class="wire-on" d="M730,190 L730,222 l-7,4 l14,8 l-14,8 l14,8 l-14,8 l14,8 l-7,4 L730,330 L599,330"/>
+  <text class="t-s" x="748" y="250">1MΩ</text>
+  <text class="t-s" x="748" y="266">µA 단위 전류</text>
+
+  <!-- 윈도우 비교기 -->
+  <path class="wire-on" d="M730,190 L730,130 L790,130" marker-end="url(#pc-blue)"/>
+  <path class="box" d="M792,100 L792,160 L846,130 Z"/>
+  <text class="t-s" x="812" y="134" text-anchor="middle">±1V</text>
+  <text class="t-s" x="820" y="90" text-anchor="middle">윈도우 비교기</text>
+  <path class="wire" d="M846,130 L880,130 L880,196" marker-end="url(#pc-head)"/>
+  <!-- 포토커플러 -->
+  <rect class="box" x="840" y="200" width="100" height="56" rx="5"/>
+  <path class="wire" d="M870,214 l10,18 l10,-18 z M868,232 h24"/>
+  <text class="t-s" x="890" y="250" text-anchor="middle">포토커플러</text>
+  <path class="wire" d="M890,256 L890,286" marker-end="url(#pc-head)"/>
+  <text class="t-s" x="890" y="302" text-anchor="middle">RP2040</text>
+  <!-- 절연 전원 -->
+  <rect class="box-on" x="800" y="316" width="140" height="44" rx="5"/>
+  <text class="t-s" x="870" y="335" text-anchor="middle">절연 DC-DC 5V</text>
+  <text class="t-s" x="870" y="351" text-anchor="middle">USB 5V 에서 변환</text>
+  <path class="wire dash" d="M820,316 L820,146" marker-end="url(#pc-head)"/>
+
+  <text class="t" x="520" y="402">송신선에서는 전압만 읽고, LED 를 켜는 전원은 따로 공급합니다.</text>
+  <text class="t" x="520" y="422">전압이 0V 근처(±1V)일 때만 송신으로 판정합니다.</text>
+</svg>

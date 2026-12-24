@@ -1,0 +1,52 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Media from '../../components/Media.astro';
+import Delta from '../../components/Delta.astro';
+import { PROFILE } from '../../profile.ts';
+import { chapters, url } from '../../lib.ts';
+
+export async function getStaticPaths() {
+  // 이전, 다음 프로젝트의 순서는 메인 페이지에 놓인 순서와 같습니다.
+  const all = chapters(await getCollection('projects')).flatMap((chapter) => chapter.projects);
+  return all.map((project, i) => ({ params: { slug: project.id }, props: { project, prev: all[i - 1], next: all[i + 1] } }));
+}
+
+type P = CollectionEntry<'projects'>;
+const { project, prev, next } = Astro.props as { project: P; prev?: P; next?: P };
+const d = project.data;
+const { Content, headings } = await render(project);
+const toc = headings.filter((h) => h.depth === 2);
+---
+<Base title={`${d.title} | ${PROFILE.name}`} description={d.summary}>
+  <div class="wrap">
+    <nav class="crumb" aria-label="위치"><a href={url('/')}>{PROFILE.name} 포트폴리오</a></nav>
+    <header class="detail-head">
+      <h1>{d.title}</h1>
+      <p class="meta">
+        <span>{d.period}</span><span>{d.role}</span>{d.status && <span>{d.status}</span>}
+        {d.links.repo && <a href={d.links.repo}>{d.links.repo.replace('https://', '')}</a>}
+        {d.links.live && <a href={d.links.live}>{d.links.live.replace('https://', '')}</a>}
+      </p>
+    </header>
+    {d.hero && (
+      <figure class="hero-media">
+        <Media hero={d.hero} mode="detail" sizes="(min-width: 1260px) 1180px, 94vw" eager />
+        {d.hero.caption && <figcaption>{d.hero.caption}</figcaption>}
+      </figure>
+    )}
+    {d.results.length > 0 && <div class="results head-results">{d.results.map((r) => <Delta r={r} />)}</div>}
+    <div class:list={['doc', { 'no-toc': toc.length <= 2 }]}>
+      {toc.length > 2 && (
+        <aside class="toc" aria-label="목차">
+          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </aside>
+      )}
+      <article class="prose"><Content /></article>
+    </div>
+    <footer class="foot">
+      {prev && <a href={url(`p/${prev.id}/`)}><small>이전 프로젝트</small>{prev.data.title}</a>}
+      {next && <a class="next" href={url(`p/${next.id}/`)}><small>다음 프로젝트</small>{next.data.title}</a>}
+    </footer>
+  </div>
+</Base>

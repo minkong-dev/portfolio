@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 306">
+  <!-- 가로 위치: 150 + (14:20 부터의 분) × 4.7 -->
+  <text class="t-s ink" x="16" y="34">모델 판정 입력</text>
+  <text class="t-b" x="16" y="80">실분만시각</text>
+  <text class="t-s" x="16" y="97">영상에서 확인한 시각</text>
+  <text class="t-b" x="16" y="160">DEM 기록</text>
+  <text class="t-s" x="16" y="177">분만으로 분류된 시각</text>
+  <text class="t-b" x="16" y="230">판정</text>
+
+  <!-- 실분만시각 앞뒤 120초 -->
+  <rect class="box-plane" x="190" y="84" width="18.8" height="80"/>
+  <rect class="box-plane" x="291.8" y="84" width="18.8" height="80"/>
+  <rect class="box-plane" x="389.3" y="84" width="18.8" height="80"/>
+  <rect class="box-plane" x="518.2" y="84" width="18.8" height="80"/>
+  <text class="t-s" x="584" y="128">세로 띠: 실분만시각의 앞뒤 120초</text>
+
+  <path class="wire-soft" d="M150,84 L890,84"/>
+  <path class="wire-soft" d="M150,164 L890,164"/>
+
+  <!-- 매칭 -->
+  <path class="wire-on" d="M199,90 L199,158"/>
+  <path class="wire-on" d="M398,90 L398,158"/>
+  <path class="wire-mid" d="M296.2,159 L306.2,169 M306.2,159 L296.2,169"/>
+  <path class="wire-mid" d="M522.6,159 L532.6,169 M532.6,159 L522.6,169"/>
+
+  <!-- 실분만시각 -->
+  <circle class="fill-ink" cx="199.4" cy="84" r="6"/>
+  <circle class="fill-ink" cx="301.2" cy="84" r="6"/>
+  <circle class="fill-ink" cx="398.7" cy="84" r="6"/>
+  <circle class="fill-ink" cx="527.6" cy="84" r="6"/>
+  <text class="t-s ink" x="199.4" y="66" text-anchor="middle">14:30:31</text>
+  <text class="t-s ink" x="301.2" y="66" text-anchor="middle">14:52:10</text>
+  <text class="t-s ink" x="398.7" y="66" text-anchor="middle">15:12:55</text>
+  <text class="t-s ink" x="527.6" y="66" text-anchor="middle">15:40:20</text>
+  <text class="t-s ink" x="199.4" y="34" text-anchor="middle">모델 정탐</text>
+  <text class="t-s ink" x="301.2" y="34" text-anchor="middle">모델 정탐</text>
+  <text class="t-s ink" x="398.7" y="34" text-anchor="middle">모델 미탐</text>
+  <text class="t-s ink" x="527.6" y="34" text-anchor="middle">모델 미탐</text>
+
+  <!-- DEM 기록 -->
+  <rect class="fill-on" x="192.7" y="158" width="12" height="12" rx="2"/>
+  <rect class="fill-on" x="391.5" y="158" width="12" height="12" rx="2"/>
+  <rect class="fill-on" x="825.7" y="158" width="12" height="12" rx="2"/>
+  <text class="t-s ink" x="198.7" y="190" text-anchor="middle">14:30:22</text>
+  <text class="t-s ink" x="397.5" y="190" text-anchor="middle">15:12:40</text>
+  <text class="t-s ink" x="831.7" y="190" text-anchor="middle">16:45:03</text>
+
+  <!-- 판정 -->
+  <text class="t-b" x="199" y="230" text-anchor="middle">작업자 정탐</text>
+  <text class="t-b" x="301" y="230" text-anchor="middle">작업자 미탐</text>
+  <text class="t-b" x="399" y="230" text-anchor="middle">모니터링 후처리</text>
+  <text class="t-b" x="528" y="230" text-anchor="middle">모델 미탐</text>
+  <text class="t-b" x="832" y="230" text-anchor="middle">작업자 오탐</text>
+  <text class="t-s" x="199" y="248" text-anchor="middle">9초 차이로 매칭</text>
+  <text class="t-s" x="301" y="248" text-anchor="middle">기록 없음</text>
+  <text class="t-s" x="399" y="248" text-anchor="middle">15초 차이로 매칭</text>
+  <text class="t-s" x="528" y="248" text-anchor="middle">기록 없음</text>
+  <text class="t-s" x="832" y="248" text-anchor="middle">실분만 없이 남은 기록</text>
+
+  <!-- 시간축 -->
+  <path class="wire-mid" d="M150,276 L890,276"/>
+  <path class="wire-mid" d="M197,272 L197,280 M338,272 L338,280 M479,272 L479,280 M620,272 L620,280 M761,272 L761,280"/>
+  <text class="t-s" x="197" y="296" text-anchor="middle">14:30</text>
+  <text class="t-s" x="338" y="296" text-anchor="middle">15:00</text>
+  <text class="t-s" x="479" y="296" text-anchor="middle">15:30</text>
+  <text class="t-s" x="620" y="296" text-anchor="middle">16:00</text>
+  <text class="t-s" x="761" y="296" text-anchor="middle">16:30</text>
+</svg>

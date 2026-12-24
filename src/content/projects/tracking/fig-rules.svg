@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 346">
+  <defs>
+    <marker id="fr-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="fill-ink" d="M0,0 L8,4 L0,8 z"/></marker>
+  </defs>
+  <rect class="box" x="16" y="14" width="124" height="36" rx="4"/><text class="t-s ink" x="78" y="36" text-anchor="middle">프레임별 confidence</text><path class="wire" d="M140,32 L155,32" marker-end="url(#fr-ink)"/>
+  <rect class="box" x="157" y="14" width="124" height="36" rx="4"/><text class="t-s ink" x="219" y="36" text-anchor="middle">3프레임 평균</text><path class="wire" d="M281,32 L296,32" marker-end="url(#fr-ink)"/>
+  <rect class="box" x="298" y="14" width="124" height="36" rx="4"/><text class="t-s ink" x="360" y="36" text-anchor="middle">분만 클래스만 유지</text><path class="wire" d="M422,32 L437,32" marker-end="url(#fr-ink)"/>
+  <rect class="box" x="439" y="14" width="124" height="36" rx="4"/><text class="t-s ink" x="501" y="36" text-anchor="middle">임계값으로 0, 1</text><path class="wire" d="M563,32 L578,32" marker-end="url(#fr-ink)"/>
+  <rect class="box-on" x="580" y="14" width="124" height="36" rx="4"/><text class="t-s ink" x="642" y="36" text-anchor="middle">구간 규칙으로 판정</text>
+
+  <text class="t-b" x="16" y="84">극단적으로 짧은 탐지</text>
+  <rect class="box" x="16" y="94" width="24" height="24" rx="3"/><text class="t-s ink" x="28" y="110.5" text-anchor="middle">0</text>
+  <rect class="box" x="42" y="94" width="24" height="24" rx="3"/><text class="t-s ink" x="54" y="110.5" text-anchor="middle">0</text>
+  <rect class="box-crit" x="68" y="94" width="24" height="24" rx="3"/><text class="t-s ink" x="80" y="110.5" text-anchor="middle">1</text>
+  <rect class="box" x="94" y="94" width="24" height="24" rx="3"/><text class="t-s ink" x="106" y="110.5" text-anchor="middle">0</text>
+  <rect class="box" x="120" y="94" width="24" height="24" rx="3"/><text class="t-s ink" x="132" y="110.5" text-anchor="middle">0</text>
+  <rect class="box" x="146" y="94" width="24" height="24" rx="3"/><text class="t-s ink" x="158" y="110.5" text-anchor="middle">0</text>
+  <rect class="box" x="172" y="94" width="24" height="24" rx="3"/><text class="t-s ink" x="184" y="110.5" text-anchor="middle">0</text>
+  <rect class="box" x="198" y="94" width="24" height="24" rx="3"/><text class="t-s ink" x="210" y="110.5" text-anchor="middle">0</text>
+  <path class="wire-mid" d="M68,122 L68,128 L92,128 L92,122"/><text class="t-s ink" x="80" y="144" text-anchor="middle">1프레임</text>
+  <text class="t-s ink" x="456" y="104">오탐으로 판정</text><text class="t-b" x="456" y="123">분만 0건</text>
+
+  <text class="t-b" x="16" y="172">분만 클래스 사이의 간격이 짧은 경우</text>
+  <path class="wire-on" d="M94,184 L326,184"/>
+  <rect class="box" x="16" y="190" width="24" height="24" rx="3"/><text class="t-s ink" x="28" y="206.5" text-anchor="middle">0</text>
+  <rect class="box" x="42" y="190" width="24" height="24" rx="3"/><text class="t-s ink" x="54" y="206.5" text-anchor="middle">0</text>
+  <rect class="box" x="68" y="190" width="24" height="24" rx="3"/><text class="t-s ink" x="80" y="206.5" text-anchor="middle">0</text>
+  <rect class="box-on" x="94" y="190" width="24" height="24" rx="3"/><text class="t-s ink" x="106" y="206.5" text-anchor="middle">1</text>
+  <rect class="box-on" x="120" y="190" width="24" height="24" rx="3"/><text class="t-s ink" x="132" y="206.5" text-anchor="middle">1</text>
+  <rect class="box-on" x="146" y="190" width="24" height="24" rx="3"/><text class="t-s ink" x="158" y="206.5" text-anchor="middle">1</text>
+  <rect class="box-on" x="172" y="190" width="24" height="24" rx="3"/><text class="t-s ink" x="184" y="206.5" text-anchor="middle">1</text>
+  <rect class="box-on" x="198" y="190" width="24" height="24" rx="3"/><text class="t-s ink" x="210" y="206.5" text-anchor="middle">1</text>
+  <rect class="box" x="224" y="190" width="24" height="24" rx="3"/><text class="t-s ink" x="236" y="206.5" text-anchor="middle">0</text>
+  <rect class="box" x="250" y="190" width="24" height="24" rx="3"/><text class="t-s ink" x="262" y="206.5" text-anchor="middle">0</text>
+  <rect class="box-on" x="276" y="190" width="24" height="24" rx="3"/><text class="t-s ink" x="288" y="206.5" text-anchor="middle">1</text>
+  <rect class="box-on" x="302" y="190" width="24" height="24" rx="3"/><text class="t-s ink" x="314" y="206.5" text-anchor="middle">1</text>
+  <rect class="box" x="328" y="190" width="24" height="24" rx="3"/><text class="t-s ink" x="340" y="206.5" text-anchor="middle">0</text>
+  <rect class="box" x="354" y="190" width="24" height="24" rx="3"/><text class="t-s ink" x="366" y="206.5" text-anchor="middle">0</text>
+  <rect class="box" x="380" y="190" width="24" height="24" rx="3"/><text class="t-s ink" x="392" y="206.5" text-anchor="middle">0</text>
+  <rect class="box" x="406" y="190" width="24" height="24" rx="3"/><text class="t-s ink" x="418" y="206.5" text-anchor="middle">0</text>
+  <path class="wire-mid" d="M224,218 L224,224 L274,224 L274,218"/><text class="t-s ink" x="249" y="240" text-anchor="middle">간격 2프레임</text>
+  <text class="t-s ink" x="456" y="200">폐색으로 보고 연결</text><text class="t-b" x="456" y="219">분만 1건</text>
+
+  <text class="t-b" x="16" y="268">간격이 긴 경우</text>
+  <path class="wire-on" d="M16,280 L118,280"/>
+  <path class="wire-on" d="M328,280 L430,280"/>
+  <rect class="box-on" x="16" y="286" width="24" height="24" rx="3"/><text class="t-s ink" x="28" y="302.5" text-anchor="middle">1</text>
+  <rect class="box-on" x="42" y="286" width="24" height="24" rx="3"/><text class="t-s ink" x="54" y="302.5" text-anchor="middle">1</text>
+  <rect class="box-on" x="68" y="286" width="24" height="24" rx="3"/><text class="t-s ink" x="80" y="302.5" text-anchor="middle">1</text>
+  <rect class="box-on" x="94" y="286" width="24" height="24" rx="3"/><text class="t-s ink" x="106" y="302.5" text-anchor="middle">1</text>
+  <rect class="box" x="120" y="286" width="24" height="24" rx="3"/><text class="t-s ink" x="132" y="302.5" text-anchor="middle">0</text>
+  <rect class="box" x="146" y="286" width="24" height="24" rx="3"/><text class="t-s ink" x="158" y="302.5" text-anchor="middle">0</text>
+  <rect class="box" x="172" y="286" width="24" height="24" rx="3"/><text class="t-s ink" x="184" y="302.5" text-anchor="middle">0</text>
+  <rect class="box" x="198" y="286" width="24" height="24" rx="3"/><text class="t-s ink" x="210" y="302.5" text-anchor="middle">0</text>
+  <rect class="box" x="224" y="286" width="24" height="24" rx="3"/><text class="t-s ink" x="236" y="302.5" text-anchor="middle">0</text>
+  <rect class="box" x="250" y="286" width="24" height="24" rx="3"/><text class="t-s ink" x="262" y="302.5" text-anchor="middle">0</text>
+  <rect class="box" x="276" y="286" width="24" height="24" rx="3"/><text class="t-s ink" x="288" y="302.5" text-anchor="middle">0</text>
+  <rect class="box" x="302" y="286" width="24" height="24" rx="3"/><text class="t-s ink" x="314" y="302.5" text-anchor="middle">0</text>
+  <rect class="box-on" x="328" y="286" width="24" height="24" rx="3"/><text class="t-s ink" x="340" y="302.5" text-anchor="middle">1</text>
+  <rect class="box-on" x="354" y="286" width="24" height="24" rx="3"/><text class="t-s ink" x="366" y="302.5" text-anchor="middle">1</text>
+  <rect class="box-on" x="380" y="286" width="24" height="24" rx="3"/><text class="t-s ink" x="392" y="302.5" text-anchor="middle">1</text>
+  <rect class="box-on" x="406" y="286" width="24" height="24" rx="3"/><text class="t-s ink" x="418" y="302.5" text-anchor="middle">1</text>
+  <path class="wire-mid" d="M120,314 L120,320 L326,320 L326,314"/><text class="t-s ink" x="223" y="336" text-anchor="middle">간격 n프레임 이상</text>
+  <text class="t-s ink" x="456" y="296">별개의 분만으로 판정</text><text class="t-b" x="456" y="315">분만 2건</text>
+</svg>
