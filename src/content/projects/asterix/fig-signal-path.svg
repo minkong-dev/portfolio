@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 400">
+  <defs>
+    <marker id="sp-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="fill-ink" d="M0,0 L8,4 L0,8 z"/></marker>
+  </defs>
+
+  <!-- 서버 PC -->
+  <rect class="box-plane dash" x="640" y="24" width="400" height="352" rx="6"/>
+  <text class="t-b" x="654" y="48">서버 PC</text>
+
+  <!-- 음성 경로 -->
+  <rect class="box" x="20" y="74" width="150" height="70" rx="5"/>
+  <text class="t-b" x="95" y="104" text-anchor="middle">무전장비, LTE 회선</text>
+  <text class="t-s" x="95" y="124" text-anchor="middle">총 8개 채널</text>
+
+  <rect class="box" x="226" y="74" width="150" height="70" rx="5"/>
+  <text class="t-b" x="301" y="104" text-anchor="middle">트랜스박스</text>
+  <text class="t-s" x="301" y="124" text-anchor="middle">전기적 절연</text>
+
+  <rect class="box" x="432" y="74" width="150" height="70" rx="5"/>
+  <text class="t-b" x="507" y="104" text-anchor="middle">오디오 인터페이스</text>
+  <text class="t-s" x="507" y="124" text-anchor="middle">8채널 입력</text>
+
+  <path class="wire" d="M170,109 L224,109" marker-end="url(#sp-head)"/>
+  <text class="t-s" x="198" y="98" text-anchor="middle">음성</text>
+  <path class="wire" d="M376,109 L430,109" marker-end="url(#sp-head)"/>
+  <path class="wire" d="M582,96 L668,96" marker-end="url(#sp-head)"/>
+  <text class="t-s" x="612" y="86" text-anchor="middle">USB</text>
+
+  <!-- PTT 경로 -->
+  <rect class="box" x="20" y="264" width="150" height="70" rx="5"/>
+  <text class="t-b" x="95" y="294" text-anchor="middle">관제사 PTT</text>
+  <text class="t-s" x="95" y="314" text-anchor="middle">Push To Talk</text>
+
+  <rect class="box" x="226" y="264" width="150" height="70" rx="5"/>
+  <text class="t-b" x="301" y="294" text-anchor="middle">포토커플러</text>
+  <text class="t-s" x="301" y="314" text-anchor="middle">전기적 절연</text>
+
+  <rect class="box" x="432" y="264" width="150" height="70" rx="5"/>
+  <text class="t-b" x="507" y="294" text-anchor="middle">RPI</text>
+  <text class="t-s" x="507" y="314" text-anchor="middle">RP2040</text>
+
+  <path class="wire" d="M170,299 L224,299" marker-end="url(#sp-head)"/>
+  <text class="t-s" x="198" y="288" text-anchor="middle">DC 신호</text>
+  <path class="wire" d="M376,299 L430,299" marker-end="url(#sp-head)"/>
+  <path class="wire" d="M582,299 L612,299 L612,124 L668,124" marker-end="url(#sp-head)"/>
+  <text class="t-s" x="604" y="216" text-anchor="end">USB</text>
+
+  <!-- 서버 안 -->
+  <rect class="box" x="670" y="74" width="150" height="70" rx="5"/>
+  <text class="t-b" x="745" y="104" text-anchor="middle">STT 모델</text>
+  <text class="t-s" x="745" y="124" text-anchor="middle">Speech To Text</text>
+
+  <rect class="box" x="870" y="74" width="150" height="70" rx="5"/>
+  <text class="t-b" x="945" y="104" text-anchor="middle">UI</text>
+  <text class="t-s" x="945" y="124" text-anchor="middle">영문, 번역문, 위험 경보</text>
+
+  <rect class="box" x="670" y="264" width="150" height="70" rx="5"/>
+  <text class="t-b" x="745" y="294" text-anchor="middle">ATC 어법 교정</text>
+  <text class="t-s" x="745" y="314" text-anchor="middle">전사된 텍스트</text>
+
+  <rect class="box" x="870" y="264" width="150" height="70" rx="5"/>
+  <text class="t-b" x="945" y="294" text-anchor="middle">State machine</text>
+  <text class="t-s" x="945" y="314" text-anchor="middle">활주로 점유, 위험 상황</text>
+
+  <path class="wire" d="M820,109 L868,109" marker-end="url(#sp-head)"/>
+  <path class="wire" d="M745,144 L745,262" marker-end="url(#sp-head)"/>
+  <path class="wire" d="M820,299 L868,299" marker-end="url(#sp-head)"/>
+  <path class="wire" d="M945,264 L945,146" marker-end="url(#sp-head)"/>
+  <text class="t-s" x="955" y="210">위험 경보</text>
+</svg>
