@@ -13,7 +13,7 @@ import { BASE } from '../../site.config.mjs';
 const DOC_LINK = /^\.\/([a-z0-9-]+)\.md(#.*)?$/;
 
 const tex = (value, displayMode) => ({ type: 'html', value: katex.renderToString(value, { displayMode, throwOnError: false }) });
-// 독자에게 표시되는 block 의 이름과 변환 함수입니다. .shots/style-scan.mjs 가 검사 대상 block 을 이 이름으로 정합니다.
+// 독자에게 표시되는 block 의 이름과 변환 함수입니다. scripts/style-scan.mjs 가 검사 대상 block 을 이 이름으로 정합니다.
 export const BLOCKS = { chart: renderChart, figure: renderFigure, video: renderVideo, seq: renderSeq, diagram: renderDiagram };
 
 export const docPlugin = defineMdastPlugin({
