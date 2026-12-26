@@ -11,7 +11,7 @@ stack:
   도구: [undetected-chromedriver, pandas]
 links: { repo: "https://github.com/minkong-dev/Get_Socket_Events" }
 order: 2
-hero: { figure: collector/fig-flow.svg, alt: "수집기 구성. 농장 서버가 모니터링 웹 UI 로 보내는 Socket.IO 경로에 수집기가 같이 연결해 중앙 DB 에 저장합니다", caption: "서비스 코드는 그대로 두고, 모니터링 웹 UI 가 받는 Socket.IO 경로에 수집기가 같이 연결합니다." }
+hero: { figure: collector/fig-flow.svg }
 results:
   - {"label": "주간 데이터 수집 시간", "before": 420, "beforeText": "7시간", "after": 26, "afterText": "26분", "beforeName": "수작업", "afterName": "수집기", "home": true}
 ---
@@ -46,7 +46,6 @@ results:
 
 ```figure
 src: collector/fig-flow.svg
-alt: 수집기 구성. 농장 서버가 모니터링 웹 UI 로 보내는 Socket.IO 경로에 수집기가 같이 연결해 중앙 DB 에 저장합니다
 ```
 
 | 단계 | 모듈 | 동작 |

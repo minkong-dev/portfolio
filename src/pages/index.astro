@@ -86,7 +86,13 @@ const MINI_COLUMNS = 3;
           <section class="chapter" id={f.key} aria-labelledby={`h-${f.key}`} style={`view-timeline-name: ${timeline(f.key)}`} data-stop={n > 0 ? '' : undefined}>
             <div class="wrap">
               <h3 class="chapter-head" id={`h-${f.key}`}>{f.name}</h3>
-              {entries.map((p, i) => <Entry project={p} stop={i > 0} />)}
+              {entries.map((p, i) => i === 0 ? <Entry project={p} /> : (
+                <div class="chapter-next" data-stop>
+                  {/* 같은 분야 이름의 반복이므로 스크린 리더에서는 제외합니다. */}
+                  <p class="chapter-head" aria-hidden="true">{f.name}</p>
+                  <Entry project={p} />
+                </div>
+              ))}
               {minis.length > 0 && <div class="minis" data-rows={Math.ceil(minis.length / MINI_COLUMNS)} data-stop={entries.length > 0 ? '' : undefined}>{minis.map((p) => <Mini project={p} />)}</div>}
             </div>
           </section>

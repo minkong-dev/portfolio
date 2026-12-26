@@ -1,5 +1,5 @@
 ---
-title: Asquisition Tool
+title: Acquisition Tool
 summary: "기존 사용 중이던 데이터 취득 툴은 오입력 라벨을 수정할 수 없었고, \n한 번에 하나의 영상만 취득할 수 있었기 때문에 \n구조 변경을 통한 라벨 재지정과 폴더 단위 작업을 추가하여 \n개선을 진행하였습니다."
 category: tools
 period: 5~7일
@@ -12,7 +12,7 @@ stack:
   UI: [PyQt5]
 links: { repo: "https://github.com/minkong-dev/Asquisition_Tool" }
 order: 3
-hero: { image: ./acq/first-screen.png, alt: "취득 툴의 설정 UI. 추론 서버와 모델 선택, 단축키 가이드, 클래스별 처리 현황, 폴더 모드 진행 상황", caption: "설정 UI. 영상 재생과 키 입력은 별도의 OpenCV 창에서 처리합니다." }
+hero: { image: ./acq/first-screen.png }
 ---
 **영상 데이터에서 학습용 이미지 및 추론 라벨을 취득하는 툴**을 개선했습니다.
 
@@ -44,7 +44,6 @@ hero: { image: ./acq/first-screen.png, alt: "취득 툴의 설정 UI. 추론 서
 ## 동작 흐름
 
 ```diagram
-alt: 취득 툴의 동작 흐름. 설정 UI, 영상 재생, 추론 서버, 바운딩 박스 표시, 클래스 키 입력, 메모리 스택, 일괄 저장 순서
 nodeWidth: 168
 nodes:
   - { id: ui, label: "설정 UI\n서버, 모델, 영상 선택", col: 0, row: 0 }
@@ -184,7 +183,6 @@ elif key == 8:  # backspace: 롤백
 ```chart
 kind: line
 title: pending 수에 따른 누적 메모리 증가량
-note: 가로축 간격은 pending 수에 비례하지 않습니다
 x: ["10", "30", "70", "100", "130", "170", "200", "250"]
 xLabel: pending 수(건)
 series:

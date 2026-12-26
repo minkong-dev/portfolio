@@ -51,8 +51,8 @@ const lit = (v) => ({ $fn: 'lit', v: String(v) });
 
 // ---------- HTML ----------
 function head(spec) {
-  if (!spec.title && !spec.note) return '';
-  return `<figcaption class="c-head">${spec.title ? `<strong>${esc(spec.title)}</strong>` : ''}${spec.note ? `<span>${esc(spec.note)}</span>` : ''}</figcaption>`;
+  if (!spec.title) return '';
+  return `<figcaption class="c-head"><strong>${esc(spec.title)}</strong></figcaption>`;
 }
 
 function tableView(headers, rows) {

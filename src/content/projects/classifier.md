@@ -12,7 +12,7 @@ stack:
 links: { repo: "https://github.com/minkong-dev/Multi_Head_Claasifier" }
 order: 1
 featured: true
-hero: { image: ./classifier/chart/model_chart.png, alt: "백본 모델 6종의 정확도, 파라미터 수, 효율성을 비교한 종합 차트" }
+hero: { image: ./classifier/chart/model_chart.png }
 scope:
   - 대상 품종 특수데이터 수집 및 데이터셋 정제
   - 멀티헤드 모델 구조 설계 및 백본 비교 학습
@@ -283,37 +283,37 @@ async def predict(file: UploadFile = File(...)):
 
 ### 모델별 학습 곡선
 #### EfficientNet-B0
-![EfficientNet-B0 학습 곡선](./classifier/chart/efficient_b0_plot.png)
+![](./classifier/chart/efficient_b0_plot.png)
 - 안정적인 학습 곡선
 - 15 에폭에서 조기 종료
 - 빠른 초기 수렴과 안정적인 성능 유지
 
 #### EfficientNet-B3
-![EfficientNet-B3 학습 곡선](./classifier/chart/efficient_b3_plot.png)
+![](./classifier/chart/efficient_b3_plot.png)
 - B0보다 높은 최종 성능
 - 더 긴 학습 시간 필요
 - 메모리 사용량 증가로 배치 크기 조정 필요
 
 #### ResNet50
-![ResNet50 학습 곡선](./classifier/chart/resnet50_plot.png)
+![](./classifier/chart/resnet50_plot.png)
 - 초기 수렴이 빠름
 - 메모리 사용량 증가
 - 안정적인 검증 성능
 
 #### MobileNet-V3-Small
-![MobileNet 학습 곡선](./classifier/chart/mobilenet_plot.png)
+![](./classifier/chart/mobilenet_plot.png)
 - 가장 빠른 학습 속도
 - 상대적으로 낮은 정확도
 - 적은 메모리 사용량
 
 #### DenseNet121
-![DenseNet121 학습 곡선](./classifier/chart/densenet121_plot.png)
+![](./classifier/chart/densenet121_plot.png)
 - 특징 재활용으로 효율적 학습
 - 중간 수준의 성능과 속도
 - EfficientNet-B0와 유사한 메모리 요구
 
 #### Chart 종합
-![종합 차트](./classifier/chart/model_chart.png)
+![](./classifier/chart/model_chart.png)
 
 
 ### 모델 선택 고려사항
@@ -457,7 +457,7 @@ $$
 엠트리센 사수에게 받은 피드백입니다.
 
 ### 평가
-1. Vison Deep learning Task에 대하여 모델 학습 방법에 대하여 이해하려고 공부한 결과가 나타남.
+1. Vision Deep learning Task에 대하여 모델 학습 방법에 대하여 이해하려고 공부한 결과가 나타남.
 2. Multi Head Architecture에 대하여 신규 기법을 도입하였으며 이에 대한 성능 결과를 정량적인 결과를 도출함.
 3. 라이브러리 버전 명시와 코드의 모듈화를 통해 관리 및 유지 보수가 쉽도록 정성적인 결과를 도출함.
 4. Classification Model에 대하여 이해가 전반적으로 아쉬우나 다양한 모델 활용 및 정량적 평가를 통해 각 모델의 특징을 실험적으로 이해하는 모습을 보임.
@@ -467,10 +467,10 @@ $$
 
 ### 제안점
 
-1. 다양한 Classificaiton Model 내부의 Layer 및 Architecture에 대한 이해가 필요로 함.
+1. 다양한 Classification Model 내부의 Layer 및 Architecture에 대한 이해를 필요로 함.
 2. 딥러닝 학습 과정에 대한 추가적인 학습을 필요로 함.
 3. 딥러닝 학습에 필요한 파라미터에 대한 추가적인 이해를 필요로 함.
-4. Classifciation Task에 대한 추가적인 성능평가지표를 탐색하고, Class간 불균형이 나타났을 때 적절한 평가지표를 탐색하는 방안이 필요함.
+4. Classification Task에 대한 추가적인 성능평가지표를 탐색하고, Class간 불균형이 나타났을 때 적절한 평가지표를 탐색하는 방안이 필요함.
 
 ---
 
@@ -499,12 +499,12 @@ $$
 - **동물 10종**: Open Images V7 에서 10종 중 1종만 있는 이미지를 클래스당 train 700장, val 150장 추출했습니다 (fox 는 train 560장, 합계 train 6,860장, val 1,500장).
 - **돼지 품종 5종**: Wikimedia Commons, Open Images V7, YFCC15M(Flickr 의 공개 라이선스 사진 목록)에서 품종 이름으로 찾은 728장을 다운로드했고, 정제 후 100장이 남았습니다.
 
-![berkshire](./classifier/breeds/berkshire.jpg)
-![duroc](./classifier/breeds/duroc.jpg)
-![hampshire](./classifier/breeds/hampshire.jpg)
-![landrace](./classifier/breeds/landrace.jpg)
-![yorkshire](./classifier/breeds/yorkshire.jpg)
-*정제 후 남은 이미지의 예. 윗줄 왼쪽부터 berkshire, duroc, hampshire, 아랫줄은 landrace, yorkshire 입니다. hampshire 사진은 Evelyn Simak (CC BY-SA 2.0), yorkshire 사진은 Jean (CC BY 2.0)의 사진을 4:3 으로 자른 이미지입니다.*
+![](./classifier/breeds/berkshire.jpg)
+![](./classifier/breeds/duroc.jpg)
+![](./classifier/breeds/hampshire.jpg)
+![](./classifier/breeds/landrace.jpg)
+![](./classifier/breeds/yorkshire.jpg)
+*hampshire 사진은 Evelyn Simak (CC BY-SA 2.0), yorkshire 사진은 Jean (CC BY 2.0)의 사진을 4:3 으로 자른 이미지입니다.*
 
 ### 데이터 정제
 
@@ -550,13 +550,12 @@ parts:
 - Berkshire, Hampshire, Yorkshire 는 영국의 지역 이름이고 boar(수퇘지)와 sow(암퇘지)도 지명에 쓰이기 때문에, 검색어 `Hampshire boar` 는 미국 New Hampshire 주 Hampton Beach 의 "Great Boar's Head" 엽서를, `Yorkshire sow` 는 영국 Yorkshire 지역의 거리 "Sow Hill" 의 1912년 사진을 반환했습니다.
 - 제외한 이미지는 당시의 데이터셋 구축에서 문제가 된 노이즈(관련 없는 이미지, 일러스트 등)와 같은 종류였습니다.
 
-![hampshire 로 수집된 해변 엽서](./classifier/noise/hampshire-postcard.jpg)
-![yorkshire 로 수집된 1912년 거리 사진](./classifier/noise/yorkshire-street.jpg)
-![yorkshire 로 수집된 찻잔과 받침](./classifier/noise/yorkshire-teacup.jpg)
-![berkshire 로 수집된 1883년 판화](./classifier/noise/berkshire-print.jpg)
-![yorkshire 로 수집된 흑백 사진](./classifier/noise/yorkshire-mono.jpg)
-![yorkshire 로 수집된 책 페이지](./classifier/noise/yorkshire-page.jpg)
-*제외한 이미지 6장. 윗줄은 품종 이름 검색으로 수집된 해변 엽서, 1912년 거리 사진, 찻잔이고 아랫줄은 판화, 흑백 사진, 책 페이지입니다.*
+![](./classifier/noise/hampshire-postcard.jpg)
+![](./classifier/noise/yorkshire-street.jpg)
+![](./classifier/noise/yorkshire-teacup.jpg)
+![](./classifier/noise/berkshire-print.jpg)
+![](./classifier/noise/yorkshire-mono.jpg)
+![](./classifier/noise/yorkshire-page.jpg)
 
 **개선 방안**:
 - 사람이 분류한 Wikimedia Commons 의 품종 카테고리를 검색 결과보다 우선 사용했습니다 (카테고리로 수집한 174장 중 73장이 남음).
@@ -612,7 +611,6 @@ parts:
 ```chart
 kind: bars
 title: 돼지 품종 5종 정확도
-note: 같은 100장을 같은 fold 로 나눠 측정한 값. seed 3개의 평균 (zero-shot 은 1회 측정)
 max: 100
 unit: "%"
 digits: 1
@@ -646,7 +644,6 @@ rows:
 ```chart
 kind: matrix
 title: EfficientNet-B0 파인튜닝 (당시 방식 재현)의 품종 Confusion Matrix
-note: seed 3개의 예측을 합한 300건
 labels: ["berkshire", "duroc", "hampshire", "landrace", "yorkshire"]
 rows: [[63, 7, 17, 0, 3], [14, 67, 3, 1, 5], [26, 2, 2, 0, 0], [0, 2, 2, 13, 19], [4, 16, 2, 12, 20]]
 ```
@@ -657,7 +654,6 @@ rows: [[63, 7, 17, 0, 3], [14, 67, 3, 1, 5], [26, 2, 2, 0, 0], [0, 2, 2, 13, 19]
 ```chart
 kind: matrix
 title: DINOv2 ViT-S/14 linear probe 의 품종 Confusion Matrix
-note: seed 3개의 예측을 합한 300건
 labels: ["berkshire", "duroc", "hampshire", "landrace", "yorkshire"]
 rows: [[68, 2, 16, 0, 4], [6, 75, 0, 1, 8], [11, 0, 18, 0, 1], [0, 0, 0, 21, 15], [0, 0, 0, 11, 43]]
 ```
@@ -671,7 +667,6 @@ rows: [[68, 2, 16, 0, 4], [6, 75, 0, 1, 8], [11, 0, 18, 0, 1], [0, 0, 0, 21, 15]
 ```chart
 kind: line
 title: 학습 이미지 수와 품종 정확도
-note: 품종마다 최대 5, 10, 20장을 뽑은 경우와 전부 쓴 경우. seed 1개의 5 fold 를 고정하고 표본 추출을 10회 반복한 평균
 x: ["25장", "48장", "72장", "80장"]
 xLabel: 학습에 쓴 이미지 수(fold 평균)
 series:

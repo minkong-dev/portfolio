@@ -10,9 +10,9 @@ links: {}
 order: 0
 featured: true
 shots:
-  - { src: ./guide/stage/farrowing.png, alt: "분만 중(Farrowing) 라벨 예시. 자돈의 머리와 앞다리가 나온 장면" }
-  - { src: ./tracking/kf-lag.png, alt: "재실험에서 ByteTrack 과 BoT-SORT 가 같은 프레임에 출력한 박스" }
-hero: { image: ./tracking/farrowing-frame.png, alt: "분만사 카메라 영상의 한 프레임. 스톨 안에 모돈이 누워 있고 양옆에 먼저 분만된 자돈이 있으며, 모돈 뒤쪽의 수평바가 분만 부위를 가로질러 가립니다", caption: "모돈 양옆에 먼저 분만된 자돈이 있고, 모돈 뒤쪽의 수평바가 분만 부위를 가로질러 가립니다. 빨간 점은 분만 중(Farrowing)으로 라벨링한 박스의 꼭짓점입니다." }
+  - { src: ./guide/stage/farrowing.png }
+  - { src: ./tracking/kf-lag.png }
+hero: { image: ./tracking/farrowing-frame.png }
 scope:
   - 모델 평가지표를 통한 정량적 모델 평가
   - 자돈 분만에 대한 이해를 통해 Rule Base 제약 설계
@@ -68,10 +68,9 @@ results:
 | 분만 중 (Farrowing) | 목까지 나온 이후, 다리의 절반(무릎)까지 나올 때까지 |
 | 분만 끝 (Farrow_end) | 다리가 절반(무릎) 이상 나온 경우. 자궁에서 떨어진 이후엔 부여하지 않음 |
 
-![분만 시작 예시. 자돈의 코가 보이기 시작한 장면](./guide/stage/farrow_start.png)
-![분만 중 예시. 자돈의 머리와 앞다리가 나온 장면](./guide/stage/farrowing.png)
-![분만 끝 예시. 자돈의 몸 대부분이 나온 장면](./guide/stage/farrow_end.png)
-*왼쪽부터 분만 시작, 분만 중, 분만 끝입니다. 초록 점 4개가 라벨링한 박스의 꼭짓점입니다.*
+![](./guide/stage/farrow_start.png)
+![](./guide/stage/farrowing.png)
+![](./guide/stage/farrow_end.png)
 
 분만 시작과 분만 중은 자궁이 스톨에 완전 폐색되면 자돈이 보여도 라벨링하지 않았습니다. 먼저 분만되어 배회중인 자돈이 스톨에 가려졌다 나타나는 경우에 분만 자돈과 혼동될 우려가 있기 때문입니다.
 
@@ -96,7 +95,6 @@ results:
 해당 질문에 초점을 두고 후처리를 진행했고, 모델의 추론 결과를 정답 라벨인 CSV 와 비교해 카운팅 지표로 추론 정확도를 평가하도록 설계했습니다.
 
 ```diagram
-caption: 모델 평가 알고리즘 시퀀스
 nodeWidth: 168
 nodes:
   - { id: pre, label: "입력 데이터 전처리", col: 0, row: 0 }
@@ -158,8 +156,6 @@ edges:
 
 ```figure
 src: tracking/fig-rules.svg
-alt: 바이너리 3개. 1이 1프레임뿐인 경우는 오탐으로 판정해 분만 0건, 1인 구간 사이의 간격이 2프레임인 경우는 폐색으로 보고 연결해 분만 1건, 간격이 n프레임 이상인 경우는 별개의 분만으로 판정해 분만 2건입니다
-caption: 위는 처리 순서, 아래는 구간 판정 규칙을 적용한 예시 3개입니다.
 ```
 
 ### 3. 파라미터 정의 및 검증
@@ -241,15 +237,13 @@ YOLO11s 의 학습 조건은 입력 크기 640, 배치 크기 32, 20 에폭입�
 **원인**:
 - 찾지 못한 박스를 이미지에 그려서 확인하니, 돼지와 돼지가 맞닿은 경계에 수 px 크기의 박스가 있었습니다.
 
-![돼지 6마리가 있는 test 이미지. 초록 박스 6개가 돼지이고 빨간 원 13개가 수 px 크기의 조각 박스입니다](./tracking/fragments.png)
-*공개 라벨을 test 이미지에 그대로 그린 결과입니다. 초록 박스 6개가 돼지이고, 빨간 원 13개는 넓이 3 ~ 544px² 의 조각 박스입니다. 오른쪽은 조각 박스 3개를 4배로 확대한 이미지입니다.*
+![](./tracking/fragments.png)
 
 - test 라벨 2,644개를 넓이로 나누면 2,500px² 미만이 316개(12.0%)이고, 그중 254개가 100px² 미만입니다. train 은 13.0%, valid 는 12.3% 가 2,500px² 미만입니다.
 
 ```chart
 kind: bars
 title: test 라벨 2,644개의 박스 넓이 분포
-note: 가로 1280px 이미지 기준
 unit: 개
 rows:
   - { label: "100px² 미만", value: 254, emph: true }
@@ -270,7 +264,6 @@ rows:
 ```chart
 kind: line
 title: 라벨 수에 따른 탐지 AP
-note: test 280장. 라벨 10, 20, 50장은 seed 3개의 평균입니다. 가로 점선은 zero-shot 탐지 모델입니다
 x: ["10", "20", "50", "200", "1,000", "3,636"]
 xLabel: YOLO11s 학습에 쓴 라벨 수(장)
 series:
@@ -317,8 +310,7 @@ IoU 기준 0.80 까지는 OWLv2 가 같거나 높고 0.85 부터 낮으므로, O
 
 ### 4. zero-shot 탐지 모델이 잘못 탐지한 장면
 
-![왼쪽은 정답 박스 8개, 오른쪽은 Grounding DINO 가 출력한 박스 5개](./tracking/zs-merge.png)
-*Grounding DINO tiny 의 오탐과 미탐이 가장 많은 test 이미지입니다. 왼쪽 초록 박스가 정답, 오른쪽 파란 박스가 출력이며, 붙어서 누운 돼지 2마리를 박스 1개로 출력했습니다.*
+![](./tracking/zs-merge.png)
 
 test 280장 중 오탐이나 미탐이 1건 이상인 이미지는 Grounding DINO 가 65장, OWLv2 가 29장입니다.
 
@@ -357,7 +349,6 @@ test 280장 중 오탐이나 미탐이 1건 이상인 이미지는 Grounding DIN
 ```chart
 kind: bars
 title: 트래킹 방식별 HOTA
-note: 영상 7개의 정답 박스 44,400개를 합산한 값
 max: 100
 digits: 1
 rows:
@@ -387,7 +378,6 @@ rows:
 ```video
 src: tracking/compare.mp4
 poster: tracking/compare-poster.jpg
-caption: "ByteTrack 의 HOTA 가 가장 낮은 영상에서 ByteTrack 과 BoT-SORT 의 박스 차이가 가장 큰 9.6초 구간입니다. 왼쪽 위가 정답 박스, 오른쪽 위가 YOLO11s + ByteTrack, 왼쪽 아래가 YOLO11s + BoT-SORT, 오른쪽 아래가 SAM 2.1 small 입니다."
 ```
 
 ### 1. 같은 탐지 결과에서 ByteTrack 의 HOTA 가 17.2 포인트 낮음
@@ -396,8 +386,7 @@ caption: "ByteTrack 의 HOTA 가 가장 낮은 영상에서 ByteTrack 과 BoT-SO
 - YOLO11s 가 출력한 같은 박스를 두 트래커에 넣었으나, HOTA 는 BoT-SORT 93.1, ByteTrack 75.9 였습니다.
 - ByteTrack 의 오탐은 2,018개, 미탐은 1,939개로 수가 비슷했습니다. 출력 박스가 정답 박스와 IoU 0.5 이상 겹치지 않으면 오탐 1개와 미탐 1개로 집계되므로, 돼지를 놓친 경우보다 박스 위치가 어긋난 경우로 판단하고 출력 박스를 영상에 그려서 확인했습니다.
 
-![왼쪽은 ByteTrack, 오른쪽은 BoT-SORT 가 같은 프레임에 출력한 박스](./tracking/kf-lag.png)
-*같은 프레임, 같은 탐지 결과에 대해 왼쪽이 ByteTrack, 오른쪽이 BoT-SORT 의 출력입니다. ByteTrack 의 3번, 6번, 7번, 10번 박스는 돼지보다 넓고, 6번 박스 안의 돼지 2마리 중 1마리에는 박스가 없습니다.*
+![](./tracking/kf-lag.png)
 
 **원인**:
 - 두 트래커는 탐지 박스를 그대로 출력하지 않고, Kalman filter 가 직전 상태로 예측한 값과 새로 측정한 값을 가중 평균해 추정한 박스를 출력합니다.
@@ -424,7 +413,6 @@ caption: "ByteTrack 의 HOTA 가 가장 낮은 영상에서 ByteTrack 과 BoT-SO
 ```chart
 kind: line
 title: 영상별 HOTA
-note: 점 1개가 영상 1개입니다. 가로축은 비율이 낮은 순서이고 간격은 비율에 비례하지 않습니다
 x: ["6.5%", "12.5%", "13.7%", "15.6%", "25.3%", "26.6%", "44.6%"]
 xLabel: 1초 동안 가로세로 비가 1.35배 이상 바뀐 정답 박스의 비율
 series:

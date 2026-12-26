@@ -44,12 +44,11 @@ const projects = defineCollection({
           poster: z.string().optional(),
           image: image().optional(),
           figure: z.string().optional(),
-          alt: z.string(),
-          caption: z.string().optional(),
         })
+        .strict()
         .optional(),
       // 메인 페이지의 큰 카드에서 대표 이미지 아래에 놓는 작은 이미지
-      shots: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+      shots: z.array(z.object({ src: image() }).strict()).default([]),
       // 직접 한 일. 메인 페이지의 큰 카드에 표시합니다.
       scope: z.array(z.string()).default([]),
       results: z.array(result).default([]),

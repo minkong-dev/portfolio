@@ -1,0 +1,33 @@
+---
+// 메인 페이지 카드의 이미지 미리보기. 대표 이미지, shots, 문서 본문의 이미지를 전부 넣고 버튼과 점으로 넘깁니다(scripts/home.ts).
+import type { CollectionEntry } from 'astro:content';
+import Media from './Media.astro';
+import { bodyVisuals, uniqueVisuals } from '../md/gallery.mjs';
+
+interface Props { project: CollectionEntry<'projects'>; sizes: string }
+const { project, sizes } = Astro.props;
+const d = project.data;
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/content/projects/**/*.{png,jpg,jpeg,webp}', { eager: true });
+
+const load = (path: string) => {
+  const file = files[`/src/content/projects/${path}`];
+  if (!file) throw new Error(`${project.id}: 본문의 이미지 ${path} 파일이 없습니다`);
+  return file.default;
+};
+type Visual = { video?: string; poster?: string; image?: ImageMetadata; figure?: string };
+const body: Visual[] = bodyVisuals(project.body ?? '').map((v) => (v.image ? { ...v, image: load(v.image) } : v));
+const all: Visual[] = [...(d.hero ? [d.hero] : []), ...d.shots.map((s) => ({ image: s.src })), ...body];
+const visuals: Visual[] = uniqueVisuals(all, (v: Visual) => v.video ?? v.image?.src.split('?')[0] ?? v.figure);
+---
+<div class="slides" data-slides>
+  {visuals.map((v) => <Media hero={v} title={d.title} mode="list" sizes={sizes} />)}
+</div>
+{visuals.length > 1 && (
+  <div class="slide-nav">
+    <button type="button" data-step="-1" aria-label="이전 이미지"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg></button>
+    <div class="dots">
+      {visuals.map((_, i) => <button type="button" data-dot aria-label={`이미지 ${i + 1} / ${visuals.length}`} aria-current={i === 0 ? 'true' : undefined}></button>)}
+    </div>
+    <button type="button" data-step="1" aria-label="다음 이미지"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg></button>
+  </div>
+)}

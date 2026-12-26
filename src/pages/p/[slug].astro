@@ -30,8 +30,7 @@ const toc = headings.filter((h) => h.depth === 2);
     </header>
     {d.hero && (
       <figure class="hero-media">
-        <Media hero={d.hero} mode="detail" sizes="(min-width: 1260px) 1180px, 94vw" eager />
-        {d.hero.caption && <figcaption>{d.hero.caption}</figcaption>}
+        <Media hero={d.hero} title={d.title} mode="detail" sizes="(min-width: 1260px) 1180px, 94vw" eager />
       </figure>
     )}
     <div class:list={['doc', { 'no-toc': toc.length <= 2 }]}>

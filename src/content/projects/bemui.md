@@ -12,10 +12,10 @@ stack:
 links: {}
 order: 3
 featured: true
-hero: { figure: bemui/fig-system.svg, alt: "메인 서버와 보조 서버의 구성. 두 서버가 같은 설치 스크립트와 compose 파일로 만들어지고 생성 기록 DB 는 메인 서버에만 있습니다" }
+hero: { figure: bemui/fig-system.svg }
 shots:
-  - { src: ./bemui/ui-node.png, alt: "NODE STUDIO 모드. 노드 그래프와 에이전트 대화" }
-  - { src: ./bemui/ui-ai.png, alt: "AI STUDIO 모드. 에이전트 대화와 대기열, 결과 패널" }
+  - { src: ./bemui/ui-node.png }
+  - { src: ./bemui/ui-ai.png }
 scope:
   - GPU 서버 공통 OS 설치 및 서버 템플릿 세팅 파일 구성
   - 서버 내 컨테이너 구성 및 Docker 이미지 구성
@@ -64,8 +64,6 @@ results:
 ```figure
 src: bemui/fig-system.svg
 wide: true
-alt: 메인 서버와 보조 서버의 층 구성과 경로별 전달, 두 서버가 함께 쓰는 생성 기록 DB
-caption: 보조 서버의 api 는 내부망을 통해 메인 서버의 db 에 연결합니다.
 ```
 
 ### 3층 구성
@@ -81,8 +79,6 @@ caption: 보조 서버의 api 는 내부망을 통해 메인 서버의 db 에 �
 
 ### 요청 경로
 ```seq
-caption: VS Code, ComfyUI, API 서버로 가는 요청의 순서. 작업 UI 요청은 로그인을 처리하는 studio 가 직접 응답합니다.
-alt: 요청 1건의 전달 순서. caddy 가 studio 에 로그인 쿠키 확인을 요청하고, 확인된 요청만 code, comfyui, api 로 전달합니다
 lanes: [브라우저, caddy, studio, code / comfyui / api]
 laneWidth: 190
 steps:
@@ -213,7 +209,6 @@ ComfyUI 는 노드 번호와 모델 파일 이름으로 구성된 워크플로�
 
 ```figure
 src: bemui/fig-submit.svg
-alt: 생성 요청 1건의 처리 순서. DB 기록이 실패하면 ComfyUI 에 전달하지 않고, 제출이 실패하면 기록을 오류로 수정합니다
 ```
 
 ### 상태 판정과 주기 갱신
@@ -251,8 +246,6 @@ ComfyUI 실행 이력에 적힌 파일 경로는 외부 데이터로 보고, 결
 서버 2대가 같은 DB 를 사용하므로 작업 대기열도 생성 기록 DB 가 보관하도록 변경했습니다(pull 방식). 접수한 작업은 실행할 서버를 정하지 않은 상태(`server` NULL)로 기록하고, 한가한 서버(기록상 미완료 작업이 없고 ComfyUI 대기열도 비어 있는 서버)가 실행할 수 있는 가장 오래된 작업 1개를 가져가 자기 ComfyUI 에 제출합니다.
 
 ```seq
-caption: 접수한 서버가 다른 작업을 실행 중인 경우입니다. 접수한 서버가 한가하면 알림을 기다리지 않고 먼저 가져갑니다.
-alt: 공용 작업 대기열의 처리 순서. 접수한 서버가 DB 에 대기 작업으로 기록하면 한가한 서버가 알림을 받아 가져가고 자기 ComfyUI 에 제출합니다
 wide: true
 lanes: [클라이언트, 접수한 서버 api, db, 한가한 서버 api, 한가한 서버 comfyui]
 laneWidth: 184

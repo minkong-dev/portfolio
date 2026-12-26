@@ -13,14 +13,13 @@ links: { repo: "https://github.com/minkong-dev/Video_Labeling_Tool" }
 order: 5
 results:
   - {"label": "100건당 어노테이션 시간", "before": 30, "beforeText": "30분", "after": 18, "afterText": "18분", "cond": "약 5,200건을 처리하는 동안 오류율 2% 미만", "home": true}
-hero: { image: ./video-label/tool.png, alt: "실행 중인 어노테이션 툴. 왼쪽 조작 창과 오른쪽 영상 창", caption: "왼쪽이 조작 창, 오른쪽이 영상 창입니다. 영상은 공개 라이선스 영상입니다." }
+hero: { image: ./video-label/tool.png }
 ---
 **돼지 분만 영상에서 분만 구간과 상태값을 프레임 단위로 마킹하는 어노테이션 툴**을 개발했습니다.
 
 분만 감지 모델의 탐지 타입(정탐, 오탐, 미탐)별로 분류된 영상을 재생하면서 분만의 시작 프레임과 끝 프레임을 마킹하고, 해당 구간의 상태값을 지정해 농장 + 타입별 CSV 로 저장하는 툴입니다. 불필요한 작업을 제거 및 자동화하여 전체 작업시간을 단축하기 위해 제작했고, 저장한 기록은 분만 감지 모델의 재학습 데이터와 성능 평가에 사용했습니다.
 
-![조작 창](./video-label/panel.png)
-*조작 창. 상태값은 숫자키 1 ~ 7, 시작점과 끝점 마킹은 A 와 S, 영상간 이동은 Z 와 X 로 입력합니다.*
+![](./video-label/panel.png)
 
 ---
 

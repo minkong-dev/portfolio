@@ -9,12 +9,11 @@ stack:
   AI: [YOLO]
 links: { repo: "https://github.com/minkong-dev/Labeling_Guide" }
 order: 6
-hero: { image: ./guide/bar_type/H.png, alt: "바 라벨링 예시" }
+hero: { image: ./guide/bar_type/H.png }
 featured: true
 shots:
-  - { src: ./guide/cover.png, alt: "가이드 예시" }
-  - { src: ./guide/stage/farrowing.png, alt: "Farrowing 예시. 자돈의 머리와 앞다리가 나온 장면" }
-  - { src: ./guide/occ/farrowing_occlusion.png, alt: "Farrowing 의 폐색 예시. 수평바 너머로 자돈이 보이는 장면" }
+  - { src: ./guide/stage/farrowing.png }
+  - { src: ./guide/occ/farrowing_occlusion.png }
 scope:
   - 자돈 분만 상황별 클래스 경계 정의
   - 스톨 폐색 케이스의 라벨링 경계 정의
@@ -75,10 +74,9 @@ scope:
 | Farrowing | 목까지 나온 이후, 다리의 절반(무릎)까지 나올 때까지 | 허벅지까지 나온 이후, 머리의 절반(귀 근처)까지 나올 때까지 |
 | Farrow_end | 다리가 절반(무릎) 이상 나온 경우 | 머리가 절반(귀 근처) 이상 나온 경우 |
 
-![Farrow_start 예시. 자돈의 코가 보이기 시작한 장면](./guide/stage/farrow_start.png)
-![Farrowing 예시. 자돈의 머리와 앞다리가 나온 장면](./guide/stage/farrowing.png)
-![Farrow_end 예시. 자돈의 몸 대부분이 나온 장면](./guide/stage/farrow_end.png)
-*왼쪽부터 Farrow_start, Farrowing, Farrow_end. 초록 점 4개가 Bounding Box 의 꼭짓점이고, 자궁부터 자돈의 나온 부위 끝까지 라벨링합니다.*
+![](./guide/stage/farrow_start.png)
+![](./guide/stage/farrowing.png)
+![](./guide/stage/farrow_end.png)
 
 ---
 
@@ -93,9 +91,8 @@ scope:
 | 부분 폐색 또는 폐색 없음 | 부분 폐색 | 바 너머 또는 사이로 보이면 폐색 영역을 포함해 라벨링 | 같음 |
 | 부분 폐색 또는 폐색 없음 | 폐색 없음 | 자돈부터 자궁까지 라벨링 | 같음 |
 
-![Farrow_start 의 폐색 예시. 수평바 사이로 분만 부위가 보이는 장면](./guide/occ/farrow_start_occlusion.png)
-![Farrowing 의 폐색 예시. 수평바 너머로 자돈이 보이는 장면](./guide/occ/farrowing_occlusion.png)
-*분만 부위가 수평바 사이 또는 너머로 보이는 경우. 수평바에 폐색된 영역까지 포함해 라벨링합니다.*
+![](./guide/occ/farrow_start_occlusion.png)
+![](./guide/occ/farrowing_occlusion.png)
 
 - **자궁 완전 폐색**: Farrowing 에서 자궁이 완전 폐색이면 자돈이 보여도 라벨링하지 않습니다. 먼저 분만되어 배회중인 자돈이 스톨에 가려졌다 나타나는 경우, 분만자돈과 혼동될 우려가 있기 때문입니다.
 - **Womb**: 음부 뿌리부터 3/4 이상 보일 경우에만, 폐색 부위를 제외하고 라벨링합니다.
@@ -120,13 +117,12 @@ scope:
 
 - **HD_bar**: 모돈이 수평바 일부를 가려 기준을 잡지 못하는 경우, 모돈의 해당 부위를 포함해 라벨링합니다. 기준점(왼쪽 기둥, 오른쪽 기둥, 중앙 수평바) 중 2가지 이상 가려지면 라벨링하지 않습니다.
 
-![H_bar 예시](./guide/bar_type/H.png)
-![F_bar 예시](./guide/bar_type/F.png)
-![D_bar 예시](./guide/bar_type/D.png)
-![M_V_bar 예시](./guide/bar_type/MV.png)
-![M_F_bar 예시](./guide/bar_type/MF.png)
-![U_bar 예시](./guide/bar_type/U.png)
-*윗줄 왼쪽부터 H_bar, F_bar, D_bar, 아랫줄 왼쪽부터 M_V_bar, M_F_bar, U_bar. 초록 점은 Bounding Box 의 꼭짓점입니다.*
+![](./guide/bar_type/H.png)
+![](./guide/bar_type/F.png)
+![](./guide/bar_type/D.png)
+![](./guide/bar_type/MV.png)
+![](./guide/bar_type/MF.png)
+![](./guide/bar_type/U.png)
 
 ### 검토 의견
 - 수평바 라벨만으로는 자궁이 폐색된 상태에서 분만되는 자돈을 판단하기 어렵습니다.

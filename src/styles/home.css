@@ -10,7 +10,8 @@
   --on-accent-2: #d4e3f8;
 }
 
-.chapter, .entry, .minis { scroll-margin-top: var(--bar); }
+.home { --w: 1280px; }
+.chapter, .chapter-next, .minis { scroll-margin-top: var(--bar); }
 .home h2 { font-size: clamp(2rem, calc(4.4vw / var(--z)), 3.25rem); line-height: 1.15; font-weight: 700; letter-spacing: -0.03em; }
 .home h3, .home h4 { text-wrap: balance; }
 
@@ -21,7 +22,7 @@
 .hero h1 { font-size: clamp(3.5rem, calc(10vw / var(--z)), 6rem); line-height: 1.04; font-weight: 700; letter-spacing: -0.035em; }
 .hero .intro { white-space: pre-line; margin: clamp(18px, calc(3.4svh / var(--z)), 34px) 0 0; max-width: 27em; font-size: clamp(1.2rem, calc(2vw / var(--z)), 1.6rem); line-height: 1.5; font-weight: 500; letter-spacing: -0.018em; text-wrap: balance; }
 .hero-photo { justify-self: end; width: 100%; max-width: 400px; max-height: calc(72svh / var(--z)); aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: var(--plane); }
-.hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .hero-photo p { height: 100%; margin: 0; padding: 24px; display: grid; place-items: center; text-align: center; border: 1px dashed var(--rule); border-radius: 12px; font-size: 14px; line-height: 1.6; color: var(--ink-3); }
 .down { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 10px 0; font-size: 15px; font-weight: 500; color: var(--ink-2); text-decoration: none; }
 .down:hover { color: var(--ink); }
@@ -36,8 +37,14 @@
 .jobs .when { margin: 0; padding-top: 0.42em; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-2); }
 .jobs h3 { font-size: clamp(1.35rem, calc(2.1vw / var(--z)), 1.75rem); font-weight: 700; letter-spacing: -0.022em; }
 .jobs .who p { margin: 4px 0 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
-/* profile.ts 의 글에 적은 줄바꿈(\n)을 그대로 표시합니다. */
-.jobs .what p { white-space: pre-line; margin: 0; max-width: 34em; padding-top: 0.2em; }
+/* 줄바꿈 규칙: profile.ts 와 문서 frontmatter 에 적은 줄바꿈(\n)에서만 줄을 바꿉니다. 칸이 좁으면 줄을 더 나누지 않고 글자를 줄입니다.
+   칸의 폭을 나누는 값은 가장 긴 줄의 폭(em)에 여유를 더한 값입니다. 더 긴 줄을 적으면 scripts/lines.mjs 가 실패하므로 그때 값을 올립니다.
+   폭 620px 이하에서는 글자가 너무 작아지므로 적은 줄바꿈을 무시하고 칸의 폭에서 줄을 바꿉니다. */
+.jobs > li { container-type: inline-size; }
+.jobs .what p { white-space: pre-line; margin: 0; padding-top: 0.2em; }
+@media (min-width: 981px) {
+  .jobs .what p { font-size: min(17px, calc((51.6cqi - 42px) / 33)); }
+}
 
 /* ---------- 3. 프로젝트 ---------- */
 /* 분야 띠. 프로젝트 구역 안에서 위에 고정되고, 분야마다 진행선이 있습니다. */
@@ -55,11 +62,13 @@
 .fields a[aria-current] + i { scale: 1 1; }
 
 .chapter { padding-top: var(--chapter-top); view-timeline-axis: block; view-timeline-inset: 40% 59%; }
-.chapter-head { min-height: var(--chapter-head); font-size: clamp(1.75rem, calc(3.2vw / var(--z)), 2.5rem); font-weight: 700; letter-spacing: -0.01em; }
+/* 분야의 두 번째 큰 카드부터는 분야 이름을 다시 표시해서 첫 카드와 같은 배치로 놓습니다. */
+.chapter-next { padding-top: var(--chapter-top); }
+.chapter-head { margin: 0; line-height: 1.3; min-height: var(--chapter-head); font-size: clamp(1.75rem, calc(3.2vw / var(--z)), 2.5rem); font-weight: 700; letter-spacing: -0.01em; }
 
 /* 큰 카드. 높이를 viewport 에서 분야 띠를 뺀 만큼으로 맞춥니다. */
-.entry { position: relative; min-height: calc(calc(100svh / var(--z)) - var(--bar)); display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); column-gap: clamp(40px, calc(6vw / var(--z)), 104px); align-items: start; align-content: start; padding-block: var(--card-pad); border-top: 1px solid var(--hair); }
-/* 분야의 첫 카드는 분야 이름과 함께 viewport 1개에 들어가도록 높이를 줄입니다. */
+.entry { position: relative; min-height: calc(calc(100svh / var(--z)) - var(--bar)); display: grid; container-type: inline-size; grid-template-columns: minmax(0, 1fr) max(min(532px, 48%), 36%); column-gap: clamp(32px, calc(4vw / var(--z)), 72px); align-items: start; align-content: start; padding-block: var(--card-pad); border-top: 1px solid var(--hair); }
+/* 큰 카드는 분야 이름과 함께 viewport 1개에 들어가도록 높이를 줄입니다. */
 .chapter-head + .entry { min-height: calc(calc(100svh / var(--z)) - var(--bar) - var(--chapter-top) - var(--chapter-head)); padding-top: calc(var(--card-pad) / 2); border-top: 0; }
 /* sticky 와 스크롤 연동 animation 은 stacking context(겹치는 순서를 계산하는 범위)를 만들어서, 그 안의 영상에 z-index 를 줘도
    카드 전체를 덮는 제목 링크보다 아래에 놓입니다. 칸과 대표 이미지를 링크 위로 올리고 클릭은 통과시켜서, 영상의 조작부만 클릭을 받게 합니다. */
@@ -68,22 +77,25 @@
 .entry-media video { pointer-events: auto; }
 /* 대표 이미지는 viewport 높이의 48% 까지만 커집니다. 틀의 폭을 이미지의 가로세로 비율(--ratio, Media.astro 가 적습니다)로 계산해서,
    이미지를 불러오기 전에도 틀이 제 크기를 차지합니다. */
-.entry-media .frame, .mini .frame { transition: border-color 0.2s; }
-.entry:hover .entry-media > .slides, .mini:hover .frame { border-color: var(--rule); }
-.thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-.thumbs .frame { aspect-ratio: 16 / 9; }
-.mini .frame { aspect-ratio: 16 / 9; }
-.thumbs .frame > img, .mini .frame > img, .mini .frame > video { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.slides { transition: border-color 0.2s; }
+.entry:hover .entry-media > .slides, .mini:hover .slides { border-color: var(--rule); }
 .entry h4 { font-size: clamp(1.6rem, calc(2.6vw / var(--z)), 2.1rem); line-height: 1.2; font-weight: 700; letter-spacing: -0.025em; }
 /* scroll-margin-top: 키보드로 제목 링크에 도착했을 때 분야 띠에 가려지지 않게 합니다. */
 .entry h4 a, .mini h4 a { color: inherit; text-decoration: none; scroll-margin-top: calc(var(--bar) + 16px); -webkit-tap-highlight-color: rgb(20 23 26 / 0.06); }
 /* 카드 전체를 제목 링크로 만듭니다. */
 .entry h4 a::after, .mini h4 a::after { content: ''; position: absolute; inset: 0; }
 .entry:hover h4 a, .mini:hover h4 a { text-decoration: underline; text-decoration-thickness: 2px; }
-/* 작은 카드의 영상은 제목 링크 위에 놓아 조작부가 클릭을 받게 합니다. */
-.mini video { position: relative; z-index: 1; }
+/* 작은 카드의 이미지와 버튼은 제목 링크 위에 놓습니다. 이미지는 클릭을 통과시키고 버튼, 점, 영상만 클릭을 받습니다. */
+.mini-media { display: contents; pointer-events: none; }
+.mini .slides { position: relative; z-index: 1; aspect-ratio: 16 / 9; }
+.mini .slide-nav { position: relative; inset: auto; margin-top: 6px; }
+.mini .slide-nav > button { width: 24px; height: 24px; }
+.mini video { pointer-events: auto; }
 .sum { white-space: pre-line; margin: 10px 0 0; color: var(--ink-2); }
-.scope { list-style: none; margin: 16px 0 0; padding: 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+@media (min-width: 981px) {
+  .entry .sum { font-size: min(17px, calc(48cqi / 31.2)); }
+}
+.scope { list-style: none; margin: 16px 0 0; padding: 0; font-size: min(15px, calc(48cqi / 30.6)); line-height: 1.5; color: var(--ink-2); }
 .scope li { padding: 5px 0; border-top: 1px solid var(--hair); }
 /* 이름 열의 폭을 가장 긴 이름에 맞춰 모든 줄의 값이 같은 위치에서 시작하게 합니다. */
 .meta { margin: 22px 0 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 22px; font-size: 14px; line-height: 1.6; }
@@ -92,11 +104,12 @@
 .meta dd { margin: 0; color: var(--ink-2); }
 
 /* 작은 카드 묶음. 큰 카드처럼 viewport 높이를 채우고, 카드는 가운데에 놓습니다. */
-.minis { --minis-h: calc(calc(100svh / var(--z)) - var(--bar)); min-height: var(--minis-h); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: center; gap: 28px 32px; padding-block: calc(var(--card-pad) / 2) var(--card-pad); border-top: 1px solid var(--hair); }
+/* container-type 은 .mini 가 아니라 여기에 지정합니다. .mini 에 지정하면 아래의 subgrid 가 해제되어 글이 이미지와 겹칩니다. */
+.minis { --cols: 3; --mini-fit: calc((100cqi - (var(--cols) - 1) * 24px) / var(--cols) / 30.3); container-type: inline-size; --minis-h: calc(calc(100svh / var(--z)) - var(--bar)); min-height: var(--minis-h); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: center; gap: 28px 24px; padding-block: calc(var(--card-pad) / 2) var(--card-pad); border-top: 1px solid var(--hair); }
 .chapter-head + .minis { --minis-h: calc(calc(100svh / var(--z)) - var(--bar) - var(--chapter-top) - var(--chapter-head)); border-top: 0; }
 .mini { position: relative; }
-.mini h4 { margin-top: 12px; font-size: 19px; font-weight: 600; }
-.mini .sum { margin-top: 4px; font-size: 15px; line-height: 1.65; }
+.mini h4 { margin-top: 6px; font-size: 19px; font-weight: 600; }
+.mini .sum { margin-top: 4px; font-size: min(15px, var(--mini-fit)); line-height: 1.65; }
 
 /* ---------- 4. 연락처 ---------- */
 .contact { min-height: calc(100svh / var(--z)); display: grid; align-items: center; padding-block: clamp(56px, calc(10svh / var(--z)), 112px); background: var(--accent); color: var(--on-accent); }
@@ -132,26 +145,22 @@
 
 /* 큰 모니터에서는 내용의 폭을 넓힙니다. 폭이 viewport 높이의 135% 를 넘지 않게 해서, 넓어진 이미지와 작은 카드 묶음이 viewport 높이 안에 들어가게 합니다. */
 @media (min-width: 1800px) and (min-height: 1000px) {
-  .home { --w: min(calc(86vw / var(--z)), 1700px, calc(160svh / var(--z))); }
-}
-/* 높이가 낮은 viewport 에서는 보조 이미지를 빼서 카드가 viewport 1개에 들어가게 합니다. */
-@media (min-width: 981px) and (max-height: 860px) {
-  .thumbs { display: none; }
+  .home { --w: max(1280px, min(calc(86vw / var(--z)), 1700px, calc(160svh / var(--z)))); }
 }
 /* 작은 카드가 2줄이면 묶음의 높이를 viewport 에 맞춥니다. 글의 높이는 그대로 두고, 남는 높이를 이미지가 똑같이 나눠 가집니다.
    이미지 행은 16:9 높이까지만 커지고(minmax(0, auto)), 높이가 부족하면 그보다 낮아집니다. 행 번호 6 과 nth-child(n + 4) 는 3열 기준입니다. */
 @supports (grid-template-rows: subgrid) {
-  @media (min-width: 981px) {
+  @media (min-width: 1280px) {
     .minis[data-rows='2'] { height: max(var(--minis-h), 580px); row-gap: 0; grid-template-rows: minmax(0, auto) repeat(3, auto) 28px minmax(0, auto) repeat(3, auto); }
     .minis[data-rows='2'] .mini { display: grid; grid-template-rows: subgrid; grid-row: 1 / span 4; }
     .minis[data-rows='2'] .mini:nth-child(n + 4) { grid-row: 6 / span 4; }
-    .minis[data-rows='2'] .frame { grid-row: 1; min-height: 0; }
-    .minis[data-rows='2'] h4 { grid-row: 2; }
-    .minis[data-rows='2'] .sum { grid-row: 3; }
-    .minis[data-rows='2'] .figures { grid-row: 4; }
+    .minis[data-rows='2'] .slides { grid-row: 1; min-height: 0; width: 100%; max-height: 100%; }
+    .minis[data-rows='2'] .slide-nav { grid-row: 2; }
+    .minis[data-rows='2'] h4 { grid-row: 3; }
+    .minis[data-rows='2'] .sum { grid-row: 4; }
   }
-  @media (min-width: 981px) and (max-height: 780px) {
-    .minis[data-rows='2'] .sum { font-size: 13.5px; line-height: 1.5; }
+  @media (min-width: 1280px) and (max-height: 780px) {
+    .minis[data-rows='2'] .sum { font-size: min(13.5px, var(--mini-fit)); line-height: 1.5; }
   }
 }
 /* 높이가 더 낮으면 여백을 줄이고, 영상의 높이가 viewport 의 46% 를 넘지 않게 폭을 줄입니다. */
@@ -161,6 +170,10 @@
   .scope { margin-top: 10px; }
   .scope li { padding-block: 2px; }
   .meta { margin-top: 10px; }
+}
+/* 3열이면 작은 카드의 글자가 12px 보다 작아지는 폭에서는 2열로 놓습니다. */
+@media (max-width: 1279px) {
+  .minis { --cols: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 980px) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; row-gap: clamp(24px, calc(4svh / var(--z)), 40px); align-items: start; }
@@ -176,10 +189,15 @@
   .entry .scope { order: 3; }
   .entry .figures { order: 4; }
   .entry .meta { order: 5; }
-  .minis { min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
+  .minis { min-height: 0; gap: 36px 24px; }
+  .scope { font-size: 15px; }
+}
+@media (max-width: 860px) {
+  .minis { --cols: 1; grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
-  .minis { grid-template-columns: minmax(0, 1fr); }
+  .jobs .what p, .sum { white-space: normal; }
+  .mini .sum { font-size: 15px; }
   .fields .wrap { gap: 20px; }
   .fields nav { overflow-x: auto; }
   .fields ul { gap: 18px; }
@@ -216,11 +234,11 @@
 @media (min-width: 3840px) { html:has(.home) { zoom: 2; --z: 2; } }
 /* 높이가 낮은 viewport 에서는 대표 이미지와 영상의 높이를 줄여서 스택까지 viewport 1개에 들어가게 합니다. */
 @media (min-width: 981px) and (max-height: 860px) {
-  .slides { aspect-ratio: 16 / 8; }
+  .entry .slides { aspect-ratio: 16 / 8; }
   .entry-text > .stack { padding-top: 12px; gap: 8px 26px; font-size: 13px; }
   .entry .status { margin-bottom: 2px; }
   .entry .sum { margin-top: 4px; }
-  .scope { margin-top: 8px; font-size: 14px; }
+  .scope { margin-top: 8px; font-size: min(14px, calc(48cqi / 30.6)); }
   .scope li { padding-block: 1px; }
   .meta.stack dt { margin-bottom: 4px; }
   .meta.stack dd { gap: 2px; }
@@ -235,16 +253,16 @@
 .slides > .frame.pad { background: var(--surface); }
 .slides > .frame.pad > figure { position: absolute; inset: 18px; margin: 0; display: grid; }
 .slides > .frame.pad svg { width: 100%; height: 100%; }
-.slides > .frame.pad figcaption { display: none; }
 /* 손가락으로 넘길 수 있게 터치 입력에서만 이미지가 입력을 받습니다. 마우스에서는 버튼과 점으로 넘기고, 이미지를 누르면 상세 페이지로 갑니다. */
 @media (pointer: coarse) { .slides { pointer-events: auto; } }
 .slide-nav { position: absolute; inset: 100% 0 auto 0; z-index: 1; display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 12px; pointer-events: auto; }
 .slide-nav button { border: 0; background: none; padding: 0; cursor: pointer; color: var(--ink-3); }
-.slide-nav > button { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; }
+.slide-nav > button { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; }
 .slide-nav > button:hover { color: var(--ink); background: var(--plane); }
 .slide-nav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.dots { display: flex; gap: 2px; }
-.dots button { width: 20px; height: 20px; display: grid; place-items: center; }
+/* 이미지가 많으면 점 사이의 간격을 줄여 한 줄에 넣습니다. */
+.dots { display: flex; gap: 2px; min-width: 0; }
+.dots button { flex: 0 1 20px; min-width: 0; width: 20px; height: 20px; display: grid; place-items: center; }
 .dots button::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--rule); transition: background-color 0.2s, scale 0.2s; }
 .dots button[aria-current]::before { background: var(--ink); scale: 1.25; }
 /* 상태는 프로젝트 이름 위에, 스택은 설명 칸의 아래 끝에 놓습니다. */
@@ -258,9 +276,8 @@
 @media (max-width: 980px) {
   .slide-nav { position: relative; inset: auto; }
 }
-/* 높이 700px 이하에서는 설명을 2줄까지만 표시하고 스택 위의 간격을 줄입니다. */
+/* 높이 700px 이하에서는 스택 위의 간격을 줄입니다. */
 @media (min-width: 981px) and (max-height: 700px) {
-  .entry .sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
   .entry-text > .stack { padding-top: 6px; }
   .meta.stack dt { margin-bottom: 2px; }
 }
@@ -270,8 +287,7 @@
   .scope li { padding-block: 3px; }
   .entry-text > .stack { padding-top: 14px; }
 }
-/* 높이 701 ~ 860px 에서는 설명을 3줄까지만 표시합니다. */
+/* 높이 701 ~ 860px 에서는 스택 위의 간격을 줄입니다. */
 @media (min-width: 981px) and (min-height: 701px) and (max-height: 860px) {
-  .entry .sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
   .entry-text > .stack { padding-top: 8px; }
 }

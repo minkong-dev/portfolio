@@ -105,9 +105,9 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   });
 }
 
-// ---------- 큰 카드의 이미지 넘기기 ----------
+// ---------- 카드의 이미지 넘기기 ----------
 // 이전, 다음 버튼과 점을 누르면 그 이미지로 이동하고, 손가락으로 넘기면 점이 따라 바뀝니다.
-for (const media of document.querySelectorAll<HTMLElement>('.entry-media')) {
+for (const media of document.querySelectorAll<HTMLElement>('[data-media]')) {
   const slides = media.querySelector<HTMLElement>('[data-slides]');
   const dots = [...media.querySelectorAll<HTMLElement>('[data-dot]')];
   if (!slides || dots.length < 2) continue;

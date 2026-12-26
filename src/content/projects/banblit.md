@@ -13,10 +13,10 @@ stack:
 links: { repo: "https://github.com/minkong-dev/Banblit", live: "https://in-six-strings.banblit.com" }
 order: 1
 featured: true
-hero: { image: ./banblit/assign-calendar.png, alt: "현재 배정안 달력. 집중 합주기간 5일 중 4일에 팀 5개의 합주 시간이 배정되어 있습니다", caption: "집중 합주기간 5일(전체 합주일 1일 제외), 합주실 1개, 팀 5개의 배정 결과입니다. 인물과 일정은 시험용 데이터입니다." }
+hero: { image: ./banblit/assign-calendar.png }
 shots:
-  - { src: ./banblit/assign-result.png, alt: "배정안 요약. 팀별 배정 시간과 불참자를 표시합니다" }
-  - { src: ./banblit/book-calendar.png, alt: "예약 달력. 날짜마다 예약할 수 있는 시간이 표시됩니다" }
+  - { src: ./banblit/assign-result.png }
+  - { src: ./banblit/book-calendar.png }
 scope:
   - 서비스 기획 및 기능 설계
   - CP-SAT 배정 계산 모델링 (변수, 조건, 목적식, 특수환경 주입)
@@ -69,16 +69,14 @@ results:
 - **등록**: 타임라인 드래그 또는 날짜와 시작, 종료 시간 직접 입력
 - **반복**: 매주 반복되는 일정 등록. 계산에는 기간과 겹치는 구간만 전개해 전달
 
-![불가능 일정 등록 UI](./banblit/unavailable-dialog.png)
-*왼쪽부터 타임라인 드래그, 직접 입력, 등록된 불가능 일정 목록입니다.*
+![](./banblit/unavailable-dialog.png)
 
 ### 집중 합주기간 및 팀
 - **집중 합주기간**: 스케줄링 시각(하루 2회), 마감 일시, 팀당 목표 시간, 불참 허용 인원, 하루 최대 배정시간, 최대 연속 배정시간 지정
 - **전체 합주**: 전체 합주로 지정한 날짜는 팀별 배정에서 제외
 - **팀**: 포지션별 인원 지정. 다른 팀이 사용 중인 팀 색은 선택 불가
 
-![집중 합주기간 설정 UI](./banblit/period-form.png) ![팀 설정 UI](./banblit/team-form.png)
-*왼쪽은 집중 합주기간 설정, 오른쪽은 팀 설정입니다. 기간에 지정한 값이 배정 계산의 조건이 됩니다.*
+![](./banblit/period-form.png) ![](./banblit/team-form.png)
 
 ### 자동 배정
 - **실행**: 기간마다 지정한 시각에 하루 2회 자동 실행, 권한자가 직접 실행 가능
@@ -87,18 +85,15 @@ results:
 - **적용 및 확정**: 권한자가 기록을 적용하거나, 마감 일시가 지나 1회 계산 후 자동 확정되면 현재 배정안으로 변경. 확정은 사유와 함께 해제
 - **경고**: 적용 후 불가능 일정이 변동되어 현재 배정안이 불참 허용 인원을 초과하면 경고 표시
 
-![현재 배정안 달력](./banblit/assign-calendar.png)
-*현재 배정안 (시험용 데이터). 26일은 전체 합주일이어서 팀별 배정에서 제외됐고, 25일의 굵은 이름은 해당 합주의 불참자입니다.*
+![](./banblit/assign-calendar.png)
 
-![배정안 요약](./banblit/assign-result.png)
-*배정안 요약. 붉은 안내는 적용 후 불가능 일정이 변동되어 현재 배정안이 불참 허용 인원을 초과했다는 경고입니다.*
+![](./banblit/assign-result.png)
 
 ### 상시 예약 및 캘린더
 - **상시 예약**: 집중 합주기간이 아닌 날은 선착순으로 예약, 취소, 변경
 - **캘린더**: 월 보기 3가지 모드(내 일정, 예약, 전체 일정)와 주 보기
 
-![예약 달력](./banblit/book-calendar.png) ![주간 일정](./banblit/week-calendar.png)
-*왼쪽은 예약 달력으로, 집중 합주기간의 날짜는 자동 배정으로 표시됩니다. 오른쪽은 내 일정의 주 보기로, 팀 합주, 전체 합주, 불가능 일정이 함께 표시됩니다.*
+![](./banblit/book-calendar.png) ![](./banblit/week-calendar.png)
 
 ### 계정 및 권한
 - **권한 세트**: 권한 항목 23개를 활성화, 비활성화한 권한 세트를 멤버에게 부여
@@ -112,8 +107,6 @@ results:
 
 ```figure
 src: banblit/fig-system.svg
-alt: 멤버 브라우저, caddy, api, auto-assign, PostgreSQL, backup 의 연결
-caption: 권한자가 UI 에서 실행하는 배정은 api 의 job 으로, 기간마다 지정한 시각의 자동 배정은 auto-assign 에서 계산합니다.
 ```
 
 | 컨테이너 | 역할 | healthcheck |

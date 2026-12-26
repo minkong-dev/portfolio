@@ -10,7 +10,7 @@ stack:
   UI: [PyQt5]
 links: { repo: "https://github.com/minkong-dev/SAM2_Masking_Tool" }
 order: 4
-hero: { image: ./sam2/tool-stall.png, alt: "라벨링 툴 UI. 왼쪽 사이드바에 모델, 폴더, 라벨링 설정, 진행 상황, 현재 상태가 있고, 오른쪽 라벨링 영역에 스톨의 바가 초록색 마스크로 표시됩니다", caption: "스톨의 바를 3번 클릭해 생성한 마스크입니다. 초록 점이 클릭 위치이고, 사진은 공개 저작물(public domain)입니다." }
+hero: { image: ./sam2/tool-stall.png }
 results:
   - {"label": "100건당 라벨링 시간", "before": 102, "beforeText": "102분", "after": 37, "afterText": "37분", "home": true}
   - {"label": "동작 중 VRAM, RAM, CPU 사용량", "afterText": "복합 22.8% 감소", "cond": "UI 패키지를 OpenCV + PyQt5 에서 PyQt5 단일로 통합한 뒤"}
@@ -97,8 +97,6 @@ results:
 
 ```figure
 src: sam2/fig-holes.svg
-alt: 홀 채우기 전후 비교. 넓이 1,000px 미만인 홀은 채우고 바 사이의 빈 공간은 유지합니다
-caption: 흰 점 3곳은 넓이 1,000px 미만의 홀이어서 채워지고, 바 사이의 빈 공간은 1,000px 이상이어서 유지됩니다.
 ```
 
 - 기준 넓이는 `-`, `+` 키로 조절하고 (100 ~ 10,000픽셀), 격자 부분이 채워지면 `F` 키로 홀 채우기를 OFF 합니다.
@@ -165,8 +163,7 @@ def _fill_holes(self, mask, max_hole_size=1000):
 
 - 폴리곤 포맷(YOLO Segmentation, JSON)은 외부 윤곽만 저장하고, SegMAN 마스크는 내부 홀이 포함된 최종 마스크를 그대로 저장합니다.
 
-![저장된 YOLO Segmentation 라벨을 원본 사진 위에 다시 그린 이미지](./sam2/label-check-stall.png)
-*저장된 YOLO Segmentation 라벨을 원본 이미지 위에 다시 그린 결과입니다. 스톨이 폴리곤 2개(113점, 157점)로 저장됐습니다.*
+![](./sam2/label-check-stall.png)
 
 ---
 
@@ -178,7 +175,6 @@ UI 를 PyQt5 단일 책임으로 통합하기 위해 라벨링 영역을 PyQt5 �
 
 ```figure
 src: sam2/fig-ui.svg
-alt: UI 구조 변경 전후. 변경 전에는 PyQt5 설정 창이 OpenCV 라벨링 창을 별도 프로세스로 실행했고, 변경 후에는 PyQt5 창 1개가 UI 를 담당하고 OpenCV 는 연산만 합니다
 ```
 
 통합하면서 OpenCV 창이 처리하던 이미지 표시, 마우스 좌표, 키 입력을 PyQt5 에서 직접 구현해야 했습니다.
@@ -196,8 +192,6 @@ alt: UI 구조 변경 전후. 변경 전에는 PyQt5 설정 창이 OpenCV 라벨
 
 ```figure
 src: sam2/fig-letterbox.svg
-alt: 라벨링 영역의 마우스 좌표에서 여백을 빼고 표시 배율로 나눠 원본 이미지의 마스크 좌표로 변환하는 그림
-caption: 가로 방향의 좌표 변환입니다. 세로 방향도 같은 방법으로 계산합니다.
 ```
 
 ### 2. 브러시 커서와 그려지는 궤도 불일치

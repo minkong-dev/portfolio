@@ -60,6 +60,6 @@
 | [RADIO LABELING TOOL](src/content/projects/radio.md) | 2026.10 | Asterix 학습데이터셋 구축을 목적으로 고용한 외부 라벨링 인력을 위해, 교신 음성 데이터를 라벨링하는 Tool을 구현하였습니다. 미리 가이드 및 모델 추론을 통한 STT 초안을 제공하고, ATC 어법에 익숙하지 않은 작업자를 고려해 용어사전을 Built-in 하였습니다. |
 | [DSPCollector](src/content/projects/collector.md) | 5~7일 | 파편화 데이터를 WebSocket을 통해 수집하여 중앙 DB를 구축하였습니다. 구축한 중앙 DB를 통해 통계 및 작업자 실적 분석을 진행하였습니다. |
 | [MADES](src/content/projects/mades.md) | 2026 | 기존 DSPCollector의 단점인 CLI 방식은 개발자가 아닌 작업자가 사용하기에 어렵다는 것이었습니다. 기능추가 및 개선을 거쳐 GUI Tool로 통합하였습니다. |
-| [Asquisition Tool](src/content/projects/acq.md) | 5~7일 | 기존 사용 중이던 데이터 취득 툴은 오입력 라벨을 수정할 수 없었고, 한 번에 하나의 영상만 취득할 수 있었기 때문에 구조 변경을 통한 라벨 재지정과 폴더 단위 작업을 추가하여 개선을 진행하였습니다. |
+| [Acquisition Tool](src/content/projects/acq.md) | 5~7일 | 기존 사용 중이던 데이터 취득 툴은 오입력 라벨을 수정할 수 없었고, 한 번에 하나의 영상만 취득할 수 있었기 때문에 구조 변경을 통한 라벨 재지정과 폴더 단위 작업을 추가하여 개선을 진행하였습니다. |
 | [SAM2 Masking Tool](src/content/projects/sam2.md) | 5~7일 | BBox는 형태 특성상 곡면 객체를 담을 경우 영역 손실이 발생합니다. 따라서 스톨 영역만을 마스킹한 Segment 학습을 진행하기 위해, SAM2 를 이식한 Segmentation Tool을 구현했습니다. |
 | [Video Labeling Tool](src/content/projects/video-label.md) | 5~7일 | 자돈 분만 구간을 슬라이싱하여 데이터셋 품질을 높이기 위해, 분만 발생 구간 및 분만 상태를 기록하는 단계의 필요성을 느끼고 분만 상태 어노테이션 툴을 구현하였습니다. |

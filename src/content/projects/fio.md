@@ -11,7 +11,7 @@ stack:
 links: {}
 order: 2
 featured: true
-hero: { figure: fio/fig-links.svg, alt: "FIO 저장소가 원본이고 ~/.claude 와 프로젝트 저장소는 링크로 연결됩니다", caption: "원본은 FIO 저장소 1곳이고 나머지에는 링크만 둡니다." }
+hero: { figure: fio/fig-links.svg }
 scope:
   - 하네스 설계 및 구성과 컨텍스트 비용 측정
   - OS 별 링크 방식의 차이를 고려한 설치 스크립트 구성
@@ -78,7 +78,6 @@ Banblit 작업 중 Claude Code 사용 기록을 집계하니 요청 1,113번에 
 ```chart
 kind: bars
 title: 요청마다 추가되는 스킬, 에이전트 설명 토큰
-note: 2026-09-07 Banblit 에서 측정
 unit: 토큰
 rows:
   - { label: 플러그인 전체, value: 40637 }
@@ -116,8 +115,6 @@ rows:
 
 ```figure
 src: fio/fig-links.svg
-alt: FIO 저장소의 global 과 project 폴더를 ~/.claude 와 프로젝트 저장소가 링크로 연결하는 구조
-caption: 파란 점선은 링크가 가리키는 방향입니다.
 ```
 
 ```

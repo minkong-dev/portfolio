@@ -1,7 +1,7 @@
 ---
 // 메인 페이지의 작은 프로젝트 카드.
 import type { CollectionEntry } from 'astro:content';
-import Media from './Media.astro';
+import Slides from './Slides.astro';
 import { url } from '../lib.ts';
 
 interface Props { project: CollectionEntry<'projects'> }
@@ -9,7 +9,7 @@ const { project } = Astro.props;
 const d = project.data;
 ---
 <article class="mini">
-  {d.hero && <Media hero={d.hero} mode="list" sizes="(min-width: 1260px) 380px, (min-width: 620px) 46vw, 94vw" />}
+  <div class="mini-media" data-media><Slides project={project} sizes="(min-width: 1280px) 420px, (min-width: 861px) 46vw, 94vw" /></div>
   <h4><a href={url(`p/${project.id}/`)}>{d.title}</a></h4>
   <p class="sum">{d.summary}</p>
 </article>

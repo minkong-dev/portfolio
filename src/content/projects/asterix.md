@@ -16,13 +16,13 @@ stack:
 links: {}
 order: 1
 featured: true
-hero: { video: asterix/console.mp4, poster: asterix/console-poster.png, alt: "관제사 대시보드 녹화. 착륙 허가로 점유된 활주로에 이륙 허가가 나가자 허가 충돌 경보가 표시됩니다", caption: "가상 공항의 교신 문장을 넣고 실제 판정 코드와 대시보드 앱을 실행한 녹화입니다." }
+hero: { video: asterix/console.mp4, poster: asterix/console-poster.png }
 shots:
-  - { src: ./asterix/alerts.png, alt: "경보 이력 UI" }
-  - { src: ./asterix/flight-log.png, alt: "이착륙 기록 UI" }
-  - { src: ./asterix/ask.png, alt: "AI 질의 UI" }
-  - { src: ./asterix/modules.png, alt: "관리 UI 의 모듈 목록" }
-  - { src: ./asterix/settings.png, alt: "설정 UI 의 조정 수치" }
+  - { src: ./asterix/alerts.png }
+  - { src: ./asterix/flight-log.png }
+  - { src: ./asterix/ask.png }
+  - { src: ./asterix/modules.png }
+  - { src: ./asterix/settings.png }
 scope:
   - 서비스 아키텍처 설계 및 소프트웨어 구현
   - 서버 OS 세팅 및 설치-유지보수 단순화
@@ -49,7 +49,6 @@ results:
 
 ```figure
 src: asterix/fig-signal-path.svg
-alt: 무전장비와 LTE 회선의 음성이 트랜스박스와 오디오 인터페이스를 거치고, 관제사의 PTT 신호가 포토커플러와 RPI 를 거쳐 서버 PC 의 STT 모델, ATC 어법 교정, State machine, UI 로 전달되는 경로
 wide: true
 ```
 
@@ -89,7 +88,6 @@ SLA를 정의하고, 처리해야하는 문제의 성격에 따라 아키텍처 
 ```chart
 kind: grid
 title: Speech To Text 모델별 비교
-note: Base 모델 및 외국 대형 ATC 모델 추론 결과
 cols:
   - { label: 영어 WER, unit: "%", digits: 1 }
   - { label: 콜사인 오류율, unit: "%", digits: 1 }
@@ -101,22 +99,11 @@ rows:
   - { label: Base 모델, sub: whisper-large-v3, values: [56.1, 93.6, 44] }
 ```
 
-| 항목 | 값 | 조건 |
-|---|---|---|
-| 관제 허가 인식 | 14/35 에서 35/35 | 평가용 112개 중 관제 허가, 허가 종류, 콜사인, 활주로 모두 일치 |
-| WER, 콜사인 오류율 | 공개 관제 모델 55.8%, 97.5% 에서 출하 모델 15.9%, 24.3% | 학습에서 제외한 107개, 수정한 채점기, 콜사인은 교정 사전 적용 후 |
-| WER | 14.2% 에서 4.6% | 평가용 112개, 모델 변경 없이 디코딩 옵션 삭제 |
-| WER | 19.9% 에서 13.4% | 학습에 한 번도 쓰지 않은 57개 |
-| 콜사인 오류율 | 90.7% 에서 15.7% | 가장 또렷하게 적힌 20개, 학습 전 모델 대비 |
-| 무음 오인식 | 40/50 에서 3/50 | 무음 50구간 |
-| 경고, 위험 경보 | 95건에서 47건 | 정답 전사 1,396개, 판정 오류 2개 수정. 새로 생긴 경보 0건. 이후 이착륙 허가 문구 인식을 추가해 54건 |
-| AI 질의와 동시 처리 시 지연 | 평균 9.3초에서 1.14초 | 개발 PC, 8채널 시차 |
-| 번역 지연 | 912ms 에서 196ms | prefix caching |
-| AI 질의 응답 | 22 ~ 30초에서 2 ~ 3초 | 검색으로 조문 조회 |
-| 발화 종료부터 대시보드 표시까지 p95 | 969ms (목표 2,000ms) | 2026-10-27 개발 PC, 출하 전 기준선 |
-| 발화 종료부터 번역 도착까지 | 평균 954ms, 최대 1,360ms | 서버, 오디오 인터페이스 입력으로 교신 음원 20개 재생, 26건 |
-| 12시간 연속 실행 | 발화 16,960건, 실패 0건 | 개발 PC, 음성만 입력 |
-| PTT 실험실 시험 | 누른 구간 4/4, 놓은 구간 11/11 | 실제 무전기 아님 |
+- **응답 속도**: SLA 2,000ms 기준 p95 969ms 달성 (발화 종료부터 대시보드 표시까지, 개발 PC)
+- **AI 질의 동시 처리**: SLA 2,000ms 기준 p95 18,100ms 에서 1,900ms 로 단축 (8채널 시차 입력, 개발 PC)
+- **관제 허가 인식**: 평가용 35건 기준 정확도 40% 에서 100% 달성
+- **안정성**: 12시간 연속 실행 기준 발화 16,960건 처리, 실패 0건 달성
+- **현장 설치**: 일정 지연 없이 설치 완료, 시범 운영 중
 
 ---
 
@@ -126,8 +113,6 @@ rows:
 
 ```figure
 src: asterix/fig-system.svg
-alt: 입력 하드웨어 2종, 서버 PC 안의 서비스 9개와 NATS, Triton, PostgreSQL, 관제사 대시보드의 연결
-caption: 대시보드는 gateway 에만 연결하고, 조회와 질문 요청은 gateway 가 HTTP 로 전달합니다.
 wide: true
 ```
 
@@ -215,14 +200,11 @@ wide: true
 
 설치 후에는 원격으로 접속할 수 없으므로, 모듈 상태 확인과 재시작, 로그 조회, 백업, 접속 기록 조회, 조정 수치 변경을 대시보드의 관리 메뉴에서 하도록 했습니다. 서버에서는 운영 CLI(`asterix`)로 상태 점검, 진단, 백업을 실행합니다.
 
-![관리 UI 의 모듈 목록](./asterix/modules.png) ![관리 UI 의 로그 조회](./asterix/log.png)
-*왼쪽은 모듈 목록, 오른쪽은 로그 조회입니다. PTT 장치(RP2040 보드)를 연결하지 않은 상태여서 연결 끊김으로 표시되고, 로그는 stt 가 기동하면서 Triton 의 모델 로딩을 3초 간격으로 다시 확인한 기록입니다.*
+![](./asterix/modules.png) ![](./asterix/log.png)
 
-![관리 UI 의 백업 목록](./asterix/backup.png) ![관리 UI 의 감사 기록](./asterix/audit.png)
-*왼쪽은 DB 백업 목록, 오른쪽은 로그인 감사 기록입니다. 접속 주소는 가렸습니다.*
+![](./asterix/backup.png) ![](./asterix/audit.png)
 
-![설정 UI 의 조정 수치](./asterix/settings.png)
-*조정 수치 UI. 값마다 허용 범위와 설명을 표시하고, 변경한 값은 재설치 후에도 유지됩니다.*
+![](./asterix/settings.png)
 
 ### 트러블슈팅
 
@@ -234,7 +216,6 @@ wide: true
 - nats-py 는 `max_reconnect_attempts > 0` 일 때만 재시도 상한을 검사하므로, 0 은 상한 검사를 건너뛰는 값이 되어 무한히 재시도했습니다. 프로세스가 살아 있으므로 Docker 재시작 정책도 동작하지 않았습니다.
 
 ```seq
-caption: 수정 전. NATS 가 종료된 상태에서는 연결 함수가 반환되지 않고 컨테이너는 Up 으로 남습니다.
 lanes: [translation, nats-py, NATS, Docker]
 laneWidth: 200
 steps:
@@ -265,7 +246,6 @@ return await nats.connect(
 ```
 
 ```seq
-caption: 수정 후. 연결에 실패하거나 연결이 끊기면 프로세스가 종료되고 Docker 가 다시 실행합니다.
 lanes: [translation, nats-py, NATS, Docker]
 laneWidth: 200
 steps:
@@ -344,8 +324,6 @@ steps:
 
 ```figure
 src: asterix/fig-runway-states.svg
-alt: 물리 활주로 1본의 점유 상태 3개와 발화가 일으키는 전이
-caption: 물리 활주로 1본의 점유 상태. 점유자를 콜사인 단위로 기록하고, 전이마다 정해진 경보를 출력합니다.
 wide: true
 ```
 
@@ -382,11 +360,9 @@ def handle(state: State, msg: TranscriptCompletedPayload, now: float
 
 조건부 진입 지시(앞 항공기가 지나간 뒤에 진입하라는 지시)는 관제사 발화 시점에 점유로 등록하면 앞 항공기와 허가 충돌로 판정되므로, 항공기가 진입을 보고하는 시점에 등록합니다.
 
-![경보 이력 UI](./asterix/alerts.png)
-*경보 이력 UI. 발화마다 판정한 점유, 허가 충돌, 해제가 시간순으로 남습니다. 활주로 번호는 가렸습니다.*
+![](./asterix/alerts.png)
 
-![이착륙 기록 UI](./asterix/flight-log.png)
-*이착륙 기록 UI. 허가와 비움 보고에서 이륙과 착륙을 기록합니다. 콜사인과 활주로는 가렸습니다.*
+![](./asterix/flight-log.png)
 
 #### 화자 판별
 
@@ -441,8 +417,7 @@ def clean(text: str) -> str:
 | AI 질의 답변 12개에 한자와 가나 27글자 혼입. 프롬프트에 "한국어로만 답한다"를 넣어도 발생 | 생성 허용 토큰 목록(`allowed_token_ids`)에서 한자와 가나 토큰 59,228개 제외 | 27글자에서 0글자, 응답 시간 변화 없음 |
 | 등록한 STT 모델 12개가 전부 HTTP 400 | Triton 모델 설정의 `max_batch_size` 가 1 이어서 길이 16,000 인 음성 배열을 16,000건을 묶은 요청으로 해석. 0 으로 변경 | 12개 모두 동작 |
 
-![AI 질의 UI](./asterix/ask.png)
-*AI 질의 UI. 관제 절차와 어법을 질문하면 지침서에서 찾은 근거 조문과 함께 답합니다.*
+![](./asterix/ask.png)
 
 ### 트러블슈팅
 
@@ -502,8 +477,6 @@ parts:
 
 ```figure
 src: asterix/fig-gpu-yield.svg
-alt: AI 질의가 답 전체를 한 번에 생성하던 방식과, STT 와 번역이 쉴 때만 64 토큰 조각을 요청하는 방식의 비교
-caption: GPU 사용 순서를 바꾼 방식. 가로는 시간이고 길이는 실제 비율이 아닙니다.
 wide: true
 ```
 
@@ -517,7 +490,6 @@ async def _wait_idle() -> None:
 ```chart
 kind: bars
 title: 발화 종료부터 번역 도착까지 걸린 시간
-note: 개발 PC, RTX 5090. 막대는 평균
 unit: 초
 ordered: true
 legend: [변경 전, 변경 후]
@@ -541,7 +513,6 @@ rows:
 ```chart
 kind: bars
 title: 받은 녹음에서 라벨까지
-note: 파일 수
 unit: 개
 ordinal: true
 rows:
@@ -585,7 +556,6 @@ parts:
 ```chart
 kind: grid
 title: 학습 조건별 오류율
-note: 시험용 107개, 조건마다 가장 좋은 에폭. 낮을수록 좋음. 막대 길이는 열 안에서만 비교
 unit: "%"
 cols:
   - { label: 영어 WER, digits: 1 }
@@ -609,7 +579,6 @@ rows:
 ```chart
 kind: line
 title: 에폭별 영어 WER
-note: 시험용 107개. 에폭 0 은 학습 전
 unit: "%"
 digits: 1
 x: [0, 1, 2, 3, 4, 5, 6]
@@ -665,7 +634,6 @@ RTX 5090 에서는 역전파 중 cuDNN 이 `GET was unable to find an engine` �
 ```chart
 kind: bars
 title: 채점기 수정 전후의 WER
-note: 가장 또렷하게 적힌 교신 20개. 전사 결과는 같고 채점만 다시 함
 unit: "%"
 digits: 1
 ordered: true
@@ -705,8 +673,6 @@ rows:
 
 ```figure
 src: asterix/fig-repeat-block.svg
-alt: 관제사 문장에 나온 토큰 4개 묶음이 조종사 복창에서 다시 나오려는 순간 옵션이 마지막 토큰을 막는 과정
-caption: no_repeat_ngram_size=4 가 복창 문장의 right 를 막는 과정. 토큰을 단어 단위로 단순화했고 콜사인과 활주로 번호는 예시입니다.
 wide: true
 ```
 
@@ -841,8 +807,6 @@ def step(self, raw, now_ms):
 
 ```figure
 src: asterix/fig-ptt-circuit.svg
-alt: 현장에 가져간 PTT 검출 회로와 재설계안의 비교
-caption: 왼쪽은 현장에 가져간 회로, 오른쪽은 귀환 후 재설계안입니다. 재설계안은 실제 무전기로 시험하지 않았습니다.
 wide: true
 ```
 

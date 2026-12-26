@@ -1,35 +1,18 @@
 ---
 // 메인 페이지의 큰 프로젝트 카드. 왼쪽에 좌우로 넘겨 보는 이미지, 오른쪽에 설명과 스택을 둡니다.
-import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import Media from './Media.astro';
+import Slides from './Slides.astro';
 import { url } from '../lib.ts';
 import { logoGroups } from '../logos.ts';
 
-// stop: 스크롤이 이 카드의 시작 위치에 맞춰 멈춥니다. 분야의 첫 카드는 분야 이름과 같은 구간에 놓이므로 false 입니다.
-interface Props { project: CollectionEntry<'projects'>; stop: boolean }
-const { project, stop } = Astro.props;
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
 const d = project.data;
 const SIZES = '(min-width: 1260px) 760px, (min-width: 980px) 58vw, 94vw';
-const count = (d.hero ? 1 : 0) + d.shots.length;
 ---
-<article class="entry" data-stop={stop ? '' : undefined}>
-  <div class="entry-media">
-    <div class="slides" data-slides>
-      {d.hero && <Media hero={d.hero} mode="list" sizes={SIZES} />}
-      {d.shots.map((s) => (
-        <div class="frame"><Image src={s.src} alt={s.alt} widths={[640, 960, 1280, 1920]} sizes={SIZES} /></div>
-      ))}
-    </div>
-    {count > 1 && (
-      <div class="slide-nav">
-        <button type="button" data-step="-1" aria-label="이전 이미지"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg></button>
-        <div class="dots">
-          {Array.from({ length: count }, (_, i) => <button type="button" data-dot aria-label={`이미지 ${i + 1} / ${count}`} aria-current={i === 0 ? 'true' : undefined}></button>)}
-        </div>
-        <button type="button" data-step="1" aria-label="다음 이미지"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg></button>
-      </div>
-    )}
+<article class="entry">
+  <div class="entry-media" data-media>
+    <Slides project={project} sizes={SIZES} />
   </div>
   <div class="entry-text">
     {d.status && <p class="status">{d.status}</p>}

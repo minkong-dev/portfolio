@@ -11,7 +11,7 @@ stack:
 links: {}
 order: 4
 featured: true
-hero: { image: ./radio/corrected_done.png, alt: "라벨링 UI. 파형 위에 청취불가 구간이 노란색으로 표시되고 아래에 화자와 전사가 있습니다", caption: "노란 구간이 청취불가로 표시한 구간입니다. 음성과 문장은 시험용 가상 교신입니다." }
+hero: { image: ./radio/corrected_done.png }
 scope:
   - 오디오 플레이어를 통한 반복 청취 구현
   - 라벨링 작업 이어하기 등 사용성을 고려한 설계
@@ -26,11 +26,9 @@ results:
 
 [Asterix](./asterix.md) 의 STT 모델을 학습시키려면 교신 녹음마다 사람이 확인한 정답 전사가 필요합니다. 녹음을 재생하면서 미리 채워진 STT 초안에서 잘못 전사된 부분만 수정하고, 잡음 때문에 알아들을 수 없는 구간은 시작 키와 끝 키로 표시하는 툴입니다. 결과는 학습 데이터 생성 스크립트가 그대로 읽는 CSV 로 저장합니다.
 
-![STT 초안에서 잘못 전사된 단어를 선택한 UI](./radio/wrong_word_selected.png)
-*STT 초안의 "hold shirt of" 에서 잘못 전사된 단어만 선택해 수정합니다. 노란 구간은 A 키와 S 키로 표시한 청취불가 구간입니다.*
+![](./radio/wrong_word_selected.png)
 
-![용어 카드에서 hold 를 검색한 UI](./radio/terms_search_tooltip.png)
-*오른쪽 용어 카드에서 "hold" 를 검색한 결과. 항목에 마우스를 올리면 뜻을 표시합니다.*
+![](./radio/terms_search_tooltip.png)
 
 ---
 

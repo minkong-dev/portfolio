@@ -12,10 +12,10 @@ stack:
 links: {}
 order: 2
 featured: true
-hero: { image: ./cinetics/ledger.png, alt: "크레딧 사용 내역 UI. 지급, 보류, 사용, 구독 행이 시간순으로 쌓여 있습니다", caption: "크레딧 사용 내역입니다. AI 생성 공급사 자리에는 개발용 가짜 공급사를 연결했습니다." }
+hero: { image: ./cinetics/ledger.png }
 shots:
-  - { src: ./cinetics/generate.png, alt: "영상 생성 결과 UI" }
-  - { src: ./cinetics/editor.png, alt: "타임라인 편집 UI" }
+  - { src: ./cinetics/generate.png }
+  - { src: ./cinetics/editor.png }
 scope:
   - Java, Python 혼재로 인한 서버 불안정성을 FastAPI를 통한 MSA로 재설계
   - NATS 메시지 브로커 Pub/Sub 구조 및 생성 대기열 큐 구현
@@ -65,11 +65,9 @@ results:
 
 ## UI
 
-![대본 작업 UI](./cinetics/scenario.png)
-*대본 작업. 소재 찾기부터 검수까지 6단계는 단계마다 생성 결과를 확정한 뒤 다음 단계로 이동하고, 7번째 단계에서 최종 확정합니다.*
+![](./cinetics/scenario.png)
 
-![영상 생성 UI](./cinetics/generate.png) ![타임라인 편집 UI](./cinetics/editor.png)
-*왼쪽은 영상 생성, 오른쪽은 타임라인 편집. 개발 환경이며 AI 생성 공급사 자리에 가짜 공급사를 연결해 결과에 FAKE VIDEO, FAKE FRAME 이 표시됩니다.*
+![](./cinetics/generate.png) ![](./cinetics/editor.png)
 
 ---
 
@@ -78,7 +76,6 @@ results:
 ```figure
 src: cinetics/fig-system.svg
 wide: true
-alt: 브라우저와 외부 공급사, caddy, gateway, 도메인 컨테이너 9개, NATS JetStream, scheduler 의 연결
 ```
 
 프로젝트는 MSA 로 이루어져 있어, 각 마이크로서비스(도메인)끼리는 NATS JetStream 을 통한 메시지 버스를 사용합니다. 다만 UI 의 요청은 응답을 기다려야 하므로, 마이크로서비스 중 gateway 만 다른 마이크로서비스를 직접 호출합니다 (요청 1개에 응답 1개).
@@ -162,7 +159,6 @@ alt: 브라우저와 외부 공급사, caddy, gateway, 도메인 컨테이너 9�
 | 4b | `command.billing.release` (해제) | 4a 와 같음 |
 
 ```seq
-caption: 정상 처리 1건의 메시지 순서. orchestrator 는 결과 이벤트를 받을 때마다 다음 명령 1개를 보냅니다.
 lanes: [orchestrator, billing, generation, AI 생성 공급사, persistence]
 laneWidth: 172
 steps:
@@ -183,8 +179,6 @@ steps:
 
 ```figure
 src: cinetics/fig-job-steps.svg
-alt: 생성 작업의 단계. reserve, queued, generating, delayed, store, capture 순서로 이동하고 실패하면 release 로 이동합니다
-caption: 상자 위는 해당 단계로 들어갈 때 보내는 명령, 화살표 위는 받은 결과 이벤트입니다. 결과 이벤트의 순서가 바뀌어 도착한 경우의 이동은 생략했습니다.
 ```
 
 - **단계와 맞지 않는 이벤트**: orchestrator 는 작업의 현재 단계와 맞지 않는 이벤트(중복, 늦은 도착, 순서가 바뀐 도착)를 처리 없이 ack 합니다.
@@ -240,7 +234,6 @@ NATS JetStream 은 메시지를 최소 1회 전달하므로, 같은 메시지가
 
 ```figure
 src: cinetics/fig-outbox.svg
-alt: 보내는 도메인의 트랜잭션과 발송 작업, NATS, 받는 도메인의 트랜잭션. 컨테이너가 종료될 수 있는 지점 3곳
 ```
 
 | 항목 | 규칙 |
@@ -331,8 +324,7 @@ create unique index ledger_settle_once on billing.ledger (reservation_id)
   where kind in ('capture', 'release');
 ```
 
-![크레딧 사용 내역의 원장 행](./cinetics/ledger-rows.png)
-*사용 내역 UI 는 원장 행을 그대로 표시합니다. 보류 행은 총 잔액이 변하지 않고 보류 금액만 변하므로 0.00 으로 표시됩니다.*
+![](./cinetics/ledger-rows.png)
 
 - **음수 잔액 거절**: `balances` 에 `check (held >= 0 and total - held >= 0)` 제약이 있어, 잔액을 음수로 만드는 원장 행은 트리거의 UPDATE 가 제약을 위반해 추가되지 않습니다.
 - **이중 확정 거절**: 같은 보류를 2번 확정하거나 확정한 뒤 해제하는 요청은 UNIQUE 인덱스가 거절합니다.
@@ -393,8 +385,6 @@ create unique index ledger_settle_once on billing.ledger (reservation_id)
 
 ```figure
 src: cinetics/fig-network.svg
-alt: billing 컨테이너가 연결된 네트워크 3개. billing-internal 에는 gateway 와 postgres, billing-bus 에는 nats, billing-egress 에는 결제사 API 가 연결됩니다
-caption: billing 의 예. DB 를 사용하는 도메인 9개를 같은 방식으로 분리해, 다른 도메인의 컨테이너와는 같은 네트워크에 연결되지 않습니다.
 ```
 
 | 규칙 | 내용 |
@@ -428,7 +418,7 @@ caption: billing 의 예. DB 를 사용하는 도메인 9개를 같은 방식으
 ### 첫 시작에서 persistence 의 health 가 최대 30초 동안 503
 **문제점**:
 - 개발 환경을 처음 시작하면 persistence 의 `/health` 가 consumer 미실행으로 503 을 반환했고, 재시작하면 200 이었습니다.
-- `nats-init` 이 모든 서비스가 healthy 가 된 뒤에 실행됐고, 그동안 consumer 의 재시도 간격이 최대값 30초까지 늘어나 consumer 가 생성된 뒤에도 다음 재시도까지 대기했기 때문입니다.
+- `nats-init` 이 모든 서비스가 healthy 가 된 뒤에 실행됐고, 그동안 consumer 의 재시도 간격이 최댓값 30초까지 늘어나 consumer 가 생성된 뒤에도 다음 재시도까지 대기했기 때문입니다.
 
 **개선 방안**:
 - nats, `nats-init`, 나머지 서비스 순서로 시작하도록 수정했습니다. 배포와 통합 테스트도 같은 함수를 사용합니다.
